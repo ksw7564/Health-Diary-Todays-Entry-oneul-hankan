@@ -3,23 +3,16 @@
   "sourceCommit": "2786aefa4b36a08faeca8114e0d1eb0af3ef6732",
   "license": "CC0-1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "reference": "https://burnfit.io/라이브러리/",
-  "referenceListCount": 441,
   "sourceExerciseCount": 415,
   "sourceVariantCount": 44,
-  "matchedCount": 241,
-  "legacyCount": 1,
-  "note": "Crosswalk independently curated by exercise identity, equipment and source-declared variants, not a copy of the full competitor database. Source pictures AI-generated; movement identification only. Source variant illustrations carry explicit notes. Reused source images match aliases or source-declared variations only. No third-party BurnFit images or descriptions included.",
+  "note": "Source pictures are AI-generated and intended for movement identification only. Source variant illustrations carry explicit notes. Thumbnail images are resized and arranged in pairs. Reused source images match aliases or source-declared variations only.",
   "items": [
     {
       "catalogId": "squat",
       "catalogName": "스쿼트",
-      "referenceName": "바벨 백스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "squat",
       "sourceImageId": "squat",
       "sourceEnglishName": "Barbell Back Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -28,51 +21,45 @@
       "sourceImages": {
         "start": "images/squat/start.webp",
         "end": "images/squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "front-squat",
       "catalogName": "프론트 스쿼트",
-      "referenceName": "프론트 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "front-squat",
       "sourceImageId": "front-squat",
       "sourceEnglishName": "Front Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/front-squat/start.webp",
         "end": "images/front-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "zercher-squat",
       "catalogName": "저처 스쿼트",
-      "referenceName": "저처 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "zercher-squat",
       "sourceImageId": "zercher-squat",
       "sourceEnglishName": "Zercher Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/zercher-squat/start.webp",
         "end": "images/zercher-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "bulgarian-split-squat",
       "catalogName": "불가리안 스플릿 스쿼트",
-      "referenceName": "덤벨 불가리안 스플릿 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "bulgarian-split-squat",
       "sourceImageId": "bulgarian-split-squat",
       "sourceEnglishName": "Bulgarian Split Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -81,17 +68,15 @@
       "sourceImages": {
         "start": "images/bulgarian-split-squat/start.webp",
         "end": "images/bulgarian-split-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "goblet-squat",
       "catalogName": "고블릿 스쿼트",
-      "referenceName": "덤벨 고블릿 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "goblet-squat",
       "sourceImageId": "goblet-squat",
       "sourceEnglishName": "Goblet Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -100,68 +85,60 @@
       "sourceImages": {
         "start": "images/goblet-squat/start.webp",
         "end": "images/goblet-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "bodyweight-squat",
       "catalogName": "에어 스쿼트",
-      "referenceName": "에어 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "bodyweight-squat",
       "sourceImageId": "bodyweight-squat",
       "sourceEnglishName": "Bodyweight Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/bodyweight-squat/start.webp",
         "end": "images/bodyweight-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "jump-squat",
       "catalogName": "점프 스쿼트",
-      "referenceName": "점프 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "jump-squat",
       "sourceImageId": "jump-squat",
       "sourceEnglishName": "Jump Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/jump-squat/start.webp",
         "end": "images/jump-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "kettlebell-goblet-squat",
       "catalogName": "케틀벨 고블릿 스쿼트",
-      "referenceName": "케틀벨 고블릿 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "kettlebell-goblet-squat",
       "sourceImageId": "kettlebell-goblet-squat",
       "sourceEnglishName": "Kettlebell Goblet Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/kettlebell-goblet-squat/start.webp",
         "end": "images/kettlebell-goblet-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "deadlift",
       "catalogName": "데드리프트",
-      "referenceName": "컨벤셔널(바벨) 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "deadlift",
       "sourceImageId": "deadlift",
       "sourceEnglishName": "Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -170,68 +147,60 @@
       "sourceImages": {
         "start": "images/deadlift/start.webp",
         "end": "images/deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "rdl",
       "catalogName": "루마니안 데드리프트",
-      "referenceName": "루마니안 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "romanian-deadlift",
       "sourceImageId": "romanian-deadlift",
       "sourceEnglishName": "Romanian Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/romanian-deadlift/start.webp",
         "end": "images/romanian-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "sumo-deadlift",
       "catalogName": "스모 데드리프트",
-      "referenceName": "스모 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "sumo-deadlift",
       "sourceImageId": "sumo-deadlift",
       "sourceEnglishName": "Sumo Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/sumo-deadlift/start.webp",
         "end": "images/sumo-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "leg-press",
       "catalogName": "레그 프레스",
-      "referenceName": "레그 프레스",
-      "referenceCategory": "하체",
       "sourceExerciseId": "leg-press",
       "sourceImageId": "leg-press",
       "sourceEnglishName": "Leg Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/leg-press/start.webp",
         "end": "images/leg-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "leg-curl",
       "catalogName": "라잉 레그 컬",
-      "referenceName": "레그 컬",
-      "referenceCategory": "하체",
       "sourceExerciseId": "leg-curl",
       "sourceImageId": "leg-curl",
       "sourceEnglishName": "Leg Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -240,34 +209,30 @@
       "sourceImages": {
         "start": "images/leg-curl/start.webp",
         "end": "images/leg-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "leg-extension",
       "catalogName": "레그 익스텐션",
-      "referenceName": "레그 익스텐션",
-      "referenceCategory": "하체",
       "sourceExerciseId": "leg-extension",
       "sourceImageId": "leg-extension",
       "sourceEnglishName": "Leg Extension",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/leg-extension/start.webp",
         "end": "images/leg-extension/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "standing-calf-raise-machine",
       "catalogName": "스탠딩 카프 레이즈 머신",
-      "referenceName": "스탠딩 카프 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "standing-calf-raise-machine",
       "sourceImageId": "standing-calf-raise-machine",
       "sourceEnglishName": "Standing Calf Raise Machine",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -276,17 +241,15 @@
       "sourceImages": {
         "start": "images/standing-calf-raise-machine/start.webp",
         "end": "images/standing-calf-raise-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hip-adduction",
       "catalogName": "힙 어덕션",
-      "referenceName": "힙 어덕션 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "hip-adduction-machine",
       "sourceImageId": "hip-adduction-machine",
       "sourceEnglishName": "Hip Adduction",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -295,17 +258,15 @@
       "sourceImages": {
         "start": "images/hip-adduction-machine/start.webp",
         "end": "images/hip-adduction-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hip-abduction",
       "catalogName": "힙 어브덕션",
-      "referenceName": "힙 어브덕션 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "hip-abduction-machine",
       "sourceImageId": "hip-abduction-machine",
       "sourceEnglishName": "Hip Abduction",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -314,17 +275,15 @@
       "sourceImages": {
         "start": "images/hip-abduction-machine/start.webp",
         "end": "images/hip-abduction-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cc0-lunge",
       "catalogName": "맨몸 런지",
-      "referenceName": "런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "lunge",
       "sourceImageId": "reverse-lunge",
       "sourceEnglishName": "Lunge",
-      "matchType": "source-variant",
       "recordMode": "reps",
       "imageNote": "원본은 리버스 런지 이미지; 일반 런지 동작 참고",
       "aliases": [
@@ -333,17 +292,15 @@
       "sourceImages": {
         "start": "images/reverse-lunge/start.webp",
         "end": "images/reverse-lunge/end.webp"
-      }
+      },
+      "imageType": "source-variant"
     },
     {
       "catalogId": "lunge",
       "catalogName": "런지",
-      "referenceName": "덤벨 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "dumbbell-lunge",
       "sourceImageId": "dumbbell-lunge",
       "sourceEnglishName": "Dumbbell Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -352,34 +309,30 @@
       "sourceImages": {
         "start": "images/dumbbell-lunge/start.webp",
         "end": "images/dumbbell-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "step-ups",
       "catalogName": "스텝업",
-      "referenceName": "스텝업",
-      "referenceCategory": "하체",
       "sourceExerciseId": "step-ups",
       "sourceImageId": "step-ups",
       "sourceEnglishName": "Step-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/step-ups/start.webp",
         "end": "images/step-ups/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "stepup",
       "catalogName": "덤벨 스텝업",
-      "referenceName": "중량 스텝업",
-      "referenceCategory": "하체",
       "sourceExerciseId": "dumbbell-step-up",
       "sourceImageId": "dumbbell-step-up",
       "sourceEnglishName": "Dumbbell Step Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -388,153 +341,135 @@
       "sourceImages": {
         "start": "images/dumbbell-step-up/start.webp",
         "end": "images/dumbbell-step-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "bodyweight-hip-thrust",
       "catalogName": "힙 쓰러스트",
-      "referenceName": "힙 쓰러스트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "bodyweight-hip-thrust",
       "sourceImageId": "bodyweight-hip-thrust",
       "sourceEnglishName": "Bodyweight Hip Thrust",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/bodyweight-hip-thrust/start.webp",
         "end": "images/bodyweight-hip-thrust/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hip-thrust",
       "catalogName": "바벨 힙 쓰러스트",
-      "referenceName": "바벨 힙 쓰러스트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "hip-thrusts",
       "sourceImageId": "hip-thrusts",
       "sourceEnglishName": "Hip Thrust",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hip-thrusts/start.webp",
         "end": "images/hip-thrusts/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "v-squat",
       "catalogName": "브이 스쿼트",
-      "referenceName": "브이 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "v-squat",
       "sourceImageId": "v-squat",
       "sourceEnglishName": "V-Squat Machine",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/v-squat/start.webp",
         "end": "images/v-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-glute-kickback",
       "catalogName": "글루트 킥백 머신",
-      "referenceName": "글루트 킥백 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "machine-glute-kickback",
       "sourceImageId": "machine-glute-kickback",
       "sourceEnglishName": "Machine Glute Kickback",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/machine-glute-kickback/start.webp",
         "end": "images/machine-glute-kickback/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "seated-calf-raise-machine",
       "catalogName": "시티드 카프 레이즈",
-      "referenceName": "시티드 카프 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "seated-calf-raise-machine",
       "sourceImageId": "seated-calf-raise-machine",
       "sourceEnglishName": "Seated Calf Raise Machine",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/seated-calf-raise-machine/start.webp",
         "end": "images/seated-calf-raise-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "trap-bar-deadlift",
       "catalogName": "트랩바 데드리프트",
-      "referenceName": "트랩바 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "trap-bar-deadlift",
       "sourceImageId": "trap-bar-deadlift",
       "sourceEnglishName": "Trap Bar Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/trap-bar-deadlift/start.webp",
         "end": "images/trap-bar-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-machine-squat",
       "catalogName": "스미스머신 스쿼트",
-      "referenceName": "스미스머신 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "smith-machine-squat",
       "sourceImageId": "smith-machine-squat",
       "sourceEnglishName": "Smith Machine Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-squat/start.webp",
         "end": "images/smith-machine-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "standing-cable-hip-abduction",
       "catalogName": "케이블 힙 어브덕션",
-      "referenceName": "케이블 힙 어브덕션",
-      "referenceCategory": "하체",
       "sourceExerciseId": "standing-cable-hip-abduction",
       "sourceImageId": "standing-cable-hip-abduction",
       "sourceEnglishName": "Standing Cable Hip Abduction",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/standing-cable-hip-abduction/start.webp",
         "end": "images/standing-cable-hip-abduction/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hack-squat",
       "catalogName": "핵 스쿼트",
-      "referenceName": "핵 스쿼트 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "hack-squat",
       "sourceImageId": "hack-squat",
       "sourceEnglishName": "Hack Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -543,459 +478,405 @@
       "sourceImages": {
         "start": "images/hack-squat/start.webp",
         "end": "images/hack-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "barbell-lunge",
       "catalogName": "바벨 런지",
-      "referenceName": "바벨 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "barbell-lunge",
       "sourceImageId": "barbell-lunge",
       "sourceEnglishName": "Barbell Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/barbell-lunge/start.webp",
         "end": "images/barbell-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "barbell-split-squat",
       "catalogName": "바벨 스플릿 스쿼트",
-      "referenceName": "바벨 스플릿 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "barbell-split-squat",
       "sourceImageId": "barbell-split-squat",
       "sourceEnglishName": "Barbell Split Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/barbell-split-squat/start.webp",
         "end": "images/barbell-split-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "stiff-leg-deadlift",
       "catalogName": "스티프 레그 데드리프트",
-      "referenceName": "스티프 레그 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "stiff-leg-deadlift",
       "sourceImageId": "romanian-deadlift",
       "sourceEnglishName": "Stiff-Leg Deadlift",
-      "matchType": "source-variant",
       "recordMode": "reps",
       "imageNote": "원본은 루마니안 데드리프트 이미지; 무릎 각도 차이",
       "aliases": [],
       "sourceImages": {
         "start": "images/romanian-deadlift/start.webp",
         "end": "images/romanian-deadlift/end.webp"
-      }
+      },
+      "imageType": "source-variant"
     },
     {
       "catalogId": "sumo-squat",
       "catalogName": "덤벨 스모 스쿼트",
-      "referenceName": "덤벨 스모 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "sumo-squat",
       "sourceImageId": "sumo-squat",
       "sourceEnglishName": "Sumo Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/sumo-squat/start.webp",
         "end": "images/sumo-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-squat",
       "catalogName": "덤벨 스쿼트",
-      "referenceName": "덤벨 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "dumbbell-squat",
       "sourceImageId": "dumbbell-squat",
       "sourceEnglishName": "Dumbbell Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-squat/start.webp",
         "end": "images/dumbbell-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "seated-leg-curl",
       "catalogName": "시티드 레그 컬",
-      "referenceName": "시티드 레그 컬",
-      "referenceCategory": "하체",
       "sourceExerciseId": "seated-leg-curl",
       "sourceImageId": "seated-leg-curl",
       "sourceEnglishName": "Seated Leg Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/seated-leg-curl/start.webp",
         "end": "images/seated-leg-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hip-thrust-machine",
       "catalogName": "힙 쓰러스트 머신",
-      "referenceName": "힙 쓰러스트 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "hip-thrust-machine",
       "sourceImageId": "hip-thrust-machine",
       "sourceEnglishName": "Hip Thrust Machine",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hip-thrust-machine/start.webp",
         "end": "images/hip-thrust-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "calf-raises",
       "catalogName": "맨몸 카프 레이즈",
-      "referenceName": "맨몸 카프 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "calf-raises",
       "sourceImageId": "calf-raises",
       "sourceEnglishName": "Calf Raises",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/calf-raises/start.webp",
         "end": "images/calf-raises/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "glute-bridge",
       "catalogName": "글루트 브릿지",
-      "referenceName": "글루트 브릿지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "glute-bridge",
       "sourceImageId": "glute-bridge",
       "sourceEnglishName": "Glute Bridge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/glute-bridge/start.webp",
         "end": "images/glute-bridge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-romanian-deadlift",
       "catalogName": "덤벨 루마니안 데드리프트",
-      "referenceName": "덤벨 루마니안 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "dumbbell-romanian-deadlift",
       "sourceImageId": "dumbbell-romanian-deadlift",
       "sourceEnglishName": "Dumbbell Romanian Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-romanian-deadlift/start.webp",
         "end": "images/dumbbell-romanian-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "side-lying-leg-raise",
       "catalogName": "라잉 힙 어브덕션",
-      "referenceName": "라잉 힙 어브덕션",
-      "referenceCategory": "하체",
       "sourceExerciseId": "side-lying-leg-raise",
       "sourceImageId": "side-lying-leg-raise",
       "sourceEnglishName": "Side-Lying Leg Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/side-lying-leg-raise/start.webp",
         "end": "images/side-lying-leg-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "single-leg-glute-bridge",
       "catalogName": "싱글 레그 글루트 브릿지",
-      "referenceName": "싱글 레그 글루트 브릿지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "single-leg-glute-bridge",
       "sourceImageId": "single-leg-glute-bridge",
       "sourceEnglishName": "Single-Leg Glute Bridge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/single-leg-glute-bridge/start.webp",
         "end": "images/single-leg-glute-bridge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "clamshells",
       "catalogName": "사이드 라잉 클램",
-      "referenceName": "사이드 라잉 클램",
-      "referenceCategory": "하체",
       "sourceExerciseId": "clamshells",
       "sourceImageId": "clamshells",
       "sourceEnglishName": "Clamshells",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/clamshells/start.webp",
         "end": "images/clamshells/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "single-leg-romanian-deadlift",
       "catalogName": "덤벨 원레그 데드리프트",
-      "referenceName": "덤벨 원레그 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "single-leg-romanian-deadlift",
       "sourceImageId": "single-leg-romanian-deadlift",
       "sourceEnglishName": "Single-Leg Romanian Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/single-leg-romanian-deadlift/start.webp",
         "end": "images/single-leg-romanian-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "kettlebell-deadlift",
       "catalogName": "케틀벨 데드리프트",
-      "referenceName": "케틀벨 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "kettlebell-deadlift",
       "sourceImageId": "kettlebell-deadlift",
       "sourceEnglishName": "Kettlebell Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/kettlebell-deadlift/start.webp",
         "end": "images/kettlebell-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "kettlebell-sumo-deadlift",
       "catalogName": "케틀벨 스모 데드리프트",
-      "referenceName": "케틀벨 스모 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "kettlebell-sumo-deadlift",
       "sourceImageId": "kettlebell-sumo-deadlift",
       "sourceEnglishName": "Kettlebell Sumo Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/kettlebell-sumo-deadlift/start.webp",
         "end": "images/kettlebell-sumo-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "lateral-lunge",
       "catalogName": "맨몸 레터럴 런지",
-      "referenceName": "맨몸 레터럴 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "lateral-lunge",
       "sourceImageId": "lateral-lunge",
       "sourceEnglishName": "Lateral Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/lateral-lunge/start.webp",
         "end": "images/lateral-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "single-leg-leg-press",
       "catalogName": "원레그 프레스",
-      "referenceName": "원레그 프레스",
-      "referenceCategory": "하체",
       "sourceExerciseId": "single-leg-leg-press",
       "sourceImageId": "single-leg-leg-press",
       "sourceEnglishName": "Single Leg Leg Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/single-leg-leg-press/start.webp",
         "end": "images/single-leg-leg-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "leg-press-moving-plate",
       "catalogName": "수평 레그 프레스",
-      "referenceName": "수평 레그 프레스",
-      "referenceCategory": "하체",
       "sourceExerciseId": "leg-press-moving-plate",
       "sourceImageId": "leg-press-moving-plate",
       "sourceEnglishName": "Seated Leg Press (Moving Plate)",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/leg-press-moving-plate/start.webp",
         "end": "images/leg-press-moving-plate/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "nordic-hamstring-curl",
       "catalogName": "노르딕 햄스트링 컬",
-      "referenceName": "노르딕 햄스트링 컬",
-      "referenceCategory": "하체",
       "sourceExerciseId": "nordic-hamstring-curl",
       "sourceImageId": "nordic-hamstring-curl",
       "sourceEnglishName": "Nordic Hamstring Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/nordic-hamstring-curl/start.webp",
         "end": "images/nordic-hamstring-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "pistol-squat",
       "catalogName": "피스톨 스쿼트",
-      "referenceName": "피스톨 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "pistol-squat",
       "sourceImageId": "pistol-squat",
       "sourceEnglishName": "Pistol Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/pistol-squat/start.webp",
         "end": "images/pistol-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "donkey-kicks",
       "catalogName": "덩키 킥",
-      "referenceName": "덩키 킥",
-      "referenceCategory": "하체",
       "sourceExerciseId": "donkey-kicks",
       "sourceImageId": "donkey-kicks",
       "sourceEnglishName": "Donkey Kicks",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/donkey-kicks/start.webp",
         "end": "images/donkey-kicks/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-kickback",
       "catalogName": "케이블 킥백",
-      "referenceName": "케이블 킥백",
-      "referenceCategory": "하체",
       "sourceExerciseId": "cable-kickback",
       "sourceImageId": "cable-kickback",
       "sourceEnglishName": "Cable Glute Kickback",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-kickback/start.webp",
         "end": "images/cable-kickback/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-pull-through",
       "catalogName": "케이블 풀 스루",
-      "referenceName": "케이블 풀 스루",
-      "referenceCategory": "하체",
       "sourceExerciseId": "cable-pull-through",
       "sourceImageId": "cable-pull-through",
       "sourceEnglishName": "Cable Pull-Through",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-pull-through/start.webp",
         "end": "images/cable-pull-through/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "pendulum-squat",
       "catalogName": "펜듈럼 스쿼트 머신",
-      "referenceName": "펜듈럼 스쿼트 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "pendulum-squat",
       "sourceImageId": "pendulum-squat",
       "sourceEnglishName": "Pendulum Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/pendulum-squat/start.webp",
         "end": "images/pendulum-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-machine-calf-raise",
       "catalogName": "스미스머신 카프 레이즈",
-      "referenceName": "스미스머신 카프 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "smith-machine-calf-raise",
       "sourceImageId": "smith-machine-calf-raise",
       "sourceEnglishName": "Smith Machine Calf Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-calf-raise/start.webp",
         "end": "images/smith-machine-calf-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "standing-calf",
       "catalogName": "스탠딩 카프 레이즈",
-      "referenceName": "덤벨 스탠딩 카프 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "dumbbell-calf-raise",
       "sourceImageId": "dumbbell-calf-raise",
       "sourceEnglishName": "Dumbbell Calf Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -1004,424 +885,374 @@
       "sourceImages": {
         "start": "images/dumbbell-calf-raise/start.webp",
         "end": "images/dumbbell-calf-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "barbell-reverse-lunge",
       "catalogName": "바벨 백워드 런지",
-      "referenceName": "바벨 백워드 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "barbell-reverse-lunge",
       "sourceImageId": "barbell-reverse-lunge",
       "sourceEnglishName": "Barbell Reverse Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/barbell-reverse-lunge/start.webp",
         "end": "images/barbell-reverse-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "reverse-lunge",
       "catalogName": "맨몸 백워드 런지",
-      "referenceName": "맨몸 백워드 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "reverse-lunge",
       "sourceImageId": "reverse-lunge",
       "sourceEnglishName": "Reverse Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/reverse-lunge/start.webp",
         "end": "images/reverse-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "standing-leg-curl-machine",
       "catalogName": "스탠딩 햄스트링 컬 머신",
-      "referenceName": "스탠딩 햄스트링 컬 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "standing-leg-curl-machine",
       "sourceImageId": "standing-leg-curl-machine",
       "sourceEnglishName": "Standing Leg Curl Machine",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/standing-leg-curl-machine/start.webp",
         "end": "images/standing-leg-curl-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "glute-ham-raise",
       "catalogName": "글루트 햄 레이즈",
-      "referenceName": "글루트 햄 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "glute-ham-raise",
       "sourceImageId": "glute-ham-raise",
       "sourceEnglishName": "Glute-Ham Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/glute-ham-raise/start.webp",
         "end": "images/glute-ham-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "belt-squat",
       "catalogName": "벨트 스쿼트 머신",
-      "referenceName": "벨트 스쿼트 머신",
-      "referenceCategory": "하체",
       "sourceExerciseId": "belt-squat",
       "sourceImageId": "belt-squat",
       "sourceEnglishName": "Belt Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/belt-squat/start.webp",
         "end": "images/belt-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-machine-hip-thrust",
       "catalogName": "스미스머신 힙 쓰러스트",
-      "referenceName": "스미스머신 힙 쓰러스트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "smith-machine-hip-thrust",
       "sourceImageId": "smith-machine-hip-thrust",
       "sourceEnglishName": "Smith Machine Hip Thrust",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-hip-thrust/start.webp",
         "end": "images/smith-machine-hip-thrust/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "fire-hydrants",
       "catalogName": "파이어 하이드런트",
-      "referenceName": "파이어 하이드런트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "fire-hydrants",
       "sourceImageId": "fire-hydrants",
       "sourceEnglishName": "Fire Hydrants",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/fire-hydrants/start.webp",
         "end": "images/fire-hydrants/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "standing-hip-abduction",
       "catalogName": "스탠딩 힙 어브덕션",
-      "referenceName": "스탠딩 힙 어브덕션",
-      "referenceCategory": "하체",
       "sourceExerciseId": "standing-hip-abduction",
       "sourceImageId": "standing-hip-abduction",
       "sourceEnglishName": "Standing Hip Abduction",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/standing-hip-abduction/start.webp",
         "end": "images/standing-hip-abduction/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "overhead-squat",
       "catalogName": "바벨 오버헤드 스쿼트",
-      "referenceName": "바벨 오버헤드 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "overhead-squat",
       "sourceImageId": "overhead-squat",
       "sourceEnglishName": "Overhead Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/overhead-squat/start.webp",
         "end": "images/overhead-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "sissy-squat",
       "catalogName": "시시 스쿼트",
-      "referenceName": "시시 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "sissy-squat",
       "sourceImageId": "sissy-squat",
       "sourceEnglishName": "Sissy Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/sissy-squat/start.webp",
         "end": "images/sissy-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "walking-lunge",
       "catalogName": "덤벨 워킹 런지",
-      "referenceName": "덤벨 워킹 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "walking-lunge",
       "sourceImageId": "dumbbell-lunge",
       "sourceEnglishName": "Walking Lunge",
-      "matchType": "source-variant",
       "recordMode": "reps",
       "imageNote": "원본은 덤벨 런지 이미지; 전진 이동하는 변형",
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-lunge/start.webp",
         "end": "images/dumbbell-lunge/end.webp"
-      }
+      },
+      "imageType": "source-variant"
     },
     {
       "catalogId": "dumbbell-deadlift",
       "catalogName": "덤벨 데드리프트",
-      "referenceName": "덤벨 데드리프트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "dumbbell-deadlift",
       "sourceImageId": "dumbbell-deadlift",
       "sourceEnglishName": "Dumbbell Deadlift",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-deadlift/start.webp",
         "end": "images/dumbbell-deadlift/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "jump-lunge",
       "catalogName": "점프 런지",
-      "referenceName": "점프 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "jump-lunge",
       "sourceImageId": "jump-lunge",
       "sourceEnglishName": "Jump Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/jump-lunge/start.webp",
         "end": "images/jump-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "wall-sit",
       "catalogName": "월 싯",
-      "referenceName": "월 싯",
-      "referenceCategory": "하체",
       "sourceExerciseId": "wall-sit",
       "sourceImageId": "wall-sit",
       "sourceEnglishName": "Wall Sit",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/wall-sit/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "leg-press-calf-raise",
       "catalogName": "레그 프레스 카프 레이즈",
-      "referenceName": "레그 프레스 카프 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "leg-press-calf-raise",
       "sourceImageId": "leg-press-calf-raise",
       "sourceEnglishName": "Leg Press Calf Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/leg-press-calf-raise/start.webp",
         "end": "images/leg-press-calf-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-hip-thrust",
       "catalogName": "덤벨 힙 쓰러스트",
-      "referenceName": "덤벨 힙 쓰러스트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "dumbbell-hip-thrust",
       "sourceImageId": "dumbbell-hip-thrust",
       "sourceEnglishName": "Dumbbell Hip Thrust",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-hip-thrust/start.webp",
         "end": "images/dumbbell-hip-thrust/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "single-leg-calf-raise",
       "catalogName": "맨몸 원레그 카프 레이즈",
-      "referenceName": "맨몸 원레그 카프 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "single-leg-calf-raise",
       "sourceImageId": "single-leg-calf-raise",
       "sourceEnglishName": "Single-Leg Calf Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/single-leg-calf-raise/start.webp",
         "end": "images/single-leg-calf-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-machine-lunge",
       "catalogName": "스미스머신 런지",
-      "referenceName": "스미스머신 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "smith-machine-lunge",
       "sourceImageId": "smith-machine-lunge",
       "sourceEnglishName": "Smith Machine Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-lunge/start.webp",
         "end": "images/smith-machine-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "curtsy-lunge",
       "catalogName": "커트시 런지",
-      "referenceName": "커트시 런지",
-      "referenceCategory": "하체",
       "sourceExerciseId": "curtsy-lunge",
       "sourceImageId": "curtsy-lunge",
       "sourceEnglishName": "Curtsy Lunge",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/curtsy-lunge/start.webp",
         "end": "images/curtsy-lunge/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "landmine-squat",
       "catalogName": "랜드마인 스쿼트",
-      "referenceName": "랜드마인 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "landmine-squat",
       "sourceImageId": "landmine-squat",
       "sourceEnglishName": "Landmine Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/landmine-squat/start.webp",
         "end": "images/landmine-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "box-squat",
       "catalogName": "박스 스쿼트",
-      "referenceName": "박스 스쿼트",
-      "referenceCategory": "하체",
       "sourceExerciseId": "box-squat",
       "sourceImageId": "box-squat",
       "sourceEnglishName": "Box Squat",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/box-squat/start.webp",
         "end": "images/box-squat/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "ohp",
       "catalogName": "오버헤드 프레스",
-      "referenceName": "오버헤드 프레스",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "overhead-press",
       "sourceImageId": "overhead-press",
       "sourceEnglishName": "Overhead Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/overhead-press/start.webp",
         "end": "images/overhead-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-machine-overhead-press",
       "catalogName": "스미스머신 오버헤드 프레스",
-      "referenceName": "스미스머신 오버헤드 프레스",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "smith-machine-overhead-press",
       "sourceImageId": "smith-machine-overhead-press",
       "sourceEnglishName": "Smith Machine Overhead Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-overhead-press/start.webp",
         "end": "images/smith-machine-overhead-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-machine-shrug",
       "catalogName": "스미스머신 슈러그",
-      "referenceName": "스미스머신 슈러그",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "smith-machine-shrug",
       "sourceImageId": "smith-machine-shrug",
       "sourceEnglishName": "Smith Machine Shrug",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-shrug/start.webp",
         "end": "images/smith-machine-shrug/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "shoulder-press",
       "catalogName": "덤벨 숄더 프레스",
-      "referenceName": "덤벨 숄더 프레스",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "dumbbell-shoulder-press",
       "sourceImageId": "dumbbell-shoulder-press",
       "sourceEnglishName": "Dumbbell Shoulder Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -1430,17 +1261,15 @@
       "sourceImages": {
         "start": "images/dumbbell-shoulder-press/start.webp",
         "end": "images/dumbbell-shoulder-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "lateral-raise",
       "catalogName": "사이드 레터럴 레이즈",
-      "referenceName": "덤벨 레터럴 레이즈",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "lateral-raises",
       "sourceImageId": "lateral-raises",
       "sourceEnglishName": "Lateral Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -1449,204 +1278,180 @@
       "sourceImages": {
         "start": "images/lateral-raises/start.webp",
         "end": "images/lateral-raises/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "rear-delt-fly",
       "catalogName": "벤트오버 덤벨 레터럴 레이즈",
-      "referenceName": "벤트오버 덤벨 레터럴 레이즈",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "rear-delt-fly",
       "sourceImageId": "rear-delt-fly",
       "sourceEnglishName": "Rear Delt Fly",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/rear-delt-fly/start.webp",
         "end": "images/rear-delt-fly/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "arnold-press",
       "catalogName": "아놀드 덤벨 프레스",
-      "referenceName": "아놀드 덤벨 프레스",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "arnold-press",
       "sourceImageId": "arnold-press",
       "sourceEnglishName": "Arnold Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/arnold-press/start.webp",
         "end": "images/arnold-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-shoulder",
       "catalogName": "숄더 프레스 머신",
-      "referenceName": "숄더 프레스 머신",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "shoulder-press-machine",
       "sourceImageId": "shoulder-press-machine",
       "sourceEnglishName": "Machine Shoulder Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/shoulder-press-machine/start.webp",
         "end": "images/shoulder-press-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "front-raise",
       "catalogName": "덤벨 프론트 레이즈",
-      "referenceName": "덤벨 프론트 레이즈",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "front-raises",
       "sourceImageId": "front-raises",
       "sourceEnglishName": "Front Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/front-raises/start.webp",
         "end": "images/front-raises/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "shrug",
       "catalogName": "덤벨 슈러그",
-      "referenceName": "덤벨 슈러그",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "dumbbell-shrug",
       "sourceImageId": "dumbbell-shrug",
       "sourceEnglishName": "Dumbbell Shrug",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-shrug/start.webp",
         "end": "images/dumbbell-shrug/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "shrugs",
       "catalogName": "바벨 슈러그",
-      "referenceName": "바벨 슈러그",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "shrugs",
       "sourceImageId": "shrugs",
       "sourceEnglishName": "Shrug",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/shrugs/start.webp",
         "end": "images/shrugs/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "face-pull",
       "catalogName": "페이스 풀",
-      "referenceName": "페이스 풀",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "face-pulls",
       "sourceImageId": "face-pulls",
       "sourceEnglishName": "Face Pull",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/face-pulls/start.webp",
         "end": "images/face-pulls/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "handstand-push-up",
       "catalogName": "핸드스탠드 푸시업",
-      "referenceName": "핸드스탠드 푸시업",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "handstand-push-up",
       "sourceImageId": "handstand-push-up",
       "sourceEnglishName": "Handstand Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/handstand-push-up/start.webp",
         "end": "images/handstand-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "upright-row",
       "catalogName": "바벨 업라이트 로우",
-      "referenceName": "바벨 업라이트 로우",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "upright-row",
       "sourceImageId": "upright-row",
       "sourceEnglishName": "Upright Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/upright-row/start.webp",
         "end": "images/upright-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-upright-row",
       "catalogName": "덤벨 업라이트 로우",
-      "referenceName": "덤벨 업라이트 로우",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "dumbbell-upright-row",
       "sourceImageId": "dumbbell-upright-row",
       "sourceEnglishName": "Dumbbell Upright Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-upright-row/start.webp",
         "end": "images/dumbbell-upright-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "push-press",
       "catalogName": "푸시 프레스",
-      "referenceName": "푸시 프레스",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "push-press",
       "sourceImageId": "push-press",
       "sourceEnglishName": "Push Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/push-press/start.webp",
         "end": "images/push-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "rear-delt",
       "catalogName": "리어 델토이드 플라이",
-      "referenceName": "리어 델토이드 플라이 머신",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "reverse-pec-deck",
       "sourceImageId": "reverse-pec-deck",
       "sourceEnglishName": "Reverse Pec Deck",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -1655,238 +1460,210 @@
       "sourceImages": {
         "start": "images/reverse-pec-deck/start.webp",
         "end": "images/reverse-pec-deck/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-lateral-raise",
       "catalogName": "레터럴 레이즈 머신",
-      "referenceName": "레터럴 레이즈 머신",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "machine-lateral-raise",
       "sourceImageId": "machine-lateral-raise",
       "sourceEnglishName": "Machine Lateral Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/machine-lateral-raise/start.webp",
         "end": "images/machine-lateral-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-lateral",
       "catalogName": "케이블 레터럴 레이즈",
-      "referenceName": "케이블 레터럴 레이즈",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "cable-lateral-raise",
       "sourceImageId": "cable-lateral-raise",
       "sourceEnglishName": "Cable Lateral Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-lateral-raise/start.webp",
         "end": "images/cable-lateral-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-front-raise",
       "catalogName": "케이블 프론트 레이즈",
-      "referenceName": "케이블 프론트 레이즈",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "cable-front-raise",
       "sourceImageId": "cable-front-raise",
       "sourceEnglishName": "Cable Front Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-front-raise/start.webp",
         "end": "images/cable-front-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "plank-shoulder-tap",
       "catalogName": "숄더 탭",
-      "referenceName": "숄더 탭",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "plank-shoulder-tap",
       "sourceImageId": "plank-shoulder-tap",
       "sourceEnglishName": "Plank Shoulder Tap",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/plank-shoulder-tap/start.webp",
         "end": "images/plank-shoulder-tap/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-shrug",
       "catalogName": "케이블 슈러그",
-      "referenceName": "케이블 슈러그",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "cable-shrug",
       "sourceImageId": "cable-shrug",
       "sourceEnglishName": "Cable Shrug",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-shrug/start.webp",
         "end": "images/cable-shrug/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-internal-rotation",
       "catalogName": "케이블 인터널 로테이션",
-      "referenceName": "케이블 인터널 로테이션",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "cable-internal-rotation",
       "sourceImageId": "cable-internal-rotation",
       "sourceEnglishName": "Cable Internal Rotation",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-internal-rotation/start.webp",
         "end": "images/cable-internal-rotation/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-external-rotation",
       "catalogName": "케이블 익스터널 로테이션",
-      "referenceName": "케이블 익스터널 로테이션",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "cable-external-rotation",
       "sourceImageId": "cable-external-rotation",
       "sourceEnglishName": "Cable External Rotation",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-external-rotation/start.webp",
         "end": "images/cable-external-rotation/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "bench-press",
       "catalogName": "벤치프레스",
-      "referenceName": "벤치프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "bench-press",
       "sourceImageId": "bench-press",
       "sourceEnglishName": "Barbell Bench Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/bench-press/start.webp",
         "end": "images/bench-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-flat",
       "catalogName": "스미스머신 벤치프레스",
-      "referenceName": "스미스머신 벤치프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "smith-machine-bench-press",
       "sourceImageId": "smith-machine-bench-press",
       "sourceEnglishName": "Smith Machine Bench Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-bench-press/start.webp",
         "end": "images/smith-machine-bench-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-incline",
       "catalogName": "스미스머신 인클라인 벤치프레스",
-      "referenceName": "스미스머신 인클라인 벤치프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "smith-machine-incline-press",
       "sourceImageId": "smith-machine-incline-press",
       "sourceEnglishName": "Smith Machine Incline Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-incline-press/start.webp",
         "end": "images/smith-machine-incline-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-bench",
       "catalogName": "덤벨 벤치프레스",
-      "referenceName": "덤벨 벤치프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "dumbbell-chest-press",
       "sourceImageId": "dumbbell-chest-press",
       "sourceEnglishName": "Dumbbell Chest Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-chest-press/start.webp",
         "end": "images/dumbbell-chest-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "incline-db",
       "catalogName": "인클라인 덤벨 벤치프레스",
-      "referenceName": "인클라인 덤벨 벤치프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "incline-dumbbell-press",
       "sourceImageId": "incline-dumbbell-press",
       "sourceEnglishName": "Incline Dumbbell Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/incline-dumbbell-press/start.webp",
         "end": "images/incline-dumbbell-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-fly",
       "catalogName": "덤벨 플라이",
-      "referenceName": "덤벨 플라이",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "dumbbell-fly",
       "sourceImageId": "dumbbell-fly",
       "sourceEnglishName": "Dumbbell Fly",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-fly/start.webp",
         "end": "images/dumbbell-fly/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-fly",
       "catalogName": "케이블 플라이",
-      "referenceName": "케이블 크로스오버",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "cable-crossover",
       "sourceImageId": "cable-crossover",
       "sourceEnglishName": "Cable Crossover",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -1896,119 +1673,105 @@
       "sourceImages": {
         "start": "images/cable-crossover/start.webp",
         "end": "images/cable-crossover/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "incline-bench",
       "catalogName": "인클라인 벤치프레스",
-      "referenceName": "인클라인 벤치프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "incline-bench-press",
       "sourceImageId": "incline-bench-press",
       "sourceEnglishName": "Incline Bench Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/incline-bench-press/start.webp",
         "end": "images/incline-bench-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dip",
       "catalogName": "딥스",
-      "referenceName": "딥스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "dips",
       "sourceImageId": "dips",
       "sourceEnglishName": "Dips",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dips/start.webp",
         "end": "images/dips/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "incline-dumbbell-fly",
       "catalogName": "인클라인 덤벨 플라이",
-      "referenceName": "인클라인 덤벨 플라이",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "incline-dumbbell-fly",
       "sourceImageId": "incline-dumbbell-fly",
       "sourceEnglishName": "Incline Dumbbell Fly",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/incline-dumbbell-fly/start.webp",
         "end": "images/incline-dumbbell-fly/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "push-up",
       "catalogName": "푸시업",
-      "referenceName": "푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "push-up",
       "sourceImageId": "push-up",
       "sourceEnglishName": "Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/push-up/start.webp",
         "end": "images/push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hindu-push-up",
       "catalogName": "힌두 푸시업",
-      "referenceName": "힌두 푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "hindu-push-up",
       "sourceImageId": "hindu-push-up",
       "sourceEnglishName": "Hindu Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hindu-push-up/start.webp",
         "end": "images/hindu-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "archer-push-up",
       "catalogName": "아처 푸시업",
-      "referenceName": "아처 푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "archer-push-up",
       "sourceImageId": "archer-push-up",
       "sourceEnglishName": "Archer Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/archer-push-up/start.webp",
         "end": "images/archer-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "chest-press",
       "catalogName": "체스트 프레스",
-      "referenceName": "체스트 프레스 머신",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "chest-press-machine",
       "sourceImageId": "chest-press-machine",
       "sourceEnglishName": "Machine Chest Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2017,17 +1780,15 @@
       "sourceImages": {
         "start": "images/chest-press-machine/start.webp",
         "end": "images/chest-press-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "pec-deck",
       "catalogName": "펙덱 플라이",
-      "referenceName": "펙덱 플라이 머신",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "pec-deck",
       "sourceImageId": "pec-deck",
       "sourceEnglishName": "Pec Deck",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2036,323 +1797,285 @@
       "sourceImages": {
         "start": "images/pec-deck/start.webp",
         "end": "images/pec-deck/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "plate-loaded-incline-chest-press",
       "catalogName": "인클라인 벤치프레스 머신",
-      "referenceName": "인클라인 벤치프레스 머신",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "plate-loaded-incline-chest-press",
       "sourceImageId": "plate-loaded-incline-chest-press",
       "sourceEnglishName": "Plate-Loaded Incline Chest Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/plate-loaded-incline-chest-press/start.webp",
         "end": "images/plate-loaded-incline-chest-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "db-pullover",
       "catalogName": "덤벨 풀오버",
-      "referenceName": "덤벨 풀오버",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "dumbbell-pullover",
       "sourceImageId": "dumbbell-pullover",
       "sourceEnglishName": "Dumbbell Pullover",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-pullover/start.webp",
         "end": "images/dumbbell-pullover/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "seated-dip-machine",
       "catalogName": "시티드 딥스 머신",
-      "referenceName": "시티드 딥스 머신",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "seated-dip-machine",
       "sourceImageId": "seated-dip-machine",
       "sourceEnglishName": "Seated Dip Machine",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/seated-dip-machine/start.webp",
         "end": "images/seated-dip-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-fly-low-to-high",
       "catalogName": "로우 풀리 케이블 플라이",
-      "referenceName": "로우 풀리 케이블 플라이",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "cable-fly-low-to-high",
       "sourceImageId": "cable-fly-low-to-high",
       "sourceEnglishName": "Cable Fly Low To High",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-fly-low-to-high/start.webp",
         "end": "images/cable-fly-low-to-high/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "assisted-dip-machine",
       "catalogName": "어시스트 딥스 머신",
-      "referenceName": "어시스트 딥스 머신",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "assisted-dip-machine",
       "sourceImageId": "assisted-dip-machine",
       "sourceEnglishName": "Assisted Dip",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/assisted-dip-machine/start.webp",
         "end": "images/assisted-dip-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "decline-bench",
       "catalogName": "디클라인 벤치프레스",
-      "referenceName": "디클라인 벤치프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "decline-bench-press",
       "sourceImageId": "decline-bench-press",
       "sourceEnglishName": "Decline Bench Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/decline-bench-press/start.webp",
         "end": "images/decline-bench-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "barbell-floor-press",
       "catalogName": "바벨 플로어 프레스",
-      "referenceName": "바벨 플로어 프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "barbell-floor-press",
       "sourceImageId": "barbell-floor-press",
       "sourceEnglishName": "Barbell Floor Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/barbell-floor-press/start.webp",
         "end": "images/barbell-floor-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "clap-push-up",
       "catalogName": "클랩 푸시업",
-      "referenceName": "클랩 푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "clap-push-up",
       "sourceImageId": "clap-push-up",
       "sourceEnglishName": "Clap Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/clap-push-up/start.webp",
         "end": "images/clap-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "decline-push-up",
       "catalogName": "디클라인 푸시업",
-      "referenceName": "디클라인 푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "decline-push-up",
       "sourceImageId": "decline-push-up",
       "sourceEnglishName": "Decline Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/decline-push-up/start.webp",
         "end": "images/decline-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "incline-push-up",
       "catalogName": "인클라인 푸시업",
-      "referenceName": "인클라인 푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "incline-push-up",
       "sourceImageId": "incline-push-up",
       "sourceEnglishName": "Incline Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/incline-push-up/start.webp",
         "end": "images/incline-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "knee-push-up",
       "catalogName": "무릎 푸시업",
-      "referenceName": "무릎 푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "knee-push-up",
       "sourceImageId": "knee-push-up",
       "sourceEnglishName": "Knee Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/knee-push-up/start.webp",
         "end": "images/knee-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "pike-push-up",
       "catalogName": "파이크 푸시업",
-      "referenceName": "파이크 푸시업",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "pike-push-up",
       "sourceImageId": "pike-push-up",
       "sourceEnglishName": "Pike Push-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/pike-push-up/start.webp",
         "end": "images/pike-push-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-squeeze-press",
       "catalogName": "덤벨 스퀴즈 프레스",
-      "referenceName": "덤벨 스퀴즈 프레스",
-      "referenceCategory": "가슴",
       "sourceExerciseId": "dumbbell-squeeze-press",
       "sourceImageId": "dumbbell-squeeze-press",
       "sourceEnglishName": "Dumbbell Squeeze Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-squeeze-press/start.webp",
         "end": "images/dumbbell-squeeze-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "barbell-curl",
       "catalogName": "바벨 컬",
-      "referenceName": "바벨 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "barbell-curl",
       "sourceImageId": "barbell-curl",
       "sourceEnglishName": "Barbell Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/barbell-curl/start.webp",
         "end": "images/barbell-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "ez-curl",
       "catalogName": "이지바 컬",
-      "referenceName": "이지바 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "ez-bar-curl",
       "sourceImageId": "ez-bar-curl",
       "sourceEnglishName": "EZ-Bar Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/ez-bar-curl/start.webp",
         "end": "images/ez-bar-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-curl",
       "catalogName": "덤벨 컬",
-      "referenceName": "덤벨 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "biceps-curl",
       "sourceImageId": "biceps-curl",
       "sourceEnglishName": "Biceps Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/biceps-curl/start.webp",
         "end": "images/biceps-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hammer-curl",
       "catalogName": "덤벨 해머 컬",
-      "referenceName": "덤벨 해머 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "hammer-curls",
       "sourceImageId": "hammer-curls",
       "sourceEnglishName": "Hammer Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hammer-curls/start.webp",
         "end": "images/hammer-curls/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "close-grip-bench-press",
       "catalogName": "클로즈 그립 벤치프레스",
-      "referenceName": "클로즈 그립 벤치프레스",
-      "referenceCategory": "팔",
       "sourceExerciseId": "close-grip-bench-press",
       "sourceImageId": "close-grip-bench-press",
       "sourceEnglishName": "Close-Grip Bench Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/close-grip-bench-press/start.webp",
         "end": "images/close-grip-bench-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "overhead-tricep",
       "catalogName": "덤벨 오버헤드 트라이셉 익스텐션",
-      "referenceName": "덤벨 트라이셉 익스텐션",
-      "referenceCategory": "팔",
       "sourceExerciseId": "overhead-triceps-extension",
       "sourceImageId": "overhead-triceps-extension",
       "sourceEnglishName": "Overhead Triceps Extension",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2361,68 +2084,60 @@
       "sourceImages": {
         "start": "images/overhead-triceps-extension/start.webp",
         "end": "images/overhead-triceps-extension/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "tricep-kickback",
       "catalogName": "덤벨 킥백",
-      "referenceName": "덤벨 킥백",
-      "referenceCategory": "팔",
       "sourceExerciseId": "dumbbell-kickback",
       "sourceImageId": "dumbbell-kickback",
       "sourceEnglishName": "Triceps Kickback",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-kickback/start.webp",
         "end": "images/dumbbell-kickback/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "wrist-curl",
       "catalogName": "바벨 리스트 컬",
-      "referenceName": "바벨 리스트 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "wrist-curl",
       "sourceImageId": "wrist-curl",
       "sourceEnglishName": "Wrist Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/wrist-curl/start.webp",
         "end": "images/wrist-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-wrist-curl",
       "catalogName": "덤벨 리스트 컬",
-      "referenceName": "덤벨 리스트 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "dumbbell-wrist-curl",
       "sourceImageId": "dumbbell-wrist-curl",
       "sourceEnglishName": "Dumbbell Wrist Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-wrist-curl/start.webp",
         "end": "images/dumbbell-wrist-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "skull-crusher",
       "catalogName": "스컬 크러셔",
-      "referenceName": "스컬 크러셔",
-      "referenceCategory": "팔",
       "sourceExerciseId": "skull-crushers",
       "sourceImageId": "skull-crushers",
       "sourceEnglishName": "Skull Crusher",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2431,17 +2146,15 @@
       "sourceImages": {
         "start": "images/skull-crushers/start.webp",
         "end": "images/skull-crushers/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-pushdown",
       "catalogName": "케이블 푸시다운",
-      "referenceName": "케이블 푸시 다운",
-      "referenceCategory": "팔",
       "sourceExerciseId": "tricep-pushdowns",
       "sourceImageId": "tricep-pushdowns",
       "sourceEnglishName": "Tricep Pushdown",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2450,34 +2163,30 @@
       "sourceImages": {
         "start": "images/tricep-pushdowns/start.webp",
         "end": "images/tricep-pushdowns/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-preacher-curl",
       "catalogName": "덤벨 프리쳐 컬",
-      "referenceName": "덤벨 프리쳐 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "dumbbell-preacher-curl",
       "sourceImageId": "dumbbell-preacher-curl",
       "sourceEnglishName": "Dumbbell Preacher Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-preacher-curl/start.webp",
         "end": "images/dumbbell-preacher-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "preacher-curl",
       "catalogName": "프리처 컬",
-      "referenceName": "이지바 프리쳐 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "preacher-curl",
       "sourceImageId": "preacher-curl",
       "sourceEnglishName": "Preacher Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2486,170 +2195,150 @@
       "sourceImages": {
         "start": "images/preacher-curl/start.webp",
         "end": "images/preacher-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-preacher-curl",
       "catalogName": "프리쳐 컬 머신",
-      "referenceName": "프리쳐 컬 머신",
-      "referenceCategory": "팔",
       "sourceExerciseId": "machine-preacher-curl",
       "sourceImageId": "machine-preacher-curl",
       "sourceEnglishName": "Machine Preacher Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/machine-preacher-curl/start.webp",
         "end": "images/machine-preacher-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "rope-hammer-curl",
       "catalogName": "케이블 해머컬",
-      "referenceName": "케이블 해머컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "rope-hammer-curl",
       "sourceImageId": "rope-hammer-curl",
       "sourceEnglishName": "Rope Hammer Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/rope-hammer-curl/start.webp",
         "end": "images/rope-hammer-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-overhead-tricep",
       "catalogName": "케이블 오버헤드 트라이셉 익스텐션",
-      "referenceName": "케이블 오버헤드 트라이셉 익스텐션",
-      "referenceCategory": "팔",
       "sourceExerciseId": "cable-overhead-triceps-extension",
       "sourceImageId": "cable-overhead-triceps-extension",
       "sourceEnglishName": "Cable Overhead Triceps Extension",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-overhead-triceps-extension/start.webp",
         "end": "images/cable-overhead-triceps-extension/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "reverse-wrist-curl",
       "catalogName": "리버스 바벨 리스트 컬",
-      "referenceName": "리버스 바벨 리스트 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "reverse-wrist-curl",
       "sourceImageId": "reverse-wrist-curl",
       "sourceEnglishName": "Reverse Wrist Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/reverse-wrist-curl/start.webp",
         "end": "images/reverse-wrist-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-reverse-wrist-curl",
       "catalogName": "리버스 덤벨 리스트 컬",
-      "referenceName": "리버스 덤벨 리스트 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "dumbbell-reverse-wrist-curl",
       "sourceImageId": "dumbbell-reverse-wrist-curl",
       "sourceEnglishName": "Dumbbell Reverse Wrist Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-reverse-wrist-curl/start.webp",
         "end": "images/dumbbell-reverse-wrist-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "incline-curl",
       "catalogName": "인클라인 덤벨 컬",
-      "referenceName": "인클라인 덤벨 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "incline-dumbbell-curl",
       "sourceImageId": "incline-dumbbell-curl",
       "sourceEnglishName": "Incline Dumbbell Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/incline-dumbbell-curl/start.webp",
         "end": "images/incline-dumbbell-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "bench-dip",
       "catalogName": "벤치 딥스",
-      "referenceName": "벤치 딥스",
-      "referenceCategory": "팔",
       "sourceExerciseId": "bench-dip",
       "sourceImageId": "bench-dip",
       "sourceEnglishName": "Bench Dip",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/bench-dip/start.webp",
         "end": "images/bench-dip/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "wrist-roller",
       "catalogName": "리스트 롤러",
-      "referenceName": "리스트 롤러",
-      "referenceCategory": "팔",
       "sourceExerciseId": "wrist-roller",
       "sourceImageId": "wrist-roller",
       "sourceEnglishName": "Wrist Roller",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/wrist-roller/start.webp",
         "end": "images/wrist-roller/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-triceps-extension",
       "catalogName": "트라이셉 익스텐션 머신",
-      "referenceName": "트라이셉 익스텐션 머신",
-      "referenceCategory": "팔",
       "sourceExerciseId": "machine-triceps-extension",
       "sourceImageId": "machine-triceps-extension",
       "sourceEnglishName": "Machine Triceps Extension",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/machine-triceps-extension/start.webp",
         "end": "images/machine-triceps-extension/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "rope-pushdown",
       "catalogName": "로프 푸시다운",
-      "referenceName": "케이블 로프 푸시 다운",
-      "referenceCategory": "팔",
       "sourceExerciseId": "rope-pushdown",
       "sourceImageId": "tricep-pushdowns",
       "sourceEnglishName": "Rope Pushdown",
-      "matchType": "source-variant",
       "recordMode": "reps",
       "imageNote": "원본은 일반 케이블 푸시다운 이미지; 로프 손잡이는 그림에 생략",
       "aliases": [
@@ -2658,51 +2347,45 @@
       "sourceImages": {
         "start": "images/tricep-pushdowns/start.webp",
         "end": "images/tricep-pushdowns/end.webp"
-      }
+      },
+      "imageType": "source-variant"
     },
     {
       "catalogId": "concentration-curl",
       "catalogName": "컨센트레이션 컬",
-      "referenceName": "컨센트레이션 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "concentration-curl",
       "sourceImageId": "concentration-curl",
       "sourceEnglishName": "Concentration Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/concentration-curl/start.webp",
         "end": "images/concentration-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "reverse-curl",
       "catalogName": "리버스 이지바 컬",
-      "referenceName": "리버스 이지바 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "reverse-curl",
       "sourceImageId": "reverse-curl",
       "sourceEnglishName": "Reverse Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/reverse-curl/start.webp",
         "end": "images/reverse-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-skull-crusher",
       "catalogName": "덤벨 스컬 크러셔",
-      "referenceName": "덤벨 스컬 크러셔",
-      "referenceCategory": "팔",
       "sourceExerciseId": "dumbbell-skull-crusher",
       "sourceImageId": "dumbbell-skull-crusher",
       "sourceEnglishName": "Dumbbell Skull Crusher",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2711,252 +2394,222 @@
       "sourceImages": {
         "start": "images/dumbbell-skull-crusher/start.webp",
         "end": "images/dumbbell-skull-crusher/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "spider-curl",
       "catalogName": "이지바 스파이더 컬",
-      "referenceName": "이지바 스파이더 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "spider-curl",
       "sourceImageId": "spider-curl",
       "sourceEnglishName": "Spider Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/spider-curl/start.webp",
         "end": "images/spider-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "seated-dumbbell-curl",
       "catalogName": "시티드 덤벨 컬",
-      "referenceName": "시티드 덤벨 컬",
-      "referenceCategory": "팔",
       "sourceExerciseId": "seated-dumbbell-curl",
       "sourceImageId": "seated-dumbbell-curl",
       "sourceEnglishName": "Seated Dumbbell Curl",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/seated-dumbbell-curl/start.webp",
         "end": "images/seated-dumbbell-curl/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "sit-up",
       "catalogName": "싯업",
-      "referenceName": "싯업",
-      "referenceCategory": "복근",
       "sourceExerciseId": "sit-up",
       "sourceImageId": "sit-up",
       "sourceEnglishName": "Sit-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/sit-up/start.webp",
         "end": "images/sit-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "v-up",
       "catalogName": "브이 업",
-      "referenceName": "브이 업",
-      "referenceCategory": "복근",
       "sourceExerciseId": "v-up",
       "sourceImageId": "v-up",
       "sourceEnglishName": "V-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/v-up/start.webp",
         "end": "images/v-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "crunch",
       "catalogName": "크런치",
-      "referenceName": "크런치",
-      "referenceCategory": "복근",
       "sourceExerciseId": "crunches",
       "sourceImageId": "crunches",
       "sourceEnglishName": "Crunch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/crunches/start.webp",
         "end": "images/crunches/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "heel-taps",
       "catalogName": "힐 터치",
-      "referenceName": "힐 터치",
-      "referenceCategory": "복근",
       "sourceExerciseId": "heel-taps",
       "sourceImageId": "heel-taps",
       "sourceEnglishName": "Heel Taps",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/heel-taps/start.webp",
         "end": "images/heel-taps/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "leg-raise",
       "catalogName": "레그 레이즈",
-      "referenceName": "레그 레이즈",
-      "referenceCategory": "복근",
       "sourceExerciseId": "leg-raises",
       "sourceImageId": "leg-raises",
       "sourceEnglishName": "Leg Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/leg-raises/start.webp",
         "end": "images/leg-raises/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hanging-leg-raise",
       "catalogName": "행잉 레그 레이즈",
-      "referenceName": "행잉 레그 레이즈",
-      "referenceCategory": "복근",
       "sourceExerciseId": "hanging-leg-raise",
       "sourceImageId": "hanging-leg-raise",
       "sourceEnglishName": "Hanging Leg Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hanging-leg-raise/start.webp",
         "end": "images/hanging-leg-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "russian-twists",
       "catalogName": "러시안 트위스트",
-      "referenceName": "러시안 트위스트",
-      "referenceCategory": "복근",
       "sourceExerciseId": "russian-twists",
       "sourceImageId": "russian-twists",
       "sourceEnglishName": "Russian Twist",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/russian-twists/start.webp",
         "end": "images/russian-twists/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hollow-body-rock",
       "catalogName": "할로우 락",
-      "referenceName": "할로우 락",
-      "referenceCategory": "복근",
       "sourceExerciseId": "hollow-body-rock",
       "sourceImageId": "hollow-body-rock",
       "sourceEnglishName": "Hollow Body Rock",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hollow-body-rock/start.webp",
         "end": "images/hollow-body-rock/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hollow-body-hold",
       "catalogName": "할로우 포지션",
-      "referenceName": "할로우 포지션",
-      "referenceCategory": "복근",
       "sourceExerciseId": "hollow-body-hold",
       "sourceImageId": "hollow-body-hold",
       "sourceEnglishName": "Hollow Body Hold",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/hollow-body-hold/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "plank",
       "catalogName": "플랭크",
-      "referenceName": "플랭크",
-      "referenceCategory": "복근",
       "sourceExerciseId": "plank",
       "sourceImageId": "plank",
       "sourceEnglishName": "Plank",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/plank/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-side-bend",
       "catalogName": "덤벨 사이드 벤드",
-      "referenceName": "덤벨 사이드 벤드",
-      "referenceCategory": "복근",
       "sourceExerciseId": "dumbbell-side-bend",
       "sourceImageId": "dumbbell-side-bend",
       "sourceEnglishName": "Dumbbell Side Bend",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/dumbbell-side-bend/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "ab-rollout",
       "catalogName": "복근 롤아웃",
-      "referenceName": "복근 롤아웃",
-      "referenceCategory": "복근",
       "sourceExerciseId": "ab-wheel-rollout",
       "sourceImageId": "ab-wheel-rollout",
       "sourceEnglishName": "Ab Wheel Rollout",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/ab-wheel-rollout/start.webp",
         "end": "images/ab-wheel-rollout/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "bicycle-crunch",
       "catalogName": "바이시클 크런치",
-      "referenceName": "복근 에어 바이크",
-      "referenceCategory": "복근",
       "sourceExerciseId": "bicycle-crunch",
       "sourceImageId": "bicycle-crunch",
       "sourceEnglishName": "Bicycle Crunch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -2965,51 +2618,45 @@
       "sourceImages": {
         "start": "images/bicycle-crunch/start.webp",
         "end": "images/bicycle-crunch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "toes-to-bar",
       "catalogName": "토즈투 바",
-      "referenceName": "토즈투 바",
-      "referenceCategory": "복근",
       "sourceExerciseId": "toes-to-bar",
       "sourceImageId": "toes-to-bar",
       "sourceEnglishName": "Toes-to-Bar",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/toes-to-bar/start.webp",
         "end": "images/toes-to-bar/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hanging-knee-raise",
       "catalogName": "행잉 니 레이즈",
-      "referenceName": "행잉 니 레이즈",
-      "referenceCategory": "복근",
       "sourceExerciseId": "hanging-knee-raise",
       "sourceImageId": "hanging-knee-raise",
       "sourceEnglishName": "Hanging Knee Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hanging-knee-raise/start.webp",
         "end": "images/hanging-knee-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "ab-machine",
       "catalogName": "크런치 머신",
-      "referenceName": "복근 크런치 머신",
-      "referenceCategory": "복근",
       "sourceExerciseId": "machine-abdominal-crunch",
       "sourceImageId": "machine-abdominal-crunch",
       "sourceEnglishName": "Machine Abdominal Crunch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -3018,390 +2665,344 @@
       "sourceImages": {
         "start": "images/machine-abdominal-crunch/start.webp",
         "end": "images/machine-abdominal-crunch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cable-crunch",
       "catalogName": "케이블 크런치",
-      "referenceName": "케이블 크런치",
-      "referenceCategory": "복근",
       "sourceExerciseId": "cable-crunch",
       "sourceImageId": "cable-crunch",
       "sourceEnglishName": "Cable Crunch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cable-crunch/start.webp",
         "end": "images/cable-crunch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "reverse-crunch",
       "catalogName": "리버스 크런치",
-      "referenceName": "리버스 크런치",
-      "referenceCategory": "복근",
       "sourceExerciseId": "reverse-crunch",
       "sourceImageId": "reverse-crunch",
       "sourceEnglishName": "Reverse Crunch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/reverse-crunch/start.webp",
         "end": "images/reverse-crunch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "side-plank",
       "catalogName": "사이드 플랭크",
-      "referenceName": "사이드 플랭크",
-      "referenceCategory": "복근",
       "sourceExerciseId": "side-plank",
       "sourceImageId": "side-plank",
       "sourceEnglishName": "Side Plank",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/side-plank/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "decline-crunch",
       "catalogName": "디클라인 크런치",
-      "referenceName": "디클라인 크런치",
-      "referenceCategory": "복근",
       "sourceExerciseId": "decline-crunch",
       "sourceImageId": "decline-crunch",
       "sourceEnglishName": "Decline Crunch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/decline-crunch/start.webp",
         "end": "images/decline-crunch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "decline-sit-up",
       "catalogName": "디클라인 싯업",
-      "referenceName": "디클라인 싯업",
-      "referenceCategory": "복근",
       "sourceExerciseId": "decline-sit-up",
       "sourceImageId": "decline-sit-up",
       "sourceEnglishName": "Decline Sit Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/decline-sit-up/start.webp",
         "end": "images/decline-sit-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "oblique-crunch",
       "catalogName": "사이드 크런치",
-      "referenceName": "사이드 크런치",
-      "referenceCategory": "복근",
       "sourceExerciseId": "oblique-crunch",
       "sourceImageId": "oblique-crunch",
       "sourceEnglishName": "Oblique Crunch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/oblique-crunch/start.webp",
         "end": "images/oblique-crunch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "horizontal-cable-twist",
       "catalogName": "케이블 트위스트",
-      "referenceName": "케이블 트위스트",
-      "referenceCategory": "복근",
       "sourceExerciseId": "horizontal-cable-twist",
       "sourceImageId": "horizontal-cable-twist",
       "sourceEnglishName": "Horizontal Cable Twist",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/horizontal-cable-twist/start.webp",
         "end": "images/horizontal-cable-twist/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "seated-knee-tuck",
       "catalogName": "시티드 니업",
-      "referenceName": "시티드 니업",
-      "referenceCategory": "복근",
       "sourceExerciseId": "seated-knee-tuck",
       "sourceImageId": "seated-knee-tuck",
       "sourceEnglishName": "Seated Knee Tuck",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/seated-knee-tuck/start.webp",
         "end": "images/seated-knee-tuck/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dead-bug",
       "catalogName": "데드버그",
-      "referenceName": "데드버그",
-      "referenceCategory": "복근",
       "sourceExerciseId": "dead-bug",
       "sourceImageId": "dead-bug",
       "sourceEnglishName": "Dead Bug",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dead-bug/start.webp",
         "end": "images/dead-bug/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "bird-dog",
       "catalogName": "버드독",
-      "referenceName": "버드독",
-      "referenceCategory": "복근",
       "sourceExerciseId": "bird-dog",
       "sourceImageId": "bird-dog",
       "sourceEnglishName": "Bird Dog",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/bird-dog/start.webp",
         "end": "images/bird-dog/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "captains-chair-knee-raise",
       "catalogName": "캡틴스 체어 니 레이즈",
-      "referenceName": "캡틴스 체어 니 레이즈",
-      "referenceCategory": "복근",
       "sourceExerciseId": "captains-chair-knee-raise",
       "sourceImageId": "captains-chair-knee-raise",
       "sourceEnglishName": "Captain's Chair Knee Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/captains-chair-knee-raise/start.webp",
         "end": "images/captains-chair-knee-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "cat-cow",
       "catalogName": "캣 카우 스트레치",
-      "referenceName": "캣 카우 스트레치",
-      "referenceCategory": "복근",
       "sourceExerciseId": "cat-cow",
       "sourceImageId": "cat-cow",
       "sourceEnglishName": "Cat-Cow",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/cat-cow/start.webp",
         "end": "images/cat-cow/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "good-morning",
       "catalogName": "굿모닝 엑서사이즈",
-      "referenceName": "굿모닝 엑서사이즈",
-      "referenceCategory": "등",
       "sourceExerciseId": "good-morning",
       "sourceImageId": "good-morning",
       "sourceEnglishName": "Good Morning",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/good-morning/start.webp",
         "end": "images/good-morning/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "pull-up",
       "catalogName": "풀업",
-      "referenceName": "풀업",
-      "referenceCategory": "등",
       "sourceExerciseId": "pull-up",
       "sourceImageId": "pull-up",
       "sourceEnglishName": "Pull-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/pull-up/start.webp",
         "end": "images/pull-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "chin-up",
       "catalogName": "친업",
-      "referenceName": "친업",
-      "referenceCategory": "등",
       "sourceExerciseId": "chin-up",
       "sourceImageId": "chin-up",
       "sourceEnglishName": "Chin-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/chin-up/start.webp",
         "end": "images/chin-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "barbell-row",
       "catalogName": "바벨 로우",
-      "referenceName": "바벨 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "bent-over-row",
       "sourceImageId": "bent-over-row",
       "sourceEnglishName": "Bent-Over Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/bent-over-row/start.webp",
         "end": "images/bent-over-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "pendlay-row",
       "catalogName": "펜들레이 로우",
-      "referenceName": "펜들레이 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "pendlay-row",
       "sourceImageId": "pendlay-row",
       "sourceEnglishName": "Pendlay Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/pendlay-row/start.webp",
         "end": "images/pendlay-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "chest-supported-dumbbell-row",
       "catalogName": "덤벨 인클라인 로우",
-      "referenceName": "덤벨 인클라인 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "chest-supported-dumbbell-row",
       "sourceImageId": "chest-supported-dumbbell-row",
       "sourceEnglishName": "Chest-Supported Dumbbell Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/chest-supported-dumbbell-row/start.webp",
         "end": "images/chest-supported-dumbbell-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "inverted-row",
       "catalogName": "인버티드 로우",
-      "referenceName": "인버티드 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "inverted-row",
       "sourceImageId": "inverted-row",
       "sourceEnglishName": "Inverted Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/inverted-row/start.webp",
         "end": "images/inverted-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "onearm-db-row",
       "catalogName": "원암 덤벨 로우",
-      "referenceName": "원암 덤벨 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "dumbbell-row",
       "sourceImageId": "dumbbell-row",
       "sourceEnglishName": "Dumbbell Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-row/start.webp",
         "end": "images/dumbbell-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "barbell-pullover",
       "catalogName": "바벨 풀오버",
-      "referenceName": "바벨 풀오버",
-      "referenceCategory": "등",
       "sourceExerciseId": "barbell-pullover",
       "sourceImageId": "barbell-pullover",
       "sourceEnglishName": "Barbell Pullover",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/barbell-pullover/start.webp",
         "end": "images/barbell-pullover/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-row",
       "catalogName": "시티드 로우 머신",
-      "referenceName": "시티드 로우 머신",
-      "referenceCategory": "등",
       "sourceExerciseId": "machine-row",
       "sourceImageId": "machine-row",
       "sourceEnglishName": "Seated Machine Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/machine-row/start.webp",
         "end": "images/machine-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "seated-row",
       "catalogName": "시티드 로우",
-      "referenceName": "시티드 케이블 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "seated-cable-row",
       "sourceImageId": "seated-cable-row",
       "sourceEnglishName": "Seated Cable Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -3410,17 +3011,15 @@
       "sourceImages": {
         "start": "images/seated-cable-row/start.webp",
         "end": "images/seated-cable-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "lat-pulldown",
       "catalogName": "랫 풀다운",
-      "referenceName": "랫풀다운",
-      "referenceCategory": "등",
       "sourceExerciseId": "lat-pulldown",
       "sourceImageId": "lat-pulldown",
       "sourceEnglishName": "Lat Pulldown",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [
@@ -3429,272 +3028,240 @@
       "sourceImages": {
         "start": "images/lat-pulldown/start.webp",
         "end": "images/lat-pulldown/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "back-extensions",
       "catalogName": "하이퍼 익스텐션",
-      "referenceName": "하이퍼 익스텐션",
-      "referenceCategory": "등",
       "sourceExerciseId": "back-extensions",
       "sourceImageId": "back-extensions",
       "sourceEnglishName": "Back Extension",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/back-extensions/start.webp",
         "end": "images/back-extensions/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "reverse-grip-lat-pulldown",
       "catalogName": "언더그립 랫풀다운",
-      "referenceName": "언더그립 랫풀다운",
-      "referenceCategory": "등",
       "sourceExerciseId": "reverse-grip-lat-pulldown",
       "sourceImageId": "reverse-grip-lat-pulldown",
       "sourceEnglishName": "Reverse-Grip Lat Pulldown",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/reverse-grip-lat-pulldown/start.webp",
         "end": "images/reverse-grip-lat-pulldown/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "smith-machine-bent-over-row",
       "catalogName": "스미스머신 로우",
-      "referenceName": "스미스머신 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "smith-machine-bent-over-row",
       "sourceImageId": "smith-machine-bent-over-row",
       "sourceEnglishName": "Smith Machine Bent-Over Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/smith-machine-bent-over-row/start.webp",
         "end": "images/smith-machine-bent-over-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "arm-pulldown",
       "catalogName": "케이블 암 풀다운",
-      "referenceName": "케이블 암 풀다운",
-      "referenceCategory": "등",
       "sourceExerciseId": "straight-arm-pulldown",
       "sourceImageId": "straight-arm-pulldown",
       "sourceEnglishName": "Straight-Arm Pulldown",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/straight-arm-pulldown/start.webp",
         "end": "images/straight-arm-pulldown/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "assisted-pull-up",
       "catalogName": "어시스트 풀업 머신",
-      "referenceName": "어시스트 풀업 머신",
-      "referenceCategory": "등",
       "sourceExerciseId": "assisted-pull-up",
       "sourceImageId": "assisted-pull-up",
       "sourceEnglishName": "Assisted Pull-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/assisted-pull-up/start.webp",
         "end": "images/assisted-pull-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "reverse-grip-barbell-row",
       "catalogName": "언더그립 바벨 로우",
-      "referenceName": "언더그립 바벨 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "reverse-grip-barbell-row",
       "sourceImageId": "reverse-grip-barbell-row",
       "sourceEnglishName": "Reverse Grip Barbell Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/reverse-grip-barbell-row/start.webp",
         "end": "images/reverse-grip-barbell-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "seal-row",
       "catalogName": "라잉 바벨 로우",
-      "referenceName": "라잉 바벨 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "seal-row",
       "sourceImageId": "seal-row",
       "sourceEnglishName": "Seal Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/seal-row/start.webp",
         "end": "images/seal-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-high-row",
       "catalogName": "하이 로우 머신",
-      "referenceName": "하이 로우 머신",
-      "referenceCategory": "등",
       "sourceExerciseId": "machine-high-row",
       "sourceImageId": "machine-high-row",
       "sourceEnglishName": "Machine High Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/machine-high-row/start.webp",
         "end": "images/machine-high-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "rack-pull",
       "catalogName": "랙풀",
-      "referenceName": "랙풀",
-      "referenceCategory": "등",
       "sourceExerciseId": "rack-pull",
       "sourceImageId": "rack-pull",
       "sourceEnglishName": "Rack Pull",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/rack-pull/start.webp",
         "end": "images/rack-pull/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "neutral-grip-pull-up",
       "catalogName": "패러럴그립 풀업",
-      "referenceName": "패러럴그립 풀업",
-      "referenceCategory": "등",
       "sourceExerciseId": "neutral-grip-pull-up",
       "sourceImageId": "neutral-grip-pull-up",
       "sourceEnglishName": "Neutral Grip Pull Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/neutral-grip-pull-up/start.webp",
         "end": "images/neutral-grip-pull-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "single-arm-cable-lat-pulldown",
       "catalogName": "원암 케이블 랫풀다운",
-      "referenceName": "원암 케이블 랫풀다운",
-      "referenceCategory": "등",
       "sourceExerciseId": "single-arm-cable-lat-pulldown",
       "sourceImageId": "lat-pulldown",
       "sourceEnglishName": "Single-Arm Cable Lat Pulldown",
-      "matchType": "source-variant",
       "recordMode": "reps",
       "imageNote": "원본은 양팔 랫 풀다운 이미지; 원암 변형",
       "aliases": [],
       "sourceImages": {
         "start": "images/lat-pulldown/start.webp",
         "end": "images/lat-pulldown/end.webp"
-      }
+      },
+      "imageType": "source-variant"
     },
     {
       "catalogId": "kettlebell-row",
       "catalogName": "원암 케틀벨 로우",
-      "referenceName": "원암 케틀벨 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "kettlebell-row",
       "sourceImageId": "kettlebell-row",
       "sourceEnglishName": "Kettlebell Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/kettlebell-row/start.webp",
         "end": "images/kettlebell-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "close-grip-lat-pulldown",
       "catalogName": "클로즈그립 랫풀다운",
-      "referenceName": "클로즈그립 랫풀다운",
-      "referenceCategory": "등",
       "sourceExerciseId": "close-grip-lat-pulldown",
       "sourceImageId": "close-grip-lat-pulldown",
       "sourceEnglishName": "Close-Grip Lat Pulldown",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/close-grip-lat-pulldown/start.webp",
         "end": "images/close-grip-lat-pulldown/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "chest-supported-t-bar-row",
       "catalogName": "체스트 서포티드 티바 로우",
-      "referenceName": "체스트 서포티드 티바 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "chest-supported-t-bar-row",
       "sourceImageId": "chest-supported-t-bar-row",
       "sourceEnglishName": "Chest-Supported T-Bar Row",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/chest-supported-t-bar-row/start.webp",
         "end": "images/chest-supported-t-bar-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "machine-pullover",
       "catalogName": "풀오버 머신",
-      "referenceName": "풀오버 머신",
-      "referenceCategory": "등",
       "sourceExerciseId": "machine-pullover",
       "sourceImageId": "machine-pullover",
       "sourceEnglishName": "Machine Pullover",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/machine-pullover/start.webp",
         "end": "images/machine-pullover/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "snatch",
       "catalogName": "스내치",
-      "referenceName": "스내치",
-      "referenceCategory": "역도",
       "sourceExerciseId": "snatch",
       "sourceImageId": "snatch",
       "sourceEnglishName": "Snatch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
@@ -3702,68 +3269,60 @@
         "start": "images/snatch/start.webp",
         "mid": "images/snatch/mid.webp",
         "end": "images/snatch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "kettlebell-snatch",
       "catalogName": "케틀벨 스내치",
-      "referenceName": "케틀벨 스내치",
-      "referenceCategory": "역도",
       "sourceExerciseId": "kettlebell-snatch",
       "sourceImageId": "kettlebell-snatch",
       "sourceEnglishName": "Kettlebell Snatch",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/kettlebell-snatch/start.webp",
         "end": "images/kettlebell-snatch/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "hang-clean",
       "catalogName": "행 클린",
-      "referenceName": "행 클린",
-      "referenceCategory": "역도",
       "sourceExerciseId": "hang-clean",
       "sourceImageId": "hang-clean",
       "sourceEnglishName": "Hang Clean",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/hang-clean/start.webp",
         "end": "images/hang-clean/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "kettlebell-clean",
       "catalogName": "케틀벨 클린",
-      "referenceName": "케틀벨 클린",
-      "referenceCategory": "역도",
       "sourceExerciseId": "kettlebell-clean",
       "sourceImageId": "kettlebell-clean",
       "sourceEnglishName": "Kettlebell Clean",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/kettlebell-clean/start.webp",
         "end": "images/kettlebell-clean/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "treadmill-run",
       "catalogName": "트레드밀 달리기",
-      "referenceName": "트레드밀",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "treadmill-run",
       "sourceImageId": "treadmill-run",
       "sourceEnglishName": "Treadmill Run",
-      "matchType": "matched",
       "recordMode": "distance",
       "imageNote": null,
       "aliases": [
@@ -3771,150 +3330,132 @@
       ],
       "sourceImages": {
         "hold": "images/treadmill-run/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "stationary-bike",
       "catalogName": "싸이클",
-      "referenceName": "싸이클",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "stationary-bike",
       "sourceImageId": "stationary-bike",
       "sourceEnglishName": "Stationary Bike",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/stationary-bike/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "rowing-machine",
       "catalogName": "로잉 머신",
-      "referenceName": "로잉 머신",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "rowing-machine",
       "sourceImageId": "rowing-machine",
       "sourceEnglishName": "Rowing Machine",
-      "matchType": "matched",
       "recordMode": "distance",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/rowing-machine/start.webp",
         "end": "images/rowing-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "jump-rope",
       "catalogName": "줄넘기",
-      "referenceName": "줄넘기",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "jump-rope",
       "sourceImageId": "jump-rope",
       "sourceEnglishName": "Jump Rope",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/jump-rope/start.webp",
         "end": "images/jump-rope/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "air-bike",
       "catalogName": "어썰트 바이크",
-      "referenceName": "어썰트 바이크",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "air-bike",
       "sourceImageId": "air-bike",
       "sourceEnglishName": "Air Bike",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/air-bike/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "stair-climber",
       "catalogName": "스텝밀",
-      "referenceName": "스텝밀",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "stair-climber",
       "sourceImageId": "stair-climber",
       "sourceEnglishName": "Stair Climber",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "hold": "images/stair-climber/hold.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "elliptical",
       "catalogName": "일립티컬 머신",
-      "referenceName": "일립티컬 머신",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "elliptical",
       "sourceImageId": "elliptical",
       "sourceEnglishName": "Elliptical",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/elliptical/start.webp",
         "end": "images/elliptical/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "ski-machine",
       "catalogName": "스키 머신",
-      "referenceName": "스키 머신",
-      "referenceCategory": "유산소",
       "sourceExerciseId": "ski-machine",
       "sourceImageId": "ski-machine",
       "sourceEnglishName": "Ski Machine",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/ski-machine/start.webp",
         "end": "images/ski-machine/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "thruster",
       "catalogName": "쓰러스터",
-      "referenceName": "쓰러스터",
-      "referenceCategory": "기타",
       "sourceExerciseId": "thruster",
       "sourceImageId": "thruster",
       "sourceEnglishName": "Thruster",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/thruster/start.webp",
         "end": "images/thruster/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "burpees",
       "catalogName": "버피",
-      "referenceName": "버피",
-      "referenceCategory": "기타",
       "sourceExerciseId": "burpees",
       "sourceImageId": "burpees",
       "sourceEnglishName": "Burpee",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
@@ -3922,102 +3463,90 @@
         "start": "images/burpees/start.webp",
         "mid": "images/burpees/mid.webp",
         "end": "images/burpees/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "kettlebell-swing",
       "catalogName": "케틀벨 스윙",
-      "referenceName": "케틀벨 스윙",
-      "referenceCategory": "기타",
       "sourceExerciseId": "kettlebell-swing",
       "sourceImageId": "kettlebell-swing",
       "sourceEnglishName": "Kettlebell Swing",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/kettlebell-swing/start.webp",
         "end": "images/kettlebell-swing/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "farmers-walk",
       "catalogName": "파머스 워크",
-      "referenceName": "파머스 워크",
-      "referenceCategory": "기타",
       "sourceExerciseId": "farmers-walk",
       "sourceImageId": "farmers-walk",
       "sourceEnglishName": "Farmer's Walk",
-      "matchType": "matched",
       "recordMode": "distance",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/farmers-walk/start.webp",
         "end": "images/farmers-walk/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "mountain-climbers",
       "catalogName": "마운틴 클라이머",
-      "referenceName": "마운틴 클라이머",
-      "referenceCategory": "기타",
       "sourceExerciseId": "mountain-climbers",
       "sourceImageId": "mountain-climbers",
       "sourceEnglishName": "Mountain Climber",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/mountain-climbers/start.webp",
         "end": "images/mountain-climbers/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "box-jump",
       "catalogName": "박스 점프",
-      "referenceName": "박스 점프",
-      "referenceCategory": "기타",
       "sourceExerciseId": "box-jump",
       "sourceImageId": "box-jump",
       "sourceEnglishName": "Box Jump",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/box-jump/start.webp",
         "end": "images/box-jump/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "jumping-jacks",
       "catalogName": "점핑 잭",
-      "referenceName": "점핑 잭",
-      "referenceCategory": "기타",
       "sourceExerciseId": "jumping-jacks",
       "sourceImageId": "jumping-jacks",
       "sourceEnglishName": "Jumping Jack",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/jumping-jacks/start.webp",
         "end": "images/jumping-jacks/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "muscle-up",
       "catalogName": "바 머슬업",
-      "referenceName": "바 머슬업",
-      "referenceCategory": "기타",
       "sourceExerciseId": "muscle-up",
       "sourceImageId": "muscle-up",
       "sourceEnglishName": "Muscle-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
@@ -4025,68 +3554,60 @@
         "start": "images/muscle-up/start.webp",
         "mid": "images/muscle-up/mid.webp",
         "end": "images/muscle-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "battle-rope-double-waves",
       "catalogName": "배틀링 로프",
-      "referenceName": "배틀링 로프",
-      "referenceCategory": "기타",
       "sourceExerciseId": "battle-rope-double-waves",
       "sourceImageId": "battle-rope-double-waves",
       "sourceEnglishName": "Battle Rope Double Waves",
-      "matchType": "matched",
       "recordMode": "duration",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/battle-rope-double-waves/start.webp",
         "end": "images/battle-rope-double-waves/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "dumbbell-thruster",
       "catalogName": "덤벨 쓰러스터",
-      "referenceName": "덤벨 쓰러스터",
-      "referenceCategory": "기타",
       "sourceExerciseId": "dumbbell-thruster",
       "sourceImageId": "dumbbell-thruster",
       "sourceEnglishName": "Dumbbell Thruster",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/dumbbell-thruster/start.webp",
         "end": "images/dumbbell-thruster/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "inchworm",
       "catalogName": "인치웜",
-      "referenceName": "인치웜",
-      "referenceCategory": "기타",
       "sourceExerciseId": "inchworm",
       "sourceImageId": "inchworm",
       "sourceEnglishName": "Inchworm",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/inchworm/start.webp",
         "end": "images/inchworm/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "turkish-get-up",
       "catalogName": "터키쉬 겟업",
-      "referenceName": "터키쉬 겟업",
-      "referenceCategory": "기타",
       "sourceExerciseId": "turkish-get-up",
       "sourceImageId": "turkish-get-up",
       "sourceEnglishName": "Turkish Get-Up",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
@@ -4094,68 +3615,60 @@
         "start": "images/turkish-get-up/start.webp",
         "mid": "images/turkish-get-up/mid.webp",
         "end": "images/turkish-get-up/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "wall-tibialis-raise",
       "catalogName": "티비알리스 레이즈",
-      "referenceName": "티비알리스 레이즈",
-      "referenceCategory": "하체",
       "sourceExerciseId": "wall-tibialis-raise",
       "sourceImageId": "wall-tibialis-raise",
       "sourceEnglishName": "Wall Tibialis Raise",
-      "matchType": "annotated",
       "recordMode": "reps",
       "imageNote": "맨몸 전경골근 운동; 원본은 벽 활용 버전",
       "aliases": [],
       "sourceImages": {
         "start": "images/wall-tibialis-raise/start.webp",
         "end": "images/wall-tibialis-raise/end.webp"
-      }
+      },
+      "imageType": "annotated"
     },
     {
       "catalogId": "prone-y-raise",
       "catalogName": "Y 레이즈",
-      "referenceName": "Y 레이즈",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "prone-y-raise",
       "sourceImageId": "prone-y-raise",
       "sourceEnglishName": "Prone Y-Raise",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/prone-y-raise/start.webp",
         "end": "images/prone-y-raise/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "landmine-press",
       "catalogName": "원암 랜드마인 프레스",
-      "referenceName": "원암 랜드마인 프레스",
-      "referenceCategory": "어깨",
       "sourceExerciseId": "landmine-press",
       "sourceImageId": "landmine-press",
       "sourceEnglishName": "Landmine Press",
-      "matchType": "matched",
       "recordMode": "reps",
       "imageNote": null,
       "aliases": [],
       "sourceImages": {
         "start": "images/landmine-press/start.webp",
         "end": "images/landmine-press/end.webp"
-      }
+      },
+      "imageType": "direct"
     },
     {
       "catalogId": "single-arm-cable-row",
       "catalogName": "원암 스탠딩 케이블 로우",
-      "referenceName": "스탠딩 케이블 로우",
-      "referenceCategory": "등",
       "sourceExerciseId": "single-arm-cable-row",
       "sourceImageId": "single-arm-cable-row",
       "sourceEnglishName": "Single-Arm Cable Row",
-      "matchType": "annotated",
       "recordMode": "reps",
       "imageNote": "원본은 한 팔로 하는 스탠딩 로우",
       "aliases": [
@@ -4164,7 +3677,8 @@
       "sourceImages": {
         "start": "images/single-arm-cable-row/start.webp",
         "end": "images/single-arm-cable-row/end.webp"
-      }
+      },
+      "imageType": "annotated"
     },
     {
       "catalogId": "tbar-row",
@@ -4172,12 +3686,13 @@
       "sourceExerciseId": "t-bar-row",
       "sourceImageId": "t-bar-row",
       "sourceEnglishName": "T-Bar Row",
-      "matchType": "legacy",
       "recordMode": "reps",
       "sourceImages": {
         "start": "images/t-bar-row/start.webp",
         "end": "images/t-bar-row/end.webp"
-      }
+      },
+      "imageType": "direct"
     }
-  ]
+  ],
+  "imageCount": 242
 }

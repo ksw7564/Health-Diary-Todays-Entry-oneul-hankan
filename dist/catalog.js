@@ -1,6 +1,6 @@
-/* Exercise catalog: independently curated exercise-name crosswalk, licensed
+/* Exercise catalog: independently curated exercise catalog, licensed
    CC0 3D exercise images. See assets/exercises/credits.json for source IDs,
-   reference matches, image variant notes, source revision and license.
+   image variant notes, source revision and license.
    Preserve existing names/IDs to maintain history comparisons. */
 'use strict';
 const ExerciseCatalog=(()=>{
