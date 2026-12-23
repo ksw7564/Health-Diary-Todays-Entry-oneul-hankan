@@ -92,3 +92,33 @@
 /* Prevent the gallery's inner scroll container from shrinking image rows. */
 #catalogDialog .catalog-grid{grid-auto-rows:max-content;align-items:start}
 #catalogDialog .catalog-item .catalog-art{flex:0 0 auto;align-self:stretch;aspect-ratio:320/232;max-height:none}
+/* v9: offline exercise search and personal exercise dictionary. */
+#catalogDialog .catalog-search-row{flex:none;margin-bottom:5px}
+.catalog-search-controls{display:flex;gap:7px;align-items:stretch}
+.catalog-search-controls input{flex:1;min-width:0;margin-top:4px}
+.catalog-search-controls button{flex:none;white-space:nowrap;margin-top:4px;min-height:42px;padding:5px 9px;font-size:.86rem;color:var(--green)}
+#catalogDialog .catalog-groups{gap:5px;margin:5px 0}
+#catalogDialog .catalog-filter{min-height:36px;min-width:46px;font-size:.82rem;padding:4px 7px}
+.catalog-similar,.catalog-alias{font-size:.75rem;line-height:1.35;color:#c7d9bf;font-weight:600;overflow-wrap:anywhere}
+.catalog-similar{color:#e5d19a;padding:2px 5px;background:#423c22;border-radius:6px}
+.catalog-no-results{grid-column:1/-1;background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:17px;color:var(--muted)}
+.catalog-no-results strong{color:var(--text);display:block;margin-bottom:6px}
+.catalog-custom-card{display:flex;flex-direction:column;gap:5px;min-width:0}
+.catalog-custom-card .catalog-item{width:100%}
+.catalog-custom-delete{color:#ffc0b8;font-size:.78rem;min-height:34px}
+.custom-exercise-form{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:11px}
+.custom-exercise-form>label{flex:none}
+.custom-exercise-form select{display:block;width:100%;font:inherit;border:1px solid #435046;background:#141a16;color:var(--text);border-radius:8px;padding:10px 8px;min-height:42px;margin-top:4px}
+.custom-exercise-form .dialog-foot{margin-top:6px;position:sticky;bottom:0;flex:none}
+@media(max-width:370px){#catalogDialog .catalog-filter{font-size:.76rem;min-width:42px;padding:4px 5px}.catalog-search-controls button{font-size:.8rem;padding:5px 6px}}
+#catalogDialog .catalog-filter{flex:0 1 auto}
+/* Inline autocomplete opens only for the active exercise; the ordinary row stays compact. */
+.inline-suggestions{grid-column:1/-1;background:#17231c;border:1px solid #52663c;border-radius:10px;padding:7px;max-height:230px;overflow:auto;overscroll-behavior:contain}
+.inline-title{margin:0 0 4px;color:var(--green);font-size:.79rem;font-weight:800}
+.inline-result{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:6px 8px;min-height:42px;border-radius:6px;background:transparent;border-color:transparent}
+.inline-result+ .inline-result{border-top:1px solid #344238}
+.inline-result strong{color:var(--text);font-size:.91rem;font-weight:800}
+.inline-result span{font-size:.76rem;line-height:1.3;color:var(--muted);font-weight:500}
+.inline-result:hover,.inline-result:focus-visible{background:#263724;border-color:#607944}
+.inline-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.inline-actions button{font-size:.78rem;min-height:34px;color:var(--green);padding:4px 8px}

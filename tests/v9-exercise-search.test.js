@@ -1,0 +1,40 @@
+/* Offline regression tests: no personal data, browser or network. */
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const base=process.argv[2]||'dist';let el=new Map(),saved=null;
+const fake=id=>({id,value:'',checked:true,hidden:false,disabled:false,scrollTop:0,innerHTML:'',textContent:'',classList:{toggle(){}},setAttribute(){},addEventListener(t,fn){this['on'+t]=fn},querySelector(){return null},querySelectorAll(){return []},showModal(){},close(){},scrollIntoView(){},focus(){}});
+const document={getElementById(id){if(!el.has(id))el.set(id,fake(id));return el.get(id)},addEventListener(){}};
+const ctx=vm.createContext({document,localStorage:{getItem(k){return k==='calendar-lift-v1'?saved:null},setItem(k,v){if(k==='calendar-lift-v1')saved=v}},console,Date,Intl,JSON,Array,Set,Math,Number,String,Boolean,globalThis:{},confirm:()=>true});
+for(const file of ['catalog.js','exercise-search.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
+const E=vm.runInContext('ExerciseCatalog.items',ctx),S=vm.runInContext('ExerciseSearch',ctx);
+assert.equal(E.length,242);assert(E.every(x=>x.englishName&&x.image));assert.equal(S.search(E,'벤치 프레스')[0].item.name,'벤치프레스');assert.equal(S.search(E,'bench press')[0].item.name,'벤치프레스');assert.equal(S.search(E,'벤치프래스')[0].item.name,'벤치프레스');assert.equal(S.search(E,'밴치 프래스')[0].item.name,'벤치프레스');assert.equal(S.search(E,'bnech pres')[0].item.name,'벤치프레스');assert.equal(S.search(E,'벤프')[0].item.name,'벤치프레스');assert.equal(S.search(E,'RDL')[0].item.name,'루마니안 데드리프트');assert.equal(S.search(E,'사레레')[0].item.name,'사이드 레터럴 레이즈');assert.equal(S.search(E,'ㅂㅊㅍㄹㅅ')[0].item.name,'벤치프레스');assert.equal(S.search(E,'zzzzzyyy').length,0);
+assert(S.hasExact(E,'벤치 프레스'));assert(S.hasExact(E,'bench press'));
+const custom={id:'custom-test-1',name:'테스트 케이블 운동',group:'등',equipment:'케이블',aliases:['test cable','테케']};
+let c=S.cleanCustoms([custom]);assert.equal(c[0].mode,'reps');assert.equal(S.search([...E,...c],'테케')[0].item.id,custom.id);assert.throws(()=>S.cleanCustoms([custom,custom]));
+// Simulate selecting an existing and a custom item.
+vm.runInContext("draft={id:'mock',date:todayKey(),exercises:[{name:'벤치프레스',groups:[{kg:40,reps:10,count:3}]}]};catalogTarget=0;chooseCatalogItem(ExerciseCatalog.items.find(x=>x.name==='덤벨 벤치프레스'))",ctx);
+let draft=vm.runInContext('draft',ctx);assert.equal(draft.exercises[0].name,'덤벨 벤치프레스');assert.equal(draft.exercises[0].groups[0].kg,40);assert.equal(draft.exercises[0].groups[0].count,3);
+el.get('customName')||document.getElementById('customName');
+document.getElementById('customName').value=custom.name;document.getElementById('customGroup').value='등';document.getElementById('customEquipment').value='케이블';document.getElementById('customAliases').value='test cable,테케';document.getElementById('customExerciseForm').onsubmit({preventDefault(){}});
+let persisted=JSON.parse(saved);assert.equal(persisted.customExercises.length,1);assert.equal(persisted.customExercises[0].name,custom.name);assert.equal(vm.runInContext('draft.exercises[1].name',ctx),custom.name);
+assert.equal(S.search(vm.runInContext('catalogItems()',ctx),'test cable')[0].item.name,custom.name);
+assert.deepEqual(JSON.parse(JSON.stringify(vm.runInContext('parseBackup(JSON.stringify({version:1,entries:[]}))',ctx))),[]);
+vm.runInContext("catalogGroup='내 운동';catalogQuery='테케';renderCatalog();",ctx);assert(el.get('catalogGrid').innerHTML.includes('테스트 케이블 운동'));
+assert.equal(S.cleanCustoms(persisted.customExercises)[0].name,custom.name);
+console.log('PASS 242 English/aliases, Korean+English typos, initials, no results, duplicate rejection, custom persistence and search, selected set preservation, v1 backup compatibility.');
+(async()=>{
+ const imp=document.getElementById('importFile');
+ const before=JSON.parse(saved);
+ const f=raw=>({size:raw.length,text:async()=>raw});
+ // An older backup lacking customExercises must not discard the user's dictionary.
+ await imp.onchange({target:{files:[f(JSON.stringify({version:1,entries:[]}))],value:''}});
+ assert.equal(JSON.parse(saved).customExercises.length,before.customExercises.length);
+ // Current format restores the explicit dictionary.
+ await imp.onchange({target:{files:[f(JSON.stringify({version:1,entries:[],customExercises:[]}))],value:''}});
+ assert.equal(JSON.parse(saved).customExercises.length,0);
+ await imp.onchange({target:{files:[f(JSON.stringify({version:1,entries:[],customExercises:before.customExercises}))],value:''}});
+ assert.equal(JSON.parse(saved).customExercises[0].name,custom.name);
+ const valid=saved;
+ await imp.onchange({target:{files:[f(JSON.stringify({version:1,entries:[],customExercises:[{id:'malformed'}]}))],value:''}});
+ assert.equal(saved,valid);
+ console.log('PASS v1 legacy backup preserves dictionary, current backup restores dictionary, malformed import leaves stored data unchanged.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

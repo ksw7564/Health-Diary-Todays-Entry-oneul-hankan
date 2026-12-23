@@ -49,14 +49,14 @@ const fmt=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'l
 const num=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let entries=[], selected=todayKey(), month=selected.slice(0,7), mode, draft, sourceHint, comparisonSource=null, historyContext='today';
-let samplePreference=null;
+let samplePreference=null,customExercises=[];
 function notice(s,bad=false){const el=$('notice');el.textContent=s;el.hidden=!s;el.classList.toggle('bad',bad)}
-try{const saved=localStorage.getItem(key);if(saved)entries=parseBackup(saved)}catch{notice('저장된 기록을 읽지 못했어요. 백업 파일이 있다면 복원할 수 있어요.',true)}
+try{const saved=localStorage.getItem(key);if(saved){entries=parseBackup(saved);customExercises=ExerciseSearch.cleanCustoms(JSON.parse(saved).customExercises??[])}}catch{notice('저장된 기록 또는 운동 사전을 읽지 못했어요. 백업 파일이 있다면 복원할 수 있어요.',true)}
 try{const pref=localStorage.getItem('calendar-lift-show-samples-v2');if(pref==='yes'||pref==='no')samplePreference=pref==='yes'}catch{}
 const showSamples=()=>samplePreference??true;
-function save(list){
-  localStorage.setItem(key,JSON.stringify({version:1,entries:list}));
-  entries=list;
+function save(list,custom=customExercises){
+  localStorage.setItem(key,JSON.stringify({version:1,entries:list,customExercises:custom}));
+  entries=list;customExercises=custom;
 }
 const allEntries=()=>showSamples()?[...entries,...samples]:entries;
 const getById=id=>[...entries,...samples].find(x=>x.id===id);
@@ -188,14 +188,14 @@ function renderEditor(){
       return '<div class="log-cols log-row">'+input('kg','중량','decimal',9999,'0.01',0)+input('reps','횟수','numeric',999,1,1)+input('count','세트','numeric',30,1,1)+'<button class="log-delete danger" data-edit="removeGroup" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' 삭제"'+(e.groups.length===1?' disabled':'')+'>×</button></div>';
     }).join('');
     const previous=previousMarkup(e);
-    return '<div class="log-exercise"><div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명">'+esc(e.name)+'</textarea><button class="log-action catalog-replace" type="button" data-catalog-row="'+i+'" aria-label="종목 '+(i+1)+' 그림으로 선택">그림 선택</button><button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button></div><div class="log-right">'+rows+'<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div><div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div></div></div>';
+    return '<div class="log-exercise"><div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명 검색" aria-controls="inline-suggestions-'+i+'">'+esc(e.name)+'</textarea><button class="log-action catalog-replace" type="button" data-catalog-row="'+i+'" aria-label="종목 '+(i+1)+' 그림으로 선택">그림 선택</button><button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button></div><div class="log-right">'+rows+'<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div><div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div></div><div class="inline-suggestions" id="inline-suggestions-'+i+'" data-inline-list="'+i+'" role="region" aria-label="종목 '+(i+1)+' 추천 목록" hidden></div></div>';
   }).join('');
   $('addExercise').disabled=draft.exercises.length>=30;
   $('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
-  if(field==='name'){draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison()}
+  if(field==='name'){draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison();if(!e.isComposing)renderInlineSuggestions(Number(i));}
   else {
     const ex=draft.exercises[i];
     ex.groups[j][field]=t.value;
@@ -208,6 +208,16 @@ $('exerciseList').addEventListener('input',e=>{
   }
 });
 $('exerciseList').addEventListener('click',e=>{
+  const inlinePick=e.target.closest('[data-inline-pick]');
+  if(inlinePick){
+    const i=Number(inlinePick.dataset.i),item=catalogItems().find(x=>x.id===inlinePick.dataset.inlinePick);
+    if(item&&item.mode==='reps'&&draft.exercises[i]){draft.exercises[i].name=item.name;renderEditor();$('exerciseList').querySelector('[data-field="kg"][data-i="'+i+'"][data-j="0"]')?.focus({preventScroll:true});}
+    return;
+  }
+  const inlineMore=e.target.closest('[data-inline-more]');
+  if(inlineMore){const i=Number(inlineMore.dataset.inlineMore);openCatalog(i,draft.exercises[i]?.name||'');return;}
+  const inlineRegister=e.target.closest('[data-inline-register]');
+  if(inlineRegister){const i=Number(inlineRegister.dataset.inlineRegister);openCatalog(i,draft.exercises[i]?.name||'');openCustomForm();return;}
   const picker=e.target.closest('[data-catalog-row]');if(picker){openCatalog(Number(picker.dataset.catalogRow));return;}
   const t=e.target.closest('[data-edit]');if(!t)return;
   const {edit,i,j}=t.dataset, ex=draft.exercises[i];
@@ -228,48 +238,138 @@ $('exerciseList').addEventListener('click',e=>{
   $('exerciseList').querySelector(selector)?.focus({preventScroll:true});
 });
 $('addExercise').onclick=()=>{if(draft.exercises.length<30){draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});renderEditor();$('exerciseList').querySelector('[data-field="name"][data-i="'+(draft.exercises.length-1)+'"]').focus()}};
-// The picture picker chooses a specific exercise, not a body-part label.
-let catalogTarget=null, catalogGroup='가슴';
-function openCatalog(target=null){
+// Search and register exact movements, without changing the saved workout schema.
+let catalogTarget=null, catalogGroup='가슴',catalogBaseGroup='가슴',catalogQuery='',catalogRegistering=false;
+const catalogItems=()=>[...ExerciseCatalog.items,...customExercises];
+const catalogFilters=()=>['전체',...ExerciseCatalog.groups,'내 운동'];
+function showCatalogForm(show){
+  catalogRegistering=show;
+  for(const id of ['catalogSearchRow','catalogGroups','catalogCount','catalogGrid','catalogDisclaimer'])$(id).hidden=show;
+  $('customExerciseForm').hidden=!show;
+  $('catalogTitle').textContent=show?'내 운동 등록':'운동 종목 선택';
+  $('customError').hidden=true;
+}
+function hideInlineSuggestions(except=-1){
+  for(const node of $('exerciseList').querySelectorAll('[data-inline-list]')){
+    if(Number(node.dataset.inlineList)!==except){node.hidden=true;node.innerHTML='';}
+  }
+}
+function renderInlineSuggestions(i){
+  if(!draft?.exercises[i])return;
+  hideInlineSuggestions(i);
+  const list=$('inline-suggestions-'+i),q=draft.exercises[i].name.trim();
+  if(!q||!ExerciseSearch.normalize(q)){list.hidden=true;list.innerHTML='';return;}
+  const found=ExerciseSearch.search(catalogItems(),q).filter(r=>r.item.mode==='reps');
+  const shown=found.slice(0,6);
+  const title=shown.length?(shown[0].match==='fuzzy'?'비슷한 운동 종목':'운동 종목 추천'):'일치하는 종목이 없어요.';
+  const rows=shown.map(r=>'<button class="inline-result" type="button" data-inline-pick="'+esc(r.item.id)+'" data-i="'+i+'"><strong>'+esc(r.item.name)+'</strong><span>'+esc(r.item.group)+' · '+esc(r.item.equipment)+(r.match==='fuzzy'?' · 유사 검색':'')+'</span></button>').join('');
+  const more=found.length>6?'<button class="quiet inline-more" type="button" data-inline-more="'+i+'">전체 결과 보기 ('+found.length+'종목)</button>':'';
+  const register=ExerciseSearch.hasExact(catalogItems(),q)?'':'<button class="quiet inline-register" type="button" data-inline-register="'+i+'">+ 이 이름으로 직접 등록</button>';
+  list.innerHTML='<p class="inline-title">'+title+'</p>'+rows+(register||more?'<div class="inline-actions">'+more+register+'</div>':'');
+  list.hidden=false;
+}
+$('exerciseList').addEventListener('compositionend',e=>{
+  const t=e.target;if(t.dataset.field==='name'&&draft?.exercises[Number(t.dataset.i)]){draft.exercises[Number(t.dataset.i)].name=t.value;refreshComparison();renderInlineSuggestions(Number(t.dataset.i));}
+});
+$('exerciseList').addEventListener('focusin',e=>{
+  const t=e.target;if(t.dataset.field==='name')renderInlineSuggestions(Number(t.dataset.i));
+  else if(!t.closest('[data-inline-list]'))hideInlineSuggestions();
+});
+$('exerciseList').addEventListener('keydown',e=>{
+  const t=e.target;if(t.dataset.field!=='name')return;
+  const list=$('inline-suggestions-'+t.dataset.i);
+  if(list.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hideInlineSuggestions();}
+  else if(e.key==='ArrowDown'&&!e.shiftKey&&!e.altKey){const b=list.querySelector('button');if(b){e.preventDefault();b.focus();}}
+});
+$('workoutForm').addEventListener('focusin',e=>{if(!e.target.closest('#exerciseList'))hideInlineSuggestions();});
+function openCatalog(target=null,initialQuery=''){
   if(!draft)return;
   catalogTarget=Number.isInteger(target)?target:null;
   if(catalogTarget!==null&&!draft.exercises[catalogTarget])return;
   if(catalogTarget===null&&draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim()))return;
-  const match=catalogTarget!==null?ExerciseCatalog.items.find(e=>normalizeName(e.name)===normalizeName(draft.exercises[catalogTarget].name)):null;
-  if(match)catalogGroup=match.group;
-  $('catalogHint').textContent=catalogTarget===null?'부위를 고른 뒤 운동 그림을 누르면 정확한 종목이 추가됩니다.':'해당 종목의 이름만 바뀝니다. 입력한 중량·횟수·세트는 유지돼요.';
+  const match=catalogTarget!==null?catalogItems().find(e=>normalizeName(e.name)===normalizeName(draft.exercises[catalogTarget].name)):null;
+  if(match)catalogBaseGroup=match.custom?'내 운동':match.group;
+  catalogQuery=String(initialQuery||'').slice(0,60);catalogGroup=catalogQuery.trim()?'전체':catalogBaseGroup;$('catalogSearch').value=catalogQuery;hideInlineSuggestions();
+  showCatalogForm(false);
+  $('catalogHint').textContent=catalogTarget===null?'이름을 검색하거나 그림 카드를 눌러 종목을 추가하세요.':'해당 종목의 이름만 바뀝니다. 입력한 중량·횟수·세트는 유지돼요.';
   renderCatalog();$('catalogDialog').showModal();
 }
 function renderCatalog(){
-  $('catalogGroups').innerHTML=ExerciseCatalog.groups.map(g=>'<button type="button" aria-pressed="'+(g===catalogGroup)+'" class="catalog-filter" data-catalog-group="'+esc(g)+'">'+esc(g)+'</button>').join('');
-  const selected=ExerciseCatalog.items.filter(e=>e.group===catalogGroup);
-  const pending=selected.filter(e=>e.mode!=='reps').length;
-  $('catalogCount').textContent=catalogGroup+' · '+selected.length+'종목'+(pending?' (시간·거리 기록 준비 중 '+pending+'종목)':'');
-  $('catalogGrid').innerHTML=selected.map(e=>{
-    const im=e.image;
-    const art=im?'<span class="catalog-art catalog-photo" aria-hidden="true" style="background-image:url(./assets/exercises/'+im.file+');background-size:'+im.cols*100+'% '+im.rows*100+'%;background-position:'+(im.cols>1?im.col/(im.cols-1)*100:0)+'% '+(im.rows>1?im.row/(im.rows-1)*100:0)+'%"></span>':'<span class="catalog-art catalog-placeholder">그림 확인 중</span>';
+  $('catalogGroups').innerHTML=catalogFilters().map(g=>'<button type="button" aria-pressed="'+(g===catalogGroup)+'" class="catalog-filter" data-catalog-group="'+esc(g)+'">'+esc(g)+(g==='내 운동'?' '+customExercises.length:'')+'</button>').join('');
+  const pool=catalogItems().filter(e=>catalogGroup==='전체'||(catalogGroup==='내 운동'?e.custom:e.group===catalogGroup));
+  const selected=ExerciseSearch.search(pool,catalogQuery);
+  const pending=selected.filter(r=>r.item.mode!=='reps').length;
+  const similar=selected.length>0&&selected.every(r=>r.match==='fuzzy');
+  $('catalogCount').textContent=(catalogQuery.trim()?(similar?'비슷한 종목 추천':'검색 결과'):catalogGroup)+' · '+selected.length+'종목'+(pending?' (시간·거리 기록 준비 중 '+pending+'종목)':'');
+  $('catalogGrid').innerHTML=selected.length?selected.map(r=>{
+    const e=r.item,im=e.image;
+    const art=im?'<span class="catalog-art catalog-photo" aria-hidden="true" style="background-image:url(./assets/exercises/'+im.file+');background-size:'+im.cols*100+'% '+im.rows*100+'%;background-position:'+(im.cols>1?im.col/(im.cols-1)*100:0)+'% '+(im.rows>1?im.row/(im.rows-1)*100:0)+'%"></span>':'<span class="catalog-art catalog-placeholder">'+(e.custom?'내 운동 · 직접 등록':'그림 확인 중')+'</span>';
     const pending=e.mode!=='reps';
     const detail=e.imageNote?'<span class="catalog-variant">'+esc(e.imageNote)+'</span>':'';
     const mode=pending?'<span class="catalog-mode">'+(e.mode==='distance'?'거리·시간 기록 준비 중':'시간 기록 준비 중')+'</span>':'';
-    return '<button class="catalog-item'+(pending?' catalog-pending':'')+'" type="button" data-catalog-id="'+esc(e.id)+'"'+(pending?' disabled':'')+'>'+art+'<strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span>'+detail+mode+'</button>';
-  }).join('');
+    const alias=catalogQuery.trim()&&r.matched&&r.matched!==e.name?'<span class="catalog-alias">검색어: '+esc(r.matched)+'</span>':'';
+    const similarTag=r.match==='fuzzy'?'<span class="catalog-similar">유사 검색</span>':'';
+    const type=e.custom?'<span class="catalog-mode">내 운동 · '+esc(e.group)+'</span>':'';
+    const button='<button class="catalog-item'+(pending?' catalog-pending':'')+'" type="button" data-catalog-id="'+esc(e.id)+'"'+(pending?' disabled':'')+'>'+art+'<strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span>'+alias+similarTag+detail+mode+type+'</button>';
+    return e.custom?'<div class="catalog-custom-card">'+button+'<button class="quiet catalog-custom-delete" type="button" data-custom-delete="'+esc(e.id)+'">사전에서 삭제</button></div>':button;
+  }).join(''):'<div class="catalog-no-results"><strong>검색 결과가 없어요.</strong><p>다른 이름이나 전체 부위로 검색하거나 직접 등록해 보세요.</p><button class="primary" type="button" id="catalogEmptyRegister">+ 직접 등록</button></div>';
   $('catalogGrid').scrollTop=0;
 }
-$('catalogAdd').onclick=()=>openCatalog();
-$('catalogGroups').onclick=e=>{
-  const t=e.target.closest('[data-catalog-group]');if(!t||!ExerciseCatalog.groups.includes(t.dataset.catalogGroup))return;
-  catalogGroup=t.dataset.catalogGroup;renderCatalog();
-  Array.from($('catalogGroups').querySelectorAll('button')).find(b=>b.dataset.catalogGroup===catalogGroup)?.focus({preventScroll:true});
-};
-$('catalogGrid').onclick=e=>{
-  const t=e.target.closest('[data-catalog-id]');if(!t||!draft)return;
-  const item=ExerciseCatalog.items.find(x=>x.id===t.dataset.catalogId);if(!item||item.mode!=='reps')return;
+function chooseCatalogItem(item){
+  if(!item||item.mode!=='reps'||!draft)return;
   let i=catalogTarget;
   if(i===null){i=draft.exercises.findIndex(x=>!x.name.trim());if(i<0){if(draft.exercises.length>=30)return;i=draft.exercises.length;draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});}}
   if(!draft.exercises[i])return;
   draft.exercises[i].name=item.name;
-  catalogTarget=null;$('catalogDialog').close();renderEditor();
+  catalogTarget=null;$('catalogDialog').close();showCatalogForm(false);renderEditor();
   $('exerciseList').querySelector('[data-field="kg"][data-i="'+i+'"][data-j="0"]')?.focus({preventScroll:true});
+}
+function openCustomForm(){
+  if(customExercises.length>=500){$('catalogCount').textContent='내 운동은 최대 500개까지 등록할 수 있어요.';return;}
+  const group=ExerciseCatalog.groups.includes(catalogGroup)?catalogGroup:(matchExistingGroup()||'가슴');
+  $('customGroup').innerHTML=ExerciseCatalog.groups.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('');
+  $('customName').value=catalogQuery.trim().slice(0,60);$('customGroup').value=group;
+  $('customEquipment').value='';$('customAliases').value='';
+  showCatalogForm(true);$('customName').focus();
+}
+function matchExistingGroup(){return ExerciseCatalog.groups.includes(catalogBaseGroup)?catalogBaseGroup:null}
+$('catalogAdd').onclick=()=>openCatalog();
+function updateCatalogSearch(e){
+  if(e?.isComposing)return;
+  const was=!!catalogQuery.trim();catalogQuery=$('catalogSearch').value;
+  if(!was&&catalogQuery.trim())catalogGroup='전체';
+  if(was&&!catalogQuery.trim()&&catalogGroup==='전체')catalogGroup=catalogBaseGroup;
+  renderCatalog();
+}
+$('catalogSearch').addEventListener('input',updateCatalogSearch);
+$('catalogSearch').addEventListener('compositionend',updateCatalogSearch);
+$('catalogGroups').onclick=e=>{
+  const t=e.target.closest('[data-catalog-group]');if(!t||!catalogFilters().includes(t.dataset.catalogGroup))return;
+  catalogGroup=t.dataset.catalogGroup;if(catalogGroup!=='전체')catalogBaseGroup=catalogGroup;renderCatalog();
+  Array.from($('catalogGroups').querySelectorAll('button')).find(b=>b.dataset.catalogGroup===catalogGroup)?.focus({preventScroll:true});
+};
+$('catalogRegister').onclick=openCustomForm;
+$('customCancel').onclick=()=>{showCatalogForm(false);renderCatalog();$('catalogRegister').focus()};
+$('customExerciseForm').onsubmit=e=>{
+  e.preventDefault();const err=$('customError');err.hidden=true;
+  const name=$('customName').value.trim(),group=$('customGroup').value,equipment=$('customEquipment').value.trim()||'직접 등록';
+  const aliases=$('customAliases').value.split(/[,，;；]/).map(x=>x.trim()).filter(Boolean);
+  if(!ExerciseSearch.normalize(name)){err.textContent='종목 이름을 입력해 주세요.';err.hidden=false;return;}
+  if(ExerciseSearch.hasExact(catalogItems(),name)){err.textContent='이미 같은 이름 또는 별칭의 운동이 있어요. 검색 결과에서 선택해 주세요.';err.hidden=false;return;}
+  if(aliases.length>10||aliases.some(a=>a.length>60)){err.textContent='별칭은 10개 이하, 각각 60자 이하로 입력해 주세요.';err.hidden=false;return;}
+  try{
+    const next=ExerciseSearch.cleanCustoms([...customExercises,{id:'custom-'+uid(),name,group,equipment,aliases}]);
+    save(entries,next);
+    const item=next.at(-1);catalogBaseGroup='내 운동';catalogGroup='내 운동';chooseCatalogItem(item);
+  }catch{err.textContent='등록을 완료하지 못했어요. 입력값이나 브라우저 저장 설정을 확인해 주세요.';err.hidden=false;}
+};
+$('catalogGrid').onclick=e=>{
+  const del=e.target.closest('[data-custom-delete]');
+  if(del){const item=customExercises.find(x=>x.id===del.dataset.customDelete);if(item&&confirm('‘'+item.name+'’을 내 운동 사전에서 삭제할까요? 이전 운동 기록은 그대로 유지됩니다.')){try{save(entries,customExercises.filter(x=>x.id!==item.id));renderCatalog();}catch{$('catalogCount').textContent='사전에서 삭제하지 못했어요.';}}return;}
+  if(e.target.closest('#catalogEmptyRegister')){openCustomForm();return;}
+  const t=e.target.closest('[data-catalog-id]');if(!t||!draft)return;
+  chooseCatalogItem(catalogItems().find(x=>x.id===t.dataset.catalogId));
 };
 $('workoutForm').onsubmit=e=>{
   e.preventDefault();
@@ -348,7 +448,7 @@ $('dayBody').onclick=e=>{
 document.addEventListener('click',e=>{const t=e.target.closest('[data-close]');if(t)$(t.dataset.close).close()});
 $('backup').onclick=()=>{$('backupError').hidden=true;$('backupDialog').showModal()};
 $('export').onclick=()=>{
-  const u=URL.createObjectURL(new Blob([JSON.stringify({version:1,entries},null,2)],{type:'application/json'}));
+  const u=URL.createObjectURL(new Blob([JSON.stringify({version:1,entries,customExercises},null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=u;a.download='운동달력-'+todayKey()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
 };
 $('import').onclick=()=>$('importFile').click();
@@ -356,9 +456,11 @@ $('importFile').onchange=async e=>{
   const f=e.target.files?.[0],err=$('backupError');e.target.value='';err.hidden=true;if(!f)return;
   try{
     if(f.size>5*1024*1024)throw new Error('large backup');
-    const restored=parseBackup(await f.text());
-    if(entries.length&&!confirm('현재 기록 '+entries.length+'건을 백업의 '+restored.length+'건으로 바꿀까요?'))return;
-    save(restored);$('backupDialog').close();render();notice('백업에서 '+restored.length+'건을 복원했어요.');
+    const raw=await f.text(),restored=parseBackup(raw),p=JSON.parse(raw);
+    const includesCustom=Object.prototype.hasOwnProperty.call(p,'customExercises');
+    const restoredCustom=includesCustom?ExerciseSearch.cleanCustoms(p.customExercises):customExercises;
+    if((entries.length||(includesCustom&&customExercises.length))&&!confirm('현재 기록 '+entries.length+'건을 백업의 '+restored.length+'건으로 바꿀까요?'+(includesCustom?' 내 운동 사전 '+customExercises.length+'개도 '+restoredCustom.length+'개로 바뀝니다.':' 내 운동 사전은 유지됩니다.')))return;
+    save(restored,restoredCustom);$('backupDialog').close();render();notice('백업에서 '+restored.length+'건을 복원했어요.');
   }catch{err.textContent='복원하지 못했어요. 이 앱에서 내보낸 JSON 백업인지, 브라우저가 저장을 허용하는지 확인해 주세요.';err.hidden=false}
 };
 render();

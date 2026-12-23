@@ -4,7 +4,7 @@ const fake=id=>({id,value:'',checked:true,hidden:false,disabled:false,scrollTop:
 classList:{toggle(){}},setAttribute(){},addEventListener(t,fn){this['on'+t]=fn},querySelector(){return null},querySelectorAll(){return []},showModal(){},close(){},scrollIntoView(){}});
 const doc={getElementById(id){if(!elements.has(id))elements.set(id,fake(id));return elements.get(id)},addEventListener(){}};
 const ctx=vm.createContext({document:doc,localStorage:{getItem(){return null},setItem(){}},console,Date,Intl,JSON,Array,Set,Math,Number,String,Boolean,globalThis:{}});
-for(const file of ['catalog.js','app.js'])vm.runInContext(fs.readFileSync(path+'/'+file,'utf8'),ctx);
+for(const file of ['catalog.js',...(fs.existsSync(path+'/exercise-search.js')?['exercise-search.js']:[]),'app.js'])vm.runInContext(fs.readFileSync(path+'/'+file,'utf8'),ctx);
 vm.runInContext(`entries=Array.from({length:24},(_,i)=>({id:'mock-'+i,date:'2026-12-'+String(23-i%23).padStart(2,'0'),name:i===13||i===20?'가슴 테스트':'운동 '+i,status:'done',note:'',exercises:[{name:'벤치프레스',sets:[{kg:40,reps:10}]}]}));openHistory('today');`,ctx);
 const list=elements.get('historyList');let real=()=>[...list.innerHTML.matchAll(/data-history="mock-[^"]+"/g)].length;
 assert.equal(real(),5);assert(list.innerHTML.includes('더 보기 · 10건'));assert(list.innerHTML.includes('5 / 24건'));
