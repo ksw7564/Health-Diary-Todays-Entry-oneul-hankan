@@ -42,8 +42,8 @@ let entries=[], selected=todayKey(), month=selected.slice(0,7), mode, draft, sou
 let samplePreference=null;
 function notice(s,bad=false){const el=$('notice');el.textContent=s;el.hidden=!s;el.classList.toggle('bad',bad)}
 try{const saved=localStorage.getItem(key);if(saved)entries=parseBackup(saved)}catch{notice('저장된 기록을 읽지 못했어요. 백업 파일이 있다면 복원할 수 있어요.',true)}
-try{const pref=localStorage.getItem('calendar-lift-show-samples');if(pref==='yes'||pref==='no')samplePreference=pref==='yes'}catch{}
-const showSamples=()=>samplePreference??!entries.some(x=>x.status==='done');
+try{const pref=localStorage.getItem('calendar-lift-show-samples-v2');if(pref==='yes'||pref==='no')samplePreference=pref==='yes'}catch{}
+const showSamples=()=>samplePreference??true;
 function save(list){
   localStorage.setItem(key,JSON.stringify({version:1,entries:list}));
   entries=list;
@@ -223,14 +223,14 @@ $('heroHistory').onclick=()=>openHistory('today');
 $('editorHistory').onclick=()=>openHistory('editor');
 $('toggleSamples').onclick=()=>{
   samplePreference=!showSamples();
-  try{localStorage.setItem('calendar-lift-show-samples',samplePreference?'yes':'no')}catch{}
+  try{localStorage.setItem('calendar-lift-show-samples-v2',samplePreference?'yes':'no')}catch{}
   render();
 };
 function openHistory(context){
   historyContext=context;
   $('historySearch').value='';
   $('historyHint').textContent=context==='editor'?'선택한 운동으로 현재 입력 내용을 교체합니다. 날짜와 계획 여부는 유지돼요.':'완료한 운동을 골라 오늘 운동으로 복제하세요. 원본 기록은 변하지 않아요.';
-  $('historyExamples').checked=false;
+  $('historyExamples').checked=showSamples();
   renderHistory();
   $('historyDialog').showModal();
 }
