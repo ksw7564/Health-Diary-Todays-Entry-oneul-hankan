@@ -243,12 +243,17 @@ function openCatalog(target=null){
 function renderCatalog(){
   $('catalogGroups').innerHTML=ExerciseCatalog.groups.map(g=>'<button type="button" aria-pressed="'+(g===catalogGroup)+'" class="catalog-filter" data-catalog-group="'+esc(g)+'">'+esc(g)+'</button>').join('');
   const selected=ExerciseCatalog.items.filter(e=>e.group===catalogGroup);
-  $('catalogCount').textContent=catalogGroup+' · '+selected.length+'종목';
+  const pending=selected.filter(e=>e.mode!=='reps').length;
+  $('catalogCount').textContent=catalogGroup+' · '+selected.length+'종목'+(pending?' (시간·거리 기록 준비 중 '+pending+'종목)':'');
   $('catalogGrid').innerHTML=selected.map(e=>{
     const im=e.image;
     const art=im?'<span class="catalog-art catalog-photo" aria-hidden="true" style="background-image:url(./assets/exercises/'+im.file+');background-size:'+im.cols*100+'% '+im.rows*100+'%;background-position:'+(im.cols>1?im.col/(im.cols-1)*100:0)+'% '+(im.rows>1?im.row/(im.rows-1)*100:0)+'%"></span>':'<span class="catalog-art catalog-placeholder">그림 확인 중</span>';
-    return '<button class="catalog-item" type="button" data-catalog-id="'+esc(e.id)+'">'+art+'<strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span></button>';
+    const pending=e.mode!=='reps';
+    const detail=e.imageNote?'<span class="catalog-variant">'+esc(e.imageNote)+'</span>':'';
+    const mode=pending?'<span class="catalog-mode">'+(e.mode==='distance'?'거리·시간 기록 준비 중':'시간 기록 준비 중')+'</span>':'';
+    return '<button class="catalog-item'+(pending?' catalog-pending':'')+'" type="button" data-catalog-id="'+esc(e.id)+'"'+(pending?' disabled':'')+'>'+art+'<strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span>'+detail+mode+'</button>';
   }).join('');
+  $('catalogGrid').scrollTop=0;
 }
 $('catalogAdd').onclick=()=>openCatalog();
 $('catalogGroups').onclick=e=>{
@@ -258,7 +263,7 @@ $('catalogGroups').onclick=e=>{
 };
 $('catalogGrid').onclick=e=>{
   const t=e.target.closest('[data-catalog-id]');if(!t||!draft)return;
-  const item=ExerciseCatalog.items.find(x=>x.id===t.dataset.catalogId);if(!item)return;
+  const item=ExerciseCatalog.items.find(x=>x.id===t.dataset.catalogId);if(!item||item.mode!=='reps')return;
   let i=catalogTarget;
   if(i===null){i=draft.exercises.findIndex(x=>!x.name.trim());if(i<0){if(draft.exercises.length>=30)return;i=draft.exercises.length;draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});}}
   if(!draft.exercises[i])return;

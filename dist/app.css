@@ -81,3 +81,14 @@
 .catalog-art.catalog-photo{aspect-ratio:320/232;max-height:none;background-repeat:no-repeat;background-color:#0c0e10;border-color:#3C4B42}
 .catalog-art.catalog-placeholder{aspect-ratio:320/232;max-height:none;display:grid;place-items:center;background:#202b24;border-color:var(--line);font-weight:750;color:var(--muted)}
 .catalog-disclaimer a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+/* v8: scrolling exercise gallery, stable category filters and variant notes. */
+#catalogDialog[open]{display:flex;flex-direction:column;overflow:hidden;max-height:90dvh}
+#catalogDialog>.dialog-head,#catalogDialog>.editor-hint,#catalogDialog>.catalog-groups,#catalogDialog>.catalog-count,#catalogDialog>.catalog-disclaimer{flex:none}
+#catalogDialog .catalog-grid{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;align-content:start;scrollbar-gutter:stable}
+.catalog-variant{font-size:.75rem;line-height:1.4;font-weight:600;color:#e1c381}
+.catalog-mode{font-size:.8rem;font-weight:800;color:#b3cab9;background:#28372d;border-radius:6px;padding:4px 6px}
+.catalog-pending:disabled{opacity:.85;cursor:not-allowed}
+@media(max-height:650px){#catalogDialog>.catalog-disclaimer{font-size:.72rem;margin-top:6px}#catalogDialog>.editor-hint{font-size:.82rem;margin-bottom:5px}#catalogDialog .dialog-head{margin-bottom:6px}.catalog-filter{min-height:36px}}
+/* Prevent the gallery's inner scroll container from shrinking image rows. */
+#catalogDialog .catalog-grid{grid-auto-rows:max-content;align-items:start}
+#catalogDialog .catalog-item .catalog-art{flex:0 0 auto;align-self:stretch;aspect-ratio:320/232;max-height:none}
