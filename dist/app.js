@@ -147,6 +147,7 @@ function openEditor(action,item,date=selected){
   $('saveWorkout').textContent=draft.status==='plan'?'일정 저장':'운동 저장';
   $('copiedHint').textContent=sourceHint;$('copiedHint').hidden=!sourceHint;
   $('editorHistory').hidden=!['new','repeat','plan'].includes(action);
+  $('routineSearchHint').hidden=$('editorHistory').hidden;routineLimit=5;hideRoutineSuggestions();
   $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
   $('workNote').value=draft.note;$('formError').hidden=true;
   draft.exercises=draft.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
@@ -324,7 +325,7 @@ $('exerciseList').addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hideInlineSuggestions();}
   else if(e.key==='ArrowDown'&&!e.shiftKey&&!e.altKey){const b=list.querySelector('[data-inline-pick]')||list.querySelector('button');if(b){e.preventDefault();b.focus();}}
 });
-$('workoutForm').addEventListener('focusin',e=>{if(!e.target.closest('#exerciseList'))hideInlineSuggestions();});
+$('workoutForm').addEventListener('focusin',e=>{if(!e.target.closest('#exerciseList'))hideInlineSuggestions();if(e.target.id!=='workName'&&!e.target.closest('#routineSuggestions'))hideRoutineSuggestions();});
 function openCatalog(target=null,initialQuery=''){
   if(!draft)return;
   catalogTarget=Number.isInteger(target)?target:null;
@@ -423,7 +424,7 @@ $('workoutForm').onsubmit=e=>{
     try{save([...entries.filter(x=>x.id!==w.id),w])}catch{err.textContent='이 브라우저에 저장하지 못했어요. 저장 공간이나 브라우저 설정을 확인해 주세요.';err.hidden=false;return}
     $('editor').close();setDate(w.date);notice(w.status==='plan'?'운동 일정을 저장했어요.':'운동 기록을 저장했어요.');
     $('dayLabel').scrollIntoView({block:'nearest'});
-  }catch{err.textContent='운동 이름, 날짜, 중량·횟수·세트를 확인해 주세요. 종목별 최대 30세트까지 기록할 수 있어요.';err.hidden=false}
+  }catch{err.textContent='오늘의 한칸, 날짜, 중량·횟수·세트를 확인해 주세요. 종목별 최대 30세트까지 기록할 수 있어요.';err.hidden=false}
 };
 $('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled){setDate(t.dataset.date);$('dates').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});if(matchMedia('(max-width:740px)').matches)$('dayLabel').scrollIntoView({block:'nearest'});}};
 $('prev').onclick=()=>jumpMonth(-1);$('next').onclick=()=>jumpMonth(1);
@@ -436,8 +437,65 @@ $('toggleSamples').onclick=()=>{
   try{localStorage.setItem('calendar-lift-show-samples-v2',samplePreference?'yes':'no')}catch{}
   render();
 };
-let historyLimit=5;
+let historyLimit=5,routineLimit=5;
+function routineMatches(raw,date,id){
+  const q=ExerciseSearch.normalize(raw);
+  if(!q)return {real:[],demo:[]};
+  const tokens=String(raw).trim().split(/\s+/).map(ExerciseSearch.normalize).filter(Boolean);
+  const matches=x=>{
+    const name=ExerciseSearch.normalize(x.name);
+    return x.id!==id&&x.date<=date&&(name.includes(q)||(tokens.length>1&&tokens.every(t=>name.includes(t))));
+  };
+  return {real:pastDone().filter(matches),demo:showSamples()?samples.filter(matches).slice().sort((a,b)=>b.date.localeCompare(a.date)):[]};
+}
+function hideRoutineSuggestions(){
+  $('routineSuggestions').hidden=true;
+}
+function renderRoutineSuggestions(){
+  const list=$('routineSuggestions'),q=$('workName').value.trim();
+  if(!draft||!['new','repeat','plan'].includes(mode)||!ExerciseSearch.normalize(q)){hideRoutineSuggestions();list.innerHTML='';return;}
+  const {real,demo}=routineMatches(q,$('workDate').value||draft.date,draft.id);
+  const visible=real.slice(0,routineLimit),remaining=real.length-visible.length;
+  const rows=xs=>xs.map(x=>{
+    const count=x.exercises.reduce((n,e)=>n+e.sets.length,0);
+    return '<button type="button" class="routine-choice" data-routine-id="'+esc(x.id)+'"><span class="routine-choice-info"><span class="routine-date">'+esc(x.date)+(x.sample?' · 예시':'')+'</span><strong>'+esc(x.name)+'</strong><span class="routine-summary">'+x.exercises.length+'종목 · '+count+'세트 · '+esc(x.exercises.map(e=>e.name).join(' · '))+'</span></span><span class="routine-load">불러오기</span></button>';
+  }).join('');
+  list.innerHTML='<p class="routine-title">일치하는 지난 운동 · 최신순'+(real.length?' ('+real.length+'건)':'')+'</p>'+
+    (real.length?rows(visible)+(remaining?'<button type="button" id="routineMore" class="quiet routine-more">더 보기 · '+Math.min(10,remaining)+'건</button>':''):'<p class="routine-empty">일치하는 실제 운동이 없어요. 새 운동으로 기록할 수 있어요.</p>')+
+    (demo.length?'<p class="routine-demo-title">테스트용 예시 (실제 기록 아님)</p>'+rows(demo):'');
+  list.hidden=false;
+}
+function refreshRoutineSuggestions(){routineLimit=5;renderRoutineSuggestions();$('routineSuggestions').scrollTop=0;}
+$('workName').addEventListener('input',refreshRoutineSuggestions);
+$('workName').addEventListener('compositionend',refreshRoutineSuggestions);
+$('workName').addEventListener('focus',refreshRoutineSuggestions);
+$('workName').addEventListener('keydown',e=>{
+  if(e.isComposing||e.keyCode===229||$('routineSuggestions').hidden)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hideRoutineSuggestions();}
+  else if(e.key==='ArrowDown'){const b=$('routineSuggestions').querySelector('button');if(b){e.preventDefault();b.focus();}}
+});
+$('routineSuggestions').addEventListener('click',e=>{
+  if(e.target.closest('#routineMore')){const previous=routineLimit;routineLimit+=10;renderRoutineSuggestions();$('routineSuggestions').querySelectorAll('[data-routine-id]')[previous]?.focus({preventScroll:true});return;}
+  const choice=e.target.closest('[data-routine-id]');if(!choice||!draft)return;
+  const source=getById(choice.dataset.routineId);
+  if(!source||source.status!=='done'||source.id===draft.id)return;
+  // An explicit selection can replace the blank form; protect any entered sets/notes.
+  const hasInput=draft.exercises.some(e=>e.name.trim()||e.groups.some(g=>g.kg!==''||g.reps!==''))||$('workNote').value.trim();
+  if(hasInput&&!confirm('현재 입력한 종목과 메모를 ‘'+source.name+'’ 운동으로 교체할까요? 지난 기록은 그대로 유지됩니다.'))return;
+  applyHistoryToDraft(source);
+  $('exerciseList').querySelector('[data-field="kg"][data-i="0"][data-j="0"]')?.focus({preventScroll:true});
+});
+function applyHistoryToDraft(source){
+  comparisonSource=referenceSnapshot(source);
+  draft.name=source.name;
+  draft.exercises=source.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
+  $('workName').value=source.name;$('workNote').value='';
+  $('copiedHint').textContent=fmt.format(dateObj(source.date))+' '+source.name+'의 세트를 가져왔어요. 원본은 그대로 유지됩니다.';
+  $('copiedHint').hidden=false;$('formError').hidden=true;
+  hideRoutineSuggestions();hideInlineSuggestions();renderEditor();
+}
 function openHistory(context){
+  hideRoutineSuggestions();
   historyContext=context;historyLimit=5;
   $('historySearch').value='';
   $('historyHint').textContent=context==='editor'?'선택한 운동으로 현재 입력 내용을 교체합니다. 날짜와 계획 여부는 유지돼요.':'완료한 운동을 골라 오늘 운동으로 복제하세요. 원본 기록은 변하지 않아요.';
@@ -468,15 +526,7 @@ $('historyList').onclick=e=>{
   const source=getById(t.dataset.history);if(!source||source.status!=='done')return;
   $('historyDialog').close();
   if(historyContext==='today')openEditor('repeat',source);
-  else {
-    comparisonSource=referenceSnapshot(source);
-    draft.name=source.name;
-    draft.exercises=source.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
-    $('workName').value=source.name;$('workNote').value='';
-    $('copiedHint').textContent=fmt.format(dateObj(source.date))+' '+source.name+'의 세트를 가져왔어요. 원본은 그대로 유지됩니다.';
-    $('copiedHint').hidden=false;$('formError').hidden=true;
-    renderEditor();
-  }
+  else applyHistoryToDraft(source);
 };
 $('dayBody').onclick=e=>{
   const t=e.target.closest('[data-do]');if(!t)return;

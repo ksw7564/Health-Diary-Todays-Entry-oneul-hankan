@@ -138,3 +138,19 @@
 .exercise-zoom-art{width:min(100%,480px);aspect-ratio:320/232;margin:0 auto 12px;background-repeat:no-repeat;background-color:#0c0e10;border:1px solid #3c4b42;border-radius:10px}
 .exercise-zoom-actions{display:flex;gap:8px;justify-content:flex-end}
 .exercise-zoom-actions button{flex:1}
+
+/* Previous routines related to the name being typed; no date input needed. */
+.routine-search-hint{margin:5px 0 8px;color:var(--muted);font-size:.83rem}
+.routine-suggestions{border:1px solid #52663c;background:#17231c;border-radius:10px;padding:7px;margin:0 0 10px;max-height:min(310px,42dvh);overflow:auto;overscroll-behavior:contain}
+.routine-title{margin:0 0 4px;color:var(--green);font-size:.83rem;font-weight:800}
+.routine-choice{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:6px;border:1px solid transparent;min-height:60px}
+.routine-choice+.routine-choice{border-top-color:#344238}
+.routine-choice:hover,.routine-choice:focus-visible{background:#263724;border-color:#607944}
+.routine-choice-info{min-width:0;display:flex;flex-direction:column;gap:2px}
+.routine-date{font-size:.78rem;color:var(--muted);font-weight:600}
+.routine-choice-info strong{font-size:.96rem;overflow-wrap:anywhere;color:var(--text)}
+.routine-summary{font-size:.79rem;color:var(--muted);font-weight:500;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.routine-load{font-size:.83rem;color:var(--green);white-space:nowrap}
+.routine-empty,.routine-demo-title{margin:5px 4px;font-size:.82rem;color:var(--muted)}
+.routine-demo-title{padding-top:5px;border-top:1px solid #344238}
+.routine-more{display:block;width:100%;min-height:36px;font-size:.85rem;color:var(--green);margin-top:4px}

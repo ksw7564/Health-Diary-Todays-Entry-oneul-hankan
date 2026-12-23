@@ -92,6 +92,46 @@ el.get('exerciseList').onkeydown({target:{dataset:{field:'name',i:'0'}},isCompos
 assert(!prevented);
 console.log('PASS immediate composing input updates in both search fields, composition end and native keyboard handling.');
 
+// v9.5: name-driven routine lookup, not a date query or global frequency ranking.
+vm.runInContext(`
+mode='new';draft={id:'new-routine',date:todayKey(),status:'done',name:'',exercises:[{name:'',groups:[{kg:'',reps:'',count:1}]}]};
+const mockRoutine=(id,offset,name,status='done',kg=50)=>({id,date:shift(todayKey(),offset),name,status,note:'',exercises:[{name:'스쿼트',sets:[{kg,reps:8},{kg,reps:8},{kg,reps:8}]}]});
+entries=[mockRoutine('older',-10,'하체 A'),mockRoutine('newer',-2,'하체 A','done',70),mockRoutine('different',-1,'가슴'),mockRoutine('planned',0,'하체 예정','plan'),mockRoutine('same-date',-2,'하체 B','done',60),mockRoutine('new-routine',-1,'하체 자기 자신')];
+samplePreference=true;
+$('workName').value='하체';$('workDate').value=todayKey();$('workNote').value='';
+`,ctx);
+let matching=vm.runInContext("routineMatches('하체',todayKey(),'new-routine')",ctx);
+assert.deepEqual(Array.from(matching.real.map(x=>x.id)),['same-date','newer','older']);
+assert.equal(matching.demo.length,1);
+assert.equal(vm.runInContext("routineMatches('하체',shift(todayKey(),-3),'new-routine').real.length",ctx),1);
+assert.equal(vm.runInContext("routineMatches('하체 A',todayKey(),'new-routine').real.length",ctx),2);
+assert.equal(vm.runInContext("routineMatches('가슴',todayKey(),'new-routine').real.length",ctx),1);
+el.get('workName').oninput({isComposing:true});
+const routineHtml=el.get('routineSuggestions').innerHTML;
+assert(routineHtml.includes('data-routine-id="newer"')&&routineHtml.includes('data-routine-id="older"'));
+assert(routineHtml.indexOf('data-routine-id="same-date"')<routineHtml.indexOf('data-routine-id="newer"'));
+assert(routineHtml.includes('테스트용 예시')&&!routineHtml.includes('하체 예정'));
+vm.runInContext("samplePreference=false;renderRoutineSuggestions();",ctx);
+assert(!el.get('routineSuggestions').innerHTML.includes('테스트용 예시'));
+vm.runInContext("samplePreference=true;entries.push(...Array.from({length:12},(_,i)=>mockRoutine('extra-'+i,-20-i,'하체 C')));renderRoutineSuggestions();",ctx);
+assert(el.get('routineSuggestions').innerHTML.includes('더 보기 · 10건'));
+el.get('routineSuggestions').onclick({target:{closest(sel){return sel==='#routineMore'?{}:null}}});
+assert(el.get('routineSuggestions').innerHTML.includes('data-routine-id="extra-11"'));
+const beforeDate=el.get('workDate').value;
+el.get('routineSuggestions').onclick({target:{closest(sel){return sel==='[data-routine-id]'?{dataset:{routineId:'newer'}}:null}}});
+assert.equal(el.get('workName').value,'하체 A');
+assert.equal(el.get('workDate').value,beforeDate);
+assert.equal(vm.runInContext('draft.id',ctx),'new-routine');
+assert.equal(vm.runInContext('draft.exercises[0].groups[0].kg',ctx),70);
+assert.equal(vm.runInContext('draft.exercises[0].groups[0].count',ctx),3);
+assert.equal(vm.runInContext('comparisonSource.id',ctx),'newer');
+assert.equal(el.get('routineSuggestions').hidden,true);
+vm.runInContext("draft.exercises[0].groups[0].kg=80",ctx);
+assert.equal(vm.runInContext("getById('newer').exercises[0].sets[0].kg",ctx),70);
+vm.runInContext("mode='plan';draft.status='plan';applyHistoryToDraft(getById('older'));",ctx);
+assert.equal(vm.runInContext('draft.status',ctx),'plan');
+console.log('PASS contextual routine lookup, duplicate titles, dates and plans, examples, pagination, independent copy and original comparison.');
+
 (async()=>{
  const imp=document.getElementById('importFile');
  const before=JSON.parse(saved);
