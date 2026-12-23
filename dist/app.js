@@ -11,13 +11,23 @@ function clean(x){
   if(!x||typeof x!=='object'||typeof x.id!=='string'||!x.id||x.id.length>100||x.id.startsWith('sample-')||
   !dateValid(x.date)||!['done','plan'].includes(x.status)||typeof x.name!=='string'||!x.name.trim()||x.name.length>60||
   !Array.isArray(x.exercises)||!x.exercises.length||x.exercises.length>30||typeof x.note!=='string'||x.note.length>400)throw new Error('invalid entry');
-  return {id:x.id,date:x.date,name:x.name.trim(),status:x.status,note:x.note,exercises:x.exercises.map(e=>{
+  const result={id:x.id,date:x.date,name:x.name.trim(),status:x.status,note:x.note,exercises:x.exercises.map(e=>{
     if(!e||typeof e.name!=='string'||!e.name.trim()||e.name.length>60||!Array.isArray(e.sets)||!e.sets.length||e.sets.length>30)throw new Error('invalid exercise');
     return {name:e.name.trim(),sets:e.sets.map(s=>{
       if(!s||typeof s.kg!=='number'||!Number.isFinite(s.kg)||s.kg<0||s.kg>9999||!Number.isInteger(s.reps)||s.reps<1||s.reps>999)throw new Error('invalid set');
       return {kg:s.kg,reps:s.reps};
     })};
   })};
+  if(x.reference!=null){
+    const ref=x.reference;
+    if(typeof ref!=='object'||typeof ref.id!=='string'||!ref.id||ref.id.length>100||typeof ref.sample!=='boolean')throw new Error('invalid reference');
+    const checked=clean({id:'reference-check',date:ref.date,name:ref.name,status:'done',note:'',exercises:ref.exercises});
+    result.reference={id:ref.id,date:checked.date,name:checked.name,sample:ref.sample,exercises:checked.exercises};
+  }
+  return result;
+}
+function referenceSnapshot(x){
+  return x?{id:x.id,date:x.date,name:x.name,sample:!!x.sample,exercises:x.exercises.map(e=>({name:e.name,sets:e.sets.map(s=>({...s}))}))}:null;
 }
 function parseBackup(raw){
   const p=JSON.parse(raw);
@@ -102,7 +112,10 @@ function card(x){
   const type=x.sample?'예시':x.status==='plan'?(x.date<todayKey()?'놓친 예정':'예정'):'완료';
   const cl=x.sample?'sample-chip':x.status==='plan'?'plan-chip':'';
   const sets=x.exercises.reduce((s,e)=>s+e.sets.length,0);
-  const details='<li class="detail-head"><span>종목</span><span>중량 · 횟수 · 세트</span></li>'+x.exercises.map(e=>'<li class="detail-row"><strong>'+esc(e.name)+'</strong><span class="sets-display">'+groupSets(e.sets).map(s=>'<span>'+num.format(s.kg)+'kg · '+s.reps+'회 · '+s.count+'세트</span>').join('')+'</span></li>').join('');
+  const details='<li class="detail-head"><span>종목</span><span>중량 · 횟수 · 세트</span></li>'+x.exercises.map(e=>{
+    const comparison=comparisonMarkup(e,x.date,x.id,x.reference,!!x.sample);
+    return '<li class="detail-row"><strong>'+esc(e.name)+'</strong><div class="sets-display"><span class="current-caption">'+(x.status==='plan'?'예정 기록':'이번 기록')+'</span>'+groupSets(e.sets).map(s=>'<span class="current-set">'+num.format(s.kg)+'kg · '+s.reps+'회 · '+s.count+'세트</span>').join('')+(comparison?'<div class="card-comparison">'+comparison+'</div>':'')+'</div></li>';
+  }).join('');
   const actions=x.status==='plan'?btn('start',x.id,'오늘 운동 시작','primary'):btn('repeat',x.id,'이 운동으로 시작','primary');
   return '<article class="work"><div class="work-top"><h3>'+esc(x.name)+'</h3><span class="chip '+cl+'">'+type+'</span></div><p class="meta">'+x.exercises.length+'종목 · '+sets+'세트</p><ul class="detail-list">'+details+'</ul>'+(x.note?'<p class="work-note">'+esc(x.note)+'</p>':'')+'<div class="work-actions">'+actions+(!x.sample?btn('edit',x.id,'수정')+btn('delete',x.id,'삭제','quiet danger'):'')+'</div></article>';
 }
@@ -112,7 +125,7 @@ function jumpMonth(delta){
 }
 const blankEx=()=>({name:'',sets:[{kg:'',reps:''}]});
 function openEditor(action,item,date=selected){
-  mode=action;sourceHint='';comparisonSource=action==='repeat'?item:null;
+  mode=action;sourceHint='';comparisonSource=action==='repeat'?referenceSnapshot(item):((action==='edit'||action==='start')&&item?.reference?referenceSnapshot(item.reference):null);
   if(action==='repeat'||action==='start'){
     draft=repeat(item,todayKey());
     if(action==='start'){draft.id=item.id;draft.note=item.note}
@@ -122,6 +135,7 @@ function openEditor(action,item,date=selected){
   }else{
     draft={id:uid(),date,status:action==='plan'?'plan':'done',name:'',note:'',exercises:[blankEx()]};
   }
+  if(action==='edit'&&comparisonSource)sourceHint=fmt.format(dateObj(comparisonSource.date))+' '+comparisonSource.name+'에서 복제한 기록입니다.';
   $('editorKicker').textContent=draft.status==='plan'?'운동 계획':'운동 일지';
   $('editorTitle').textContent=action==='edit'?'운동 수정':draft.status==='plan'?'일정 잡기':action==='repeat'||action==='start'?'오늘 운동 기록':'새 운동 기록';
   $('saveWorkout').textContent=draft.status==='plan'?'일정 저장':'운동 저장';
@@ -133,21 +147,29 @@ function openEditor(action,item,date=selected){
   renderEditor();$('editor').showModal();
 }
 const normalizeName=s=>String(s).trim().normalize('NFKC').toLowerCase().replace(/\s+/g,'');
-function previousExercise(ex){
-  const name=normalizeName(ex.name);if(!name)return null;
+function referenceRows(ex,date,id,source,example=false){
+  const name=normalizeName(ex.name);if(!name||example)return [];
   const match=x=>x.exercises.find(e=>normalizeName(e.name)===name);
-  if(comparisonSource&&match(comparisonSource))return {x:comparisonSource,e:match(comparisonSource),source:true};
-  const date=$('workDate').value||draft.date;
-  const x=pastDone().find(x=>x.id!==draft.id&&x.date<date&&match(x));
-  return x?{x,e:match(x),source:false}:null;
+  const selected=source&&match(source)?{x:source,e:match(source),label:source.sample?'복제한 예시':'복제 원본'}:null;
+  const actual=pastDone().find(x=>x.id!==id&&x.date<date&&match(x));
+  const rows=[];
+  if(selected)rows.push(selected);
+  if(actual&&(!selected||actual.id!==selected.x.id))rows.push({x:actual,e:match(actual),label:'직전 기록'});
+  if(!rows.length&&showSamples()){
+    const sample=samples.find(x=>x.date<date&&match(x));
+    if(sample)rows.push({x:sample,e:match(sample),label:'예시 비교'});
+  }
+  return rows;
+}
+function comparisonMarkup(ex,date,id,source,example=false){
+  return referenceRows(ex,date,id,source,example).map(prev=>{
+    const day=prev.x.date.slice(5).replace('-','/');
+    const values=groupSets(prev.e.sets).map(g=>num.format(g.kg)+'kg · '+g.reps+'회 · '+g.count+'세트').join(' / ');
+    return '<span class="compare-line"><span class="compare-date">'+prev.label+' '+day+'</span> <span>'+esc(values)+'</span></span>';
+  }).join('');
 }
 function previousMarkup(ex){
-  const prev=previousExercise(ex);
-  if(!prev)return '';
-  const date=prev.x.date.slice(5).replace('-','/');
-  const label=prev.source?(prev.x.sample?'복제한 예시':'복제 원본'):'직전 기록';
-  const values=groupSets(prev.e.sets).map(g=>num.format(g.kg)+'kg · '+g.reps+'회 · '+g.count+'세트').join(' / ');
-  return '<span class="compare-date">'+label+' '+date+'</span><span>'+esc(values)+'</span>';
+  return comparisonMarkup(ex,$('workDate').value||draft.date,draft.id,comparisonSource);
 }
 function refreshComparison(){
   for(const row of $('exerciseList').querySelectorAll('[data-compare]')){
@@ -208,7 +230,7 @@ $('workoutForm').onsubmit=e=>{
   e.preventDefault();
   const err=$('formError');
   try{
-    const w=clean({...draft,name:$('workName').value,date:$('workDate').value,note:$('workNote').value,exercises:draft.exercises.map(ex=>({name:ex.name,sets:expandGroups(ex.groups)}))});
+    const w=clean({...draft,reference:referenceSnapshot(comparisonSource),name:$('workName').value,date:$('workDate').value,note:$('workNote').value,exercises:draft.exercises.map(ex=>({name:ex.name,sets:expandGroups(ex.groups)}))});
     if(w.status==='done'&&w.date>todayKey())throw new Error('future completed');
     try{save([...entries.filter(x=>x.id!==w.id),w])}catch{err.textContent='이 브라우저에 저장하지 못했어요. 저장 공간이나 브라우저 설정을 확인해 주세요.';err.hidden=false;return}
     $('editor').close();setDate(w.date);notice(w.status==='plan'?'운동 일정을 저장했어요.':'운동 기록을 저장했어요.');
@@ -253,7 +275,7 @@ $('historyList').onclick=e=>{
   $('historyDialog').close();
   if(historyContext==='today')openEditor('repeat',source);
   else {
-    comparisonSource=source;
+    comparisonSource=referenceSnapshot(source);
     draft.name=source.name;
     draft.exercises=source.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
     $('workName').value=source.name;$('workNote').value='';

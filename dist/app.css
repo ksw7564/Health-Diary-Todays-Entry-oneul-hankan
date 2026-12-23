@@ -44,3 +44,10 @@
 .history-empty{color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:10px;margin:0}
 .history-demo-title{font-size:.875rem;color:var(--muted);margin-top:8px}
 @media(max-width:740px){.hero-actions{width:100%}.hero-actions .hero-button{flex:1 1 auto;white-space:normal}}
+/* Keep source and previous sets next to the saved or editable current record. */
+.current-caption{color:var(--muted);font-size:.875rem;font-weight:700}
+.current-set{color:var(--text)}
+.card-comparison{display:grid;gap:5px;border-top:1px dashed var(--line);margin-top:3px;padding-top:5px}
+.compare-line{font-size:.875rem;line-height:1.4;display:block;color:var(--muted);overflow-wrap:anywhere}
+.compare-line .compare-date{font-weight:750;color:var(--green);white-space:nowrap;margin-right:4px}
+.log-previous{gap:4px}
