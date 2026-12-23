@@ -77,11 +77,26 @@ function render(){
 function btn(action,id,label,klass='quiet'){
   return '<button class="'+klass+'" data-do="'+action+'" data-id="'+esc(id)+'">'+label+'</button>';
 }
+// Consecutive identical sets share one row. Saved data stays in the original individual-set format.
+function groupSets(sets){
+  const groups=[];
+  for(const set of sets){
+    const last=groups.at(-1);
+    if(last&&last.kg===set.kg&&last.reps===set.reps)last.count++;
+    else groups.push({kg:set.kg,reps:set.reps,count:1});
+  }
+  return groups;
+}
+function expandGroups(groups){
+  const counts=groups.map(g=>Number(g.count));
+  if(counts.some(n=>!Number.isInteger(n)||n<1||n>30)||counts.reduce((a,b)=>a+b,0)>30)throw new Error('set count');
+  return groups.flatMap((g,i)=>Array.from({length:counts[i]},()=>({kg:g.kg===''?NaN:Number(g.kg),reps:g.reps===''?NaN:Number(g.reps)})));
+}
 function card(x){
   const type=x.sample?'예시':x.status==='plan'?(x.date<todayKey()?'놓친 예정':'예정'):'완료';
   const cl=x.sample?'sample-chip':x.status==='plan'?'plan-chip':'';
   const sets=x.exercises.reduce((s,e)=>s+e.sets.length,0);
-  const details=x.exercises.map(e=>'<li><strong>'+esc(e.name)+'</strong><span class="sets-display">'+e.sets.map(s=>num.format(s.kg)+'kg × '+s.reps+'회').join(' · ')+'</span></li>').join('');
+  const details='<li class="detail-head"><span>종목</span><span>중량 · 횟수 · 세트</span></li>'+x.exercises.map(e=>'<li class="detail-row"><strong>'+esc(e.name)+'</strong><span class="sets-display">'+groupSets(e.sets).map(s=>'<span>'+num.format(s.kg)+'kg · '+s.reps+'회 · '+s.count+'세트</span>').join('')+'</span></li>').join('');
   const actions=x.status==='plan'?btn('start',x.id,'오늘 운동 시작','primary'):btn('repeat',x.id,'이 운동으로 시작','primary');
   return '<article class="work"><div class="work-top"><h3>'+esc(x.name)+'</h3><span class="chip '+cl+'">'+type+'</span></div><p class="meta">'+x.exercises.length+'종목 · '+sets+'세트</p><ul class="detail-list">'+details+'</ul>'+(x.note?'<p class="work-note">'+esc(x.note)+'</p>':'')+'<div class="work-actions">'+actions+(!x.sample?btn('edit',x.id,'수정')+btn('delete',x.id,'삭제','quiet danger'):'')+'</div></article>';
 }
@@ -107,42 +122,66 @@ function openEditor(action,item,date=selected){
   $('copiedHint').textContent=sourceHint;$('copiedHint').hidden=!sourceHint;
   $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
   $('workNote').value=draft.note;$('formError').hidden=true;
+  draft.exercises=draft.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
   renderEditor();$('editor').showModal();
 }
+function totalGroups(ex){return ex.groups.reduce((n,g)=>n+(Number(g.count)||0),0)}
 function renderEditor(){
-  $('exerciseList').innerHTML=draft.exercises.map((e,i)=>{
-    const sets=e.sets.map((s,j)=>'<div class="set-grid"><span class="set-no">'+(j+1)+'</span><label>중량 (kg)<input data-field="kg" data-i="'+i+'" data-j="'+j+'" type="number" inputmode="decimal" min="0" max="9999" step="0.01" required value="'+esc(s.kg)+'"></label><label>횟수<input data-field="reps" data-i="'+i+'" data-j="'+j+'" type="number" inputmode="numeric" min="1" max="999" step="1" required value="'+esc(s.reps)+'"></label><button class="icon-btn danger" data-edit="removeSet" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="'+(j+1)+'세트 삭제"'+(e.sets.length===1?' disabled':'')+'>×</button></div>').join('');
-    return '<div class="exercise"><div class="exercise-top"><label>종목 '+(i+1)+'<input data-field="name" data-i="'+i+'" maxlength="60" required value="'+esc(e.name)+'" placeholder="예: 벤치프레스"></label><button class="icon-btn danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>×</button></div>'+sets+'<div class="work-actions"><button class="quiet" type="button" data-edit="addSet" data-i="'+i+'"'+(e.sets.length>=30?' disabled':'')+'>+ 세트 추가</button><button class="quiet" type="button" data-edit="copySet" data-i="'+i+'"'+(e.sets.length>=30?' disabled':'')+'>직전 세트 복사</button></div></div>';
+  const head='<div class="log-header"><span>종목</span><div class="log-cols"><span>중량(kg)</span><span>횟수</span><span>세트</span><span></span></div></div>';
+  $('exerciseList').innerHTML=head+draft.exercises.map((e,i)=>{
+    const total=totalGroups(e);
+    const rows=e.groups.map((g,j)=>{
+      const input=(field,label,mode,max,step,min)=>'<input class="log-number" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' '+label+'" data-field="'+field+'" data-i="'+i+'" data-j="'+j+'" type="number" inputmode="'+mode+'" min="'+min+'" max="'+max+'" step="'+step+'" required value="'+esc(g[field])+'">';
+      return '<div class="log-cols log-row">'+input('kg','중량','decimal',9999,'0.01',0)+input('reps','횟수','numeric',999,1,1)+input('count','세트','numeric',30,1,1)+'<button class="log-delete danger" data-edit="removeGroup" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' 삭제"'+(e.groups.length===1?' disabled':'')+'>×</button></div>';
+    }).join('');
+    return '<div class="log-exercise"><div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명">'+esc(e.name)+'</textarea><button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button></div><div class="log-right">'+rows+'<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div></div></div>';
   }).join('');
   $('addExercise').disabled=draft.exercises.length>=30;
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
   if(field==='name')draft.exercises[i].name=t.value;
-  else draft.exercises[i].sets[j][field]=t.value;
+  else {
+    const ex=draft.exercises[i];
+    ex.groups[j][field]=t.value;
+    const el=t.closest('.log-exercise');
+    if(el){
+      const total=totalGroups(ex);
+      for(const button of el.querySelectorAll('[data-edit="addSet"],[data-edit="copySet"]'))button.disabled=total>=30;
+      el.querySelector('[data-edit="split"]').disabled=!ex.groups.some(g=>Number(g.count)>1);
+    }
+  }
 });
 $('exerciseList').addEventListener('click',e=>{
   const t=e.target.closest('[data-edit]');if(!t)return;
   const {edit,i,j}=t.dataset, ex=draft.exercises[i];
   if(edit==='removeEx'&&draft.exercises.length>1)draft.exercises.splice(Number(i),1);
-  if(edit==='removeSet'&&ex.sets.length>1)ex.sets.splice(Number(j),1);
-  if(edit==='addSet'&&ex.sets.length<30)ex.sets.push({kg:'',reps:''});
-  if(edit==='copySet'&&ex.sets.length<30)ex.sets.push({...ex.sets.at(-1)});
+  if(edit==='removeGroup'&&ex.groups.length>1)ex.groups.splice(Number(j),1);
+  if(edit==='addSet'&&totalGroups(ex)<30)ex.groups.push({kg:'',reps:'',count:1});
+  if(edit==='copySet'&&totalGroups(ex)<30){const last=ex.groups.at(-1);last.count=Math.max(1,Number(last.count)||1)+1}
+  if(edit==='split'){
+    const counts=ex.groups.map(g=>Number(g.count));
+    if(counts.some(n=>!Number.isInteger(n)||n<1||n>30)||counts.reduce((a,b)=>a+b,0)>30){
+      $('formError').textContent='종목별 세트 수를 1~30 사이로 맞춰 주세요.';$('formError').hidden=false;return;
+    }
+    ex.groups=ex.groups.flatMap((g,k)=>Array.from({length:counts[k]},()=>({kg:g.kg,reps:g.reps,count:1})));
+  }
+  $('formError').hidden=true;
   renderEditor();
-  const focus=edit==='copySet'||edit==='addSet'?$('exerciseList').querySelector('[data-field="kg"][data-i="'+i+'"][data-j="'+(ex.sets.length-1)+'"]'):$('exerciseList').querySelector('[data-field="name"][data-i="'+Math.min(Number(i),draft.exercises.length-1)+'"]');
-  focus?.focus({preventScroll:true});
+  const selector=edit==='addSet'?'[data-field="kg"][data-i="'+i+'"][data-j="'+(ex.groups.length-1)+'"]':edit==='copySet'?'[data-field="count"][data-i="'+i+'"][data-j="'+(ex.groups.length-1)+'"]':edit==='split'?'[data-field="kg"][data-i="'+i+'"][data-j="0"]':'[data-field="name"][data-i="'+Math.min(Number(i),draft.exercises.length-1)+'"]';
+  $('exerciseList').querySelector(selector)?.focus({preventScroll:true});
 });
-$('addExercise').onclick=()=>{if(draft.exercises.length<30){draft.exercises.push(blankEx());renderEditor();$('exerciseList').querySelector('[data-field="name"][data-i="'+(draft.exercises.length-1)+'"]').focus()}};
+$('addExercise').onclick=()=>{if(draft.exercises.length<30){draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});renderEditor();$('exerciseList').querySelector('[data-field="name"][data-i="'+(draft.exercises.length-1)+'"]').focus()}};
 $('workoutForm').onsubmit=e=>{
   e.preventDefault();
   const err=$('formError');
   try{
-    const w=clean({...draft,name:$('workName').value,date:$('workDate').value,note:$('workNote').value,exercises:draft.exercises.map(ex=>({name:ex.name,sets:ex.sets.map(s=>({kg:s.kg===''?NaN:Number(s.kg),reps:s.reps===''?NaN:Number(s.reps)}))}))});
+    const w=clean({...draft,name:$('workName').value,date:$('workDate').value,note:$('workNote').value,exercises:draft.exercises.map(ex=>({name:ex.name,sets:expandGroups(ex.groups)}))});
     if(w.status==='done'&&w.date>todayKey())throw new Error('future completed');
     try{save([...entries.filter(x=>x.id!==w.id),w])}catch{err.textContent='이 브라우저에 저장하지 못했어요. 저장 공간이나 브라우저 설정을 확인해 주세요.';err.hidden=false;return}
     $('editor').close();setDate(w.date);notice(w.status==='plan'?'운동 일정을 저장했어요.':'운동 기록을 저장했어요.');
     $('dayLabel').scrollIntoView({block:'nearest'});
-  }catch{err.textContent='운동 이름, 날짜, 종목과 세트 값을 확인해 주세요.';err.hidden=false}
+  }catch{err.textContent='운동 이름, 날짜, 중량·횟수·세트를 확인해 주세요. 종목별 최대 30세트까지 기록할 수 있어요.';err.hidden=false}
 };
 $('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled){setDate(t.dataset.date);$('dates').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});if(matchMedia('(max-width:740px)').matches)$('dayLabel').scrollIntoView({block:'nearest'});}};
 $('prev').onclick=()=>jumpMonth(-1);$('next').onclick=()=>jumpMonth(1);
