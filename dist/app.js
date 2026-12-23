@@ -208,12 +208,10 @@ $('exerciseList').addEventListener('input',e=>{
   }
 });
 $('exerciseList').addEventListener('click',e=>{
+  const zoom=e.target.closest('[data-inline-zoom]');
+  if(zoom){openExerciseZoom(zoom.dataset.inlineZoom,Number(zoom.dataset.i));return;}
   const inlinePick=e.target.closest('[data-inline-pick]');
-  if(inlinePick){
-    const i=Number(inlinePick.dataset.i),item=catalogItems().find(x=>x.id===inlinePick.dataset.inlinePick);
-    if(item&&item.mode==='reps'&&draft.exercises[i]){draft.exercises[i].name=item.name;renderEditor();$('exerciseList').querySelector('[data-field="kg"][data-i="'+i+'"][data-j="0"]')?.focus({preventScroll:true});}
-    return;
-  }
+  if(inlinePick){chooseInlineItem(inlinePick.dataset.inlinePick,Number(inlinePick.dataset.i));return;}
   const inlineMore=e.target.closest('[data-inline-more]');
   if(inlineMore){const i=Number(inlineMore.dataset.inlineMore);openCatalog(i,draft.exercises[i]?.name||'');return;}
   const inlineRegister=e.target.closest('[data-inline-register]');
@@ -252,10 +250,35 @@ function showCatalogForm(show){
 function catalogImageStyle(im){
   return 'background-image:url(./assets/exercises/'+im.file+');background-size:'+im.cols*100+'% '+im.rows*100+'%;background-position:'+(im.cols>1?im.col/(im.cols-1)*100:0)+'% '+(im.rows>1?im.row/(im.rows-1)*100:0)+'%';
 }
-function inlineExerciseThumb(item){
-  if(item.image)return '<span class="inline-thumb" aria-hidden="true" style="'+catalogImageStyle(item.image)+'"></span>';
+function inlineExerciseThumb(item,i){
+  if(item.image)return '<button class="inline-zoom" type="button" data-inline-zoom="'+esc(item.id)+'" data-i="'+i+'" aria-label="'+esc(item.name)+' 그림 확대"><span class="inline-thumb" aria-hidden="true" style="'+catalogImageStyle(item.image)+'"></span><span class="inline-zoom-label" aria-hidden="true">⤢ 확대</span></button>';
   return '<span class="inline-thumb inline-thumb-placeholder" aria-hidden="true">'+(item.custom?'내 운동':'이미지 없음')+'</span>';
 }
+function chooseInlineItem(id,i){
+  const item=catalogItems().find(x=>x.id===id);
+  if(!item||item.mode!=='reps'||!draft?.exercises[i])return;
+  draft.exercises[i].name=item.name;
+  renderEditor();
+  $('exerciseList').querySelector('[data-field="kg"][data-i="'+i+'"][data-j="0"]')?.focus({preventScroll:true});
+}
+let zoomTarget=null;
+function openExerciseZoom(id,i){
+  const item=catalogItems().find(x=>x.id===id);
+  if(!item?.image||!draft?.exercises[i])return;
+  zoomTarget={id,i};
+  $('exerciseZoomTitle').textContent=item.name;
+  $('exerciseZoomArt').setAttribute('style',catalogImageStyle(item.image));
+  $('exerciseZoomArt').setAttribute('aria-label',item.name+' 동작 이미지');
+  $('exerciseZoomNote').textContent=item.imageNote||'동작 구별용 이미지이며 자세 지침은 아닙니다.';
+  $('exerciseZoomDialog').showModal();
+}
+$('exerciseZoomChoose').onclick=()=>{
+  if(!zoomTarget)return;
+  const {id,i}=zoomTarget;
+  $('exerciseZoomDialog').close();
+  chooseInlineItem(id,i);
+};
+$('exerciseZoomDialog').addEventListener('close',()=>{zoomTarget=null;});
 function hideInlineSuggestions(except=-1){
   for(const node of $('exerciseList').querySelectorAll('[data-inline-list]')){
     if(Number(node.dataset.inlineList)!==except){node.hidden=true;node.innerHTML='';}
@@ -273,7 +296,7 @@ function renderInlineSuggestions(i){
     const item=r.item;
     const tag=r.match==='fuzzy'?'<span class="inline-match-badge">유사 검색</span>':'';
     const variant=item.imageNote?'<span class="inline-match-badge inline-variant" title="'+esc(item.imageNote)+'">참고 이미지</span>':'';
-    return '<button class="inline-result" type="button" data-inline-pick="'+esc(item.id)+'" data-i="'+i+'">'+inlineExerciseThumb(item)+'<span class="inline-result-info"><strong>'+esc(item.name)+'</strong>'+tag+variant+'</span></button>';
+    return '<div class="inline-result">'+inlineExerciseThumb(item,i)+'<button class="inline-result-info" type="button" data-inline-pick="'+esc(item.id)+'" data-i="'+i+'"><strong>'+esc(item.name)+'</strong>'+tag+variant+'<span class="inline-select-label">선택</span></button></div>';
   }).join('');
   const more=found.length>6?'<button class="quiet inline-more" type="button" data-inline-more="'+i+'">전체 결과 보기 ('+found.length+'종목)</button>':'';
   const register=ExerciseSearch.hasExact(catalogItems(),q)?'':'<button class="quiet inline-register" type="button" data-inline-register="'+i+'">+ 이 이름으로 직접 등록</button>';
@@ -292,7 +315,7 @@ $('exerciseList').addEventListener('keydown',e=>{
   const list=$('inline-suggestions-'+t.dataset.i);
   if(list.hidden)return;
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hideInlineSuggestions();}
-  else if(e.key==='ArrowDown'&&!e.shiftKey&&!e.altKey){const b=list.querySelector('button');if(b){e.preventDefault();b.focus();}}
+  else if(e.key==='ArrowDown'&&!e.shiftKey&&!e.altKey){const b=list.querySelector('[data-inline-pick]')||list.querySelector('button');if(b){e.preventDefault();b.focus();}}
 });
 $('workoutForm').addEventListener('focusin',e=>{if(!e.target.closest('#exerciseList'))hideInlineSuggestions();});
 function openCatalog(target=null,initialQuery=''){

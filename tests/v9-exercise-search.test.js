@@ -24,6 +24,22 @@ console.log('PASS 242 English/aliases, Korean+English typos, initials, no result
 // v9.1: inline autocomplete includes the corresponding image and name.
 vm.runInContext("draft={id:'thumb-test',date:todayKey(),exercises:[{name:'벤치',groups:[{kg:40,reps:10,count:3}]}]};renderInlineSuggestions(0);",ctx);
 const thumbHtml=el.get("inline-suggestions-0").innerHTML;assert(thumbHtml.includes("inline-thumb"));assert(thumbHtml.includes("assets/exercises/chest-1.webp"));assert(thumbHtml.includes("벤치프레스"));assert(!thumbHtml.includes("플랫 벤치"));console.log("PASS inline image thumbnails and exercise name display.");
+// v9.2: preview is independent from selecting, and preserves the recorded set.
+const id=E.find(x=>x.name==='벤치프레스').id;
+assert(thumbHtml.includes('data-inline-zoom="'+id+'"'));
+assert(thumbHtml.includes('data-inline-pick="'+id+'"'));
+vm.runInContext('openExerciseZoom('+JSON.stringify(id)+',0)',ctx);
+assert.equal(el.get('exerciseZoomTitle').textContent,'벤치프레스');
+assert.equal(vm.runInContext('draft.exercises[0].name',ctx),'벤치');
+el.get('exerciseZoomChoose').onclick();
+assert.equal(vm.runInContext('draft.exercises[0].name',ctx),'벤치프레스');
+assert.equal(vm.runInContext('draft.exercises[0].groups[0].kg',ctx),40);
+assert.equal(vm.runInContext('draft.exercises[0].groups[0].reps',ctx),10);
+assert.equal(vm.runInContext('draft.exercises[0].groups[0].count',ctx),3);
+const css=fs.readFileSync(path.join(base,'app.css'),'utf8');
+assert(css.includes('grid-template-columns:144px minmax(0,1fr)'));
+assert(css.includes('grid-template-columns:120px minmax(0,1fr)'));
+console.log('PASS larger responsive thumbnails, independent preview, selection preserves sets.');
 (async()=>{
  const imp=document.getElementById('importFile');
  const before=JSON.parse(saved);
