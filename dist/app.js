@@ -38,15 +38,19 @@ const samples=[
 const fmt=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'});
 const num=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let entries=[], selected=todayKey(), month=selected.slice(0,7), mode, draft, sourceHint;
+let entries=[], selected=todayKey(), month=selected.slice(0,7), mode, draft, sourceHint, comparisonSource=null, historyContext='today';
+let samplePreference=null;
 function notice(s,bad=false){const el=$('notice');el.textContent=s;el.hidden=!s;el.classList.toggle('bad',bad)}
 try{const saved=localStorage.getItem(key);if(saved)entries=parseBackup(saved)}catch{notice('저장된 기록을 읽지 못했어요. 백업 파일이 있다면 복원할 수 있어요.',true)}
+try{const pref=localStorage.getItem('calendar-lift-show-samples');if(pref==='yes'||pref==='no')samplePreference=pref==='yes'}catch{}
+const showSamples=()=>samplePreference??!entries.some(x=>x.status==='done');
 function save(list){
   localStorage.setItem(key,JSON.stringify({version:1,entries:list}));
   entries=list;
 }
-const allEntries=()=>[...entries,...samples];
-const getById=id=>allEntries().find(x=>x.id===id);
+const allEntries=()=>showSamples()?[...entries,...samples]:entries;
+const getById=id=>[...entries,...samples].find(x=>x.id===id);
+const pastDone=()=>entries.filter(x=>x.status==='done'&&x.date<=todayKey()).slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
 function setDate(s,moveMonth=true){selected=s;if(moveMonth)month=s.slice(0,7);render()}
 function render(){
   const now=todayKey(), monthStart=dateObj(month+'-01');
@@ -69,9 +73,11 @@ function render(){
   $('prev').disabled=month==='1900-01';$('next').disabled=month==='2199-12';
   $('dayLabel').textContent=fmt.format(dateObj(selected));$('todayBadge').hidden=selected!==now;
   const items=allEntries().filter(x=>x.date===selected);
-  const prior=allEntries().filter(x=>x.status==='done'&&x.date<now).sort((a,b)=>b.date.localeCompare(a.date)||Number(!!a.sample)-Number(!!b.sample))[0];
+  $('toggleSamples').textContent=showSamples()?'예시 숨기기':'예시 보기';
+  $('toggleSamples').setAttribute('aria-pressed',String(showSamples()));
+  const prior=pastDone().find(x=>x.date<now)||(showSamples()?samples[0]:null);
   const isFuture=selected>now;
-  const dayActions='<div class="day-actions">'+(isFuture?'':'<button class="primary" data-do="new">+ 운동 기록</button>')+(selected>=now?'<button class="quiet" data-do="plan">+ 일정 잡기</button>':'')+'</div>';
+  const dayActions='<div class="day-actions">'+(isFuture?'':'<button class="primary" data-do="new">+ 운동 기록</button>')+(selected>=now?'<button class="quiet" data-do="plan">+ 일정 잡기</button>':'')+(selected===now?'<button class="quiet" data-do="history">지난 운동 불러오기</button>':'')+'</div>';
   $('dayBody').innerHTML=(items.length?items.map(card).join(''):'<div class="empty"><h3>'+ (isFuture?'예정된 운동이 없어요':'아직 운동 기록이 없어요')+'</h3><p>'+ (isFuture?'이 날짜에 할 운동을 미리 잡아둘 수 있어요.':'새로 기록하거나 달력에서 지난 운동을 열어보세요.')+'</p></div>')+dayActions+(prior&&(selected===now||!items.length)?'<button class="recent" data-do="jump" data-id="'+esc(prior.id)+'">최근 '+(prior.sample?'예시 ':'')+'운동 보기: '+esc(prior.name)+'</button>':'');
 }
 function btn(action,id,label,klass='quiet'){
@@ -106,7 +112,7 @@ function jumpMonth(delta){
 }
 const blankEx=()=>({name:'',sets:[{kg:'',reps:''}]});
 function openEditor(action,item,date=selected){
-  mode=action;sourceHint='';
+  mode=action;sourceHint='';comparisonSource=action==='repeat'?item:null;
   if(action==='repeat'||action==='start'){
     draft=repeat(item,todayKey());
     if(action==='start'){draft.id=item.id;draft.note=item.note}
@@ -120,11 +126,36 @@ function openEditor(action,item,date=selected){
   $('editorTitle').textContent=action==='edit'?'운동 수정':draft.status==='plan'?'일정 잡기':action==='repeat'||action==='start'?'오늘 운동 기록':'새 운동 기록';
   $('saveWorkout').textContent=draft.status==='plan'?'일정 저장':'운동 저장';
   $('copiedHint').textContent=sourceHint;$('copiedHint').hidden=!sourceHint;
+  $('editorHistory').hidden=!['new','repeat','plan'].includes(action);
   $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
   $('workNote').value=draft.note;$('formError').hidden=true;
   draft.exercises=draft.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
   renderEditor();$('editor').showModal();
 }
+const normalizeName=s=>String(s).trim().normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+function previousExercise(ex){
+  const name=normalizeName(ex.name);if(!name)return null;
+  const match=x=>x.exercises.find(e=>normalizeName(e.name)===name);
+  if(comparisonSource&&match(comparisonSource))return {x:comparisonSource,e:match(comparisonSource),source:true};
+  const date=$('workDate').value||draft.date;
+  const x=pastDone().find(x=>x.id!==draft.id&&x.date<date&&match(x));
+  return x?{x,e:match(x),source:false}:null;
+}
+function previousMarkup(ex){
+  const prev=previousExercise(ex);
+  if(!prev)return '';
+  const date=prev.x.date.slice(5).replace('-','/');
+  const label=prev.source?(prev.x.sample?'복제한 예시':'복제 원본'):'직전 기록';
+  const values=groupSets(prev.e.sets).map(g=>num.format(g.kg)+'kg · '+g.reps+'회 · '+g.count+'세트').join(' / ');
+  return '<span class="compare-date">'+label+' '+date+'</span><span>'+esc(values)+'</span>';
+}
+function refreshComparison(){
+  for(const row of $('exerciseList').querySelectorAll('[data-compare]')){
+    const content=previousMarkup(draft.exercises[Number(row.dataset.compare)]);
+    row.innerHTML=content;row.hidden=!content;
+  }
+}
+$('workDate').addEventListener('change',()=>{if(draft)refreshComparison()});
 function totalGroups(ex){return ex.groups.reduce((n,g)=>n+(Number(g.count)||0),0)}
 function renderEditor(){
   const head='<div class="log-header"><span>종목</span><div class="log-cols"><span>중량(kg)</span><span>횟수</span><span>세트</span><span></span></div></div>';
@@ -134,13 +165,14 @@ function renderEditor(){
       const input=(field,label,mode,max,step,min)=>'<input class="log-number" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' '+label+'" data-field="'+field+'" data-i="'+i+'" data-j="'+j+'" type="number" inputmode="'+mode+'" min="'+min+'" max="'+max+'" step="'+step+'" required value="'+esc(g[field])+'">';
       return '<div class="log-cols log-row">'+input('kg','중량','decimal',9999,'0.01',0)+input('reps','횟수','numeric',999,1,1)+input('count','세트','numeric',30,1,1)+'<button class="log-delete danger" data-edit="removeGroup" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' 삭제"'+(e.groups.length===1?' disabled':'')+'>×</button></div>';
     }).join('');
-    return '<div class="log-exercise"><div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명">'+esc(e.name)+'</textarea><button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button></div><div class="log-right">'+rows+'<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div></div></div>';
+    const previous=previousMarkup(e);
+    return '<div class="log-exercise"><div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명">'+esc(e.name)+'</textarea><button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button></div><div class="log-right">'+rows+'<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div><div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div></div></div>';
   }).join('');
   $('addExercise').disabled=draft.exercises.length>=30;
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
-  if(field==='name')draft.exercises[i].name=t.value;
+  if(field==='name'){draft.exercises[i].name=t.value;refreshComparison()}
   else {
     const ex=draft.exercises[i];
     ex.groups[j][field]=t.value;
@@ -187,10 +219,54 @@ $('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled
 $('prev').onclick=()=>jumpMonth(-1);$('next').onclick=()=>jumpMonth(1);
 $('today').onclick=()=>setDate(todayKey());
 $('heroAdd').onclick=()=>openEditor('new',null,todayKey());
+$('heroHistory').onclick=()=>openHistory('today');
+$('editorHistory').onclick=()=>openHistory('editor');
+$('toggleSamples').onclick=()=>{
+  samplePreference=!showSamples();
+  try{localStorage.setItem('calendar-lift-show-samples',samplePreference?'yes':'no')}catch{}
+  render();
+};
+function openHistory(context){
+  historyContext=context;
+  $('historySearch').value='';
+  $('historyHint').textContent=context==='editor'?'선택한 운동으로 현재 입력 내용을 교체합니다. 날짜와 계획 여부는 유지돼요.':'완료한 운동을 골라 오늘 운동으로 복제하세요. 원본 기록은 변하지 않아요.';
+  $('historyExamples').checked=false;
+  renderHistory();
+  $('historyDialog').showModal();
+}
+function renderHistory(){
+  const q=$('historySearch').value.trim().toLowerCase();
+  const matches=x=>(x.name+' '+x.date+' '+x.exercises.map(e=>e.name).join(' ')).toLowerCase().includes(q);
+  const real=pastDone().filter(matches), demo=$('historyExamples').checked?samples.filter(matches):[];
+  const list=(xs)=>xs.map(x=>{
+    const n=x.exercises.reduce((sum,e)=>sum+e.sets.length,0);
+    const names=x.exercises.map(e=>e.name).join(' · ');
+    return '<div class="history-row"><div class="history-info"><span class="history-date">'+esc(x.date)+(x.sample?' · 예시':'')+'</span><strong>'+esc(x.name)+'</strong><span class="history-detail">'+x.exercises.length+'종목 · '+n+'세트 | '+esc(names)+'</span></div><button class="primary history-copy" type="button" data-history="'+esc(x.id)+'">'+(historyContext==='editor'?'복제로 교체':'복제')+'</button></div>';
+  }).join('');
+  $('historyList').innerHTML=(real.length?list(real):'<p class="history-empty">'+(q?'일치하는 실제 운동 기록이 없어요.':'저장한 실제 운동이 아직 없어요. 먼저 운동을 저장하면 다음부터 복제할 수 있어요.')+'</p>')+(demo.length?'<div class="history-demo-title">테스트용 예시 (실제 기록 아님)</div>'+list(demo):'');
+}
+$('historySearch').addEventListener('input',renderHistory);
+$('historyExamples').addEventListener('change',renderHistory);
+$('historyList').onclick=e=>{
+  const t=e.target.closest('[data-history]');if(!t)return;
+  const source=getById(t.dataset.history);if(!source||source.status!=='done')return;
+  $('historyDialog').close();
+  if(historyContext==='today')openEditor('repeat',source);
+  else {
+    comparisonSource=source;
+    draft.name=source.name;
+    draft.exercises=source.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
+    $('workName').value=source.name;$('workNote').value='';
+    $('copiedHint').textContent=fmt.format(dateObj(source.date))+' '+source.name+'의 세트를 가져왔어요. 원본은 그대로 유지됩니다.';
+    $('copiedHint').hidden=false;$('formError').hidden=true;
+    renderEditor();
+  }
+};
 $('dayBody').onclick=e=>{
   const t=e.target.closest('[data-do]');if(!t)return;
   const {do:action,id}=t.dataset,x=getById(id);
   if(action==='new'||action==='plan')openEditor(action,null);
+  else if(action==='history')openHistory('today');
   else if(action==='jump'&&x){setDate(x.date);$('dayLabel').scrollIntoView({block:'nearest'})}
   else if(action==='delete'&&x&&!x.sample&&confirm('‘'+x.name+'’ 기록을 삭제할까요?')){
     try{save(entries.filter(z=>z.id!==x.id));render();notice('기록을 삭제했어요.')}catch{notice('기록을 삭제하지 못했어요.',true)}
