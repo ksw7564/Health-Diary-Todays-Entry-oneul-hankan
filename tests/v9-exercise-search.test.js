@@ -66,6 +66,32 @@ assert.equal(el.get('catalogCount').textContent,'검색 결과 · 17종목');
 assert(!el.get('catalogGrid').innerHTML.includes('푸쉬다운'));
 console.log('PASS exact Korean/English row, partial IME refresh, full names, canonical labels and separate historical identities.');
 
+// v9.4: native Korean IME sends input events while still composing. Update immediately.
+const inlineInput=document.getElementById('exerciseList').oninput;
+inlineInput({target:{dataset:{field:'name',i:'0'},value:'로'},isComposing:true});
+assert(el.get('inline-suggestions-0').innerHTML.includes('rope-pushdown'));
+inlineInput({target:{dataset:{field:'name',i:'0'},value:'로우'},isComposing:true});
+assert(el.get('inline-suggestions-0').innerHTML.includes('시티드 로우'));
+assert(!el.get('inline-suggestions-0').innerHTML.includes('푸쉬다운'));
+assert(el.get('inline-suggestions-0').innerHTML.includes('전체 결과 보기 (17종목)'));
+inlineInput({target:{dataset:{field:'name',i:'0'},value:'로우'},isComposing:false});
+el.get('exerciseList').oncompositionend({target:{dataset:{field:'name',i:'0'},value:'로우'}});
+assert.equal(vm.runInContext('draft.exercises[0].name',ctx),'로우');
+assert(!el.get('inline-suggestions-0').innerHTML.includes('푸쉬다운'));
+const galleryInput=el.get('catalogSearch');
+galleryInput.value='로';galleryInput.oninput({isComposing:true});
+assert(el.get('catalogGrid').innerHTML.includes('케이블 푸쉬다운(로프)'));
+galleryInput.value='로우';galleryInput.oninput({isComposing:true});
+assert.equal(el.get('catalogCount').textContent,'검색 결과 · 17종목');
+assert(!el.get('catalogGrid').innerHTML.includes('푸쉬다운'));
+galleryInput.oncompositionend({isComposing:false});
+assert.equal(el.get('catalogCount').textContent,'검색 결과 · 17종목');
+// Arrow and escape events while an IME owns the keyboard must not be hijacked by autocomplete.
+let prevented=false;
+el.get('exerciseList').onkeydown({target:{dataset:{field:'name',i:'0'}},isComposing:true,key:'Escape',preventDefault(){prevented=true},stopPropagation(){prevented=true}});
+assert(!prevented);
+console.log('PASS immediate composing input updates in both search fields, composition end and native keyboard handling.');
+
 (async()=>{
  const imp=document.getElementById('importFile');
  const before=JSON.parse(saved);

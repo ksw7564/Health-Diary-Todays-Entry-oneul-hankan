@@ -201,7 +201,7 @@ function renderEditor(){
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
-  if(field==='name'){draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison();if(!e.isComposing)renderInlineSuggestions(Number(i));}
+  if(field==='name'){draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison();renderInlineSuggestions(Number(i));}
   else {
     const ex=draft.exercises[i];
     ex.groups[j][field]=t.value;
@@ -317,6 +317,7 @@ $('exerciseList').addEventListener('focusin',e=>{
   else if(!t.closest('[data-inline-list]'))hideInlineSuggestions();
 });
 $('exerciseList').addEventListener('keydown',e=>{
+  if(e.isComposing||e.keyCode===229)return;
   const t=e.target;if(t.dataset.field!=='name')return;
   const list=$('inline-suggestions-'+t.dataset.i);
   if(list.hidden)return;
@@ -377,8 +378,8 @@ function openCustomForm(){
 }
 function matchExistingGroup(){return ExerciseCatalog.groups.includes(catalogBaseGroup)?catalogBaseGroup:null}
 $('catalogAdd').onclick=()=>openCatalog();
-function updateCatalogSearch(e){
-  if(e?.isComposing)return;
+function updateCatalogSearch(){
+  // Korean IME input events already expose the composed text before focus leaves.
   const was=!!catalogQuery.trim();catalogQuery=$('catalogSearch').value;
   if(!was&&catalogQuery.trim())catalogGroup='전체';
   if(was&&!catalogQuery.trim()&&catalogGroup==='전체')catalogGroup=catalogBaseGroup;
