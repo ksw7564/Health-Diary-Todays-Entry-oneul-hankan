@@ -249,6 +249,13 @@ function showCatalogForm(show){
   $('catalogTitle').textContent=show?'내 운동 등록':'운동 종목 선택';
   $('customError').hidden=true;
 }
+function catalogImageStyle(im){
+  return 'background-image:url(./assets/exercises/'+im.file+');background-size:'+im.cols*100+'% '+im.rows*100+'%;background-position:'+(im.cols>1?im.col/(im.cols-1)*100:0)+'% '+(im.rows>1?im.row/(im.rows-1)*100:0)+'%';
+}
+function inlineExerciseThumb(item){
+  if(item.image)return '<span class="inline-thumb" aria-hidden="true" style="'+catalogImageStyle(item.image)+'"></span>';
+  return '<span class="inline-thumb inline-thumb-placeholder" aria-hidden="true">'+(item.custom?'내 운동':'이미지 없음')+'</span>';
+}
 function hideInlineSuggestions(except=-1){
   for(const node of $('exerciseList').querySelectorAll('[data-inline-list]')){
     if(Number(node.dataset.inlineList)!==except){node.hidden=true;node.innerHTML='';}
@@ -262,7 +269,12 @@ function renderInlineSuggestions(i){
   const found=ExerciseSearch.search(catalogItems(),q).filter(r=>r.item.mode==='reps');
   const shown=found.slice(0,6);
   const title=shown.length?(shown[0].match==='fuzzy'?'비슷한 운동 종목':'운동 종목 추천'):'일치하는 종목이 없어요.';
-  const rows=shown.map(r=>'<button class="inline-result" type="button" data-inline-pick="'+esc(r.item.id)+'" data-i="'+i+'"><strong>'+esc(r.item.name)+'</strong><span>'+esc(r.item.group)+' · '+esc(r.item.equipment)+(r.match==='fuzzy'?' · 유사 검색':'')+'</span></button>').join('');
+  const rows=shown.map(r=>{
+    const item=r.item;
+    const tag=r.match==='fuzzy'?'<span class="inline-match-badge">유사 검색</span>':'';
+    const variant=item.imageNote?'<span class="inline-match-badge inline-variant" title="'+esc(item.imageNote)+'">참고 이미지</span>':'';
+    return '<button class="inline-result" type="button" data-inline-pick="'+esc(item.id)+'" data-i="'+i+'">'+inlineExerciseThumb(item)+'<span class="inline-result-info"><strong>'+esc(item.name)+'</strong>'+tag+variant+'</span></button>';
+  }).join('');
   const more=found.length>6?'<button class="quiet inline-more" type="button" data-inline-more="'+i+'">전체 결과 보기 ('+found.length+'종목)</button>':'';
   const register=ExerciseSearch.hasExact(catalogItems(),q)?'':'<button class="quiet inline-register" type="button" data-inline-register="'+i+'">+ 이 이름으로 직접 등록</button>';
   list.innerHTML='<p class="inline-title">'+title+'</p>'+rows+(register||more?'<div class="inline-actions">'+more+register+'</div>':'');
@@ -304,14 +316,15 @@ function renderCatalog(){
   $('catalogCount').textContent=(catalogQuery.trim()?(similar?'비슷한 종목 추천':'검색 결과'):catalogGroup)+' · '+selected.length+'종목'+(pending?' (시간·거리 기록 준비 중 '+pending+'종목)':'');
   $('catalogGrid').innerHTML=selected.length?selected.map(r=>{
     const e=r.item,im=e.image;
-    const art=im?'<span class="catalog-art catalog-photo" aria-hidden="true" style="background-image:url(./assets/exercises/'+im.file+');background-size:'+im.cols*100+'% '+im.rows*100+'%;background-position:'+(im.cols>1?im.col/(im.cols-1)*100:0)+'% '+(im.rows>1?im.row/(im.rows-1)*100:0)+'%"></span>':'<span class="catalog-art catalog-placeholder">'+(e.custom?'내 운동 · 직접 등록':'그림 확인 중')+'</span>';
+    const art=im?'<span class="catalog-art catalog-photo" aria-hidden="true" style="'+catalogImageStyle(im)+'"></span>':'<span class="catalog-art catalog-placeholder">'+(e.custom?'내 운동 · 직접 등록':'그림 확인 중')+'</span>';
     const pending=e.mode!=='reps';
     const detail=e.imageNote?'<span class="catalog-variant">'+esc(e.imageNote)+'</span>':'';
     const mode=pending?'<span class="catalog-mode">'+(e.mode==='distance'?'거리·시간 기록 준비 중':'시간 기록 준비 중')+'</span>':'';
-    const alias=catalogQuery.trim()&&r.matched&&r.matched!==e.name?'<span class="catalog-alias">검색어: '+esc(r.matched)+'</span>':'';
+    const alias=''; // Search aliases are indexed but not emphasized in results.
+    const equipment=catalogQuery.trim()?'':'<span class="catalog-equip">'+esc(e.equipment)+'</span>';
     const similarTag=r.match==='fuzzy'?'<span class="catalog-similar">유사 검색</span>':'';
     const type=e.custom?'<span class="catalog-mode">내 운동 · '+esc(e.group)+'</span>':'';
-    const button='<button class="catalog-item'+(pending?' catalog-pending':'')+'" type="button" data-catalog-id="'+esc(e.id)+'"'+(pending?' disabled':'')+'>'+art+'<strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span>'+alias+similarTag+detail+mode+type+'</button>';
+    const button='<button class="catalog-item'+(pending?' catalog-pending':'')+'" type="button" data-catalog-id="'+esc(e.id)+'"'+(pending?' disabled':'')+'>'+art+'<strong>'+esc(e.name)+'</strong>'+equipment+alias+similarTag+detail+mode+type+'</button>';
     return e.custom?'<div class="catalog-custom-card">'+button+'<button class="quiet catalog-custom-delete" type="button" data-custom-delete="'+esc(e.id)+'">사전에서 삭제</button></div>':button;
   }).join(''):'<div class="catalog-no-results"><strong>검색 결과가 없어요.</strong><p>다른 이름이나 전체 부위로 검색하거나 직접 등록해 보세요.</p><button class="primary" type="button" id="catalogEmptyRegister">+ 직접 등록</button></div>';
   $('catalogGrid').scrollTop=0;

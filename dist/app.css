@@ -122,3 +122,12 @@
 .inline-result:hover,.inline-result:focus-visible{background:#263724;border-color:#607944}
 .inline-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .inline-actions button{font-size:.78rem;min-height:34px;color:var(--green);padding:4px 8px}
+/* Compact visual autocomplete: movement thumbnail plus exercise name. */
+.inline-result{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;column-gap:10px;row-gap:0;padding:6px 8px;min-height:0}
+.inline-thumb{display:block;flex:none;width:90px;aspect-ratio:320/232;background-repeat:no-repeat;background-color:#0c0e10;border:1px solid #3c4b42;border-radius:6px;overflow:hidden}
+.inline-result .inline-thumb-placeholder{display:grid;place-items:center;text-align:center;background:#27362c;color:#bdcbbb;font-size:.7rem;padding:3px}
+.inline-result .inline-result-info{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.inline-result-info strong{word-break:keep-all;overflow-wrap:anywhere;font-size:.96rem}
+.inline-result .inline-match-badge{font-size:.7rem;line-height:1.2;padding:2px 5px;border-radius:5px;color:#e5d19a;background:#423c22}
+.inline-suggestions{max-height:285px}
+@media(max-width:420px){.inline-result{grid-template-columns:76px minmax(0,1fr);gap:8px}.inline-thumb{width:76px}.inline-suggestions{max-height:240px}.inline-result-info strong{font-size:.9rem}}

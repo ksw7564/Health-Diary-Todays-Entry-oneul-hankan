@@ -21,6 +21,9 @@ assert.deepEqual(JSON.parse(JSON.stringify(vm.runInContext('parseBackup(JSON.str
 vm.runInContext("catalogGroup='내 운동';catalogQuery='테케';renderCatalog();",ctx);assert(el.get('catalogGrid').innerHTML.includes('테스트 케이블 운동'));
 assert.equal(S.cleanCustoms(persisted.customExercises)[0].name,custom.name);
 console.log('PASS 242 English/aliases, Korean+English typos, initials, no results, duplicate rejection, custom persistence and search, selected set preservation, v1 backup compatibility.');
+// v9.1: inline autocomplete includes the corresponding image and name.
+vm.runInContext("draft={id:'thumb-test',date:todayKey(),exercises:[{name:'벤치',groups:[{kg:40,reps:10,count:3}]}]};renderInlineSuggestions(0);",ctx);
+const thumbHtml=el.get("inline-suggestions-0").innerHTML;assert(thumbHtml.includes("inline-thumb"));assert(thumbHtml.includes("assets/exercises/chest-1.webp"));assert(thumbHtml.includes("벤치프레스"));assert(!thumbHtml.includes("플랫 벤치"));console.log("PASS inline image thumbnails and exercise name display.");
 (async()=>{
  const imp=document.getElementById('importFile');
  const before=JSON.parse(saved);
@@ -38,3 +41,4 @@ console.log('PASS 242 English/aliases, Korean+English typos, initials, no result
  assert.equal(saved,valid);
  console.log('PASS v1 legacy backup preserves dictionary, current backup restores dictionary, malformed import leaves stored data unchanged.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
