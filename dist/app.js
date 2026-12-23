@@ -188,13 +188,14 @@ function renderEditor(){
       return '<div class="log-cols log-row">'+input('kg','중량','decimal',9999,'0.01',0)+input('reps','횟수','numeric',999,1,1)+input('count','세트','numeric',30,1,1)+'<button class="log-delete danger" data-edit="removeGroup" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' 삭제"'+(e.groups.length===1?' disabled':'')+'>×</button></div>';
     }).join('');
     const previous=previousMarkup(e);
-    return '<div class="log-exercise"><div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명">'+esc(e.name)+'</textarea><button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button></div><div class="log-right">'+rows+'<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div><div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div></div></div>';
+    return '<div class="log-exercise"><div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명">'+esc(e.name)+'</textarea><button class="log-action catalog-replace" type="button" data-catalog-row="'+i+'" aria-label="종목 '+(i+1)+' 그림으로 선택">그림 선택</button><button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button></div><div class="log-right">'+rows+'<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div><div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div></div></div>';
   }).join('');
   $('addExercise').disabled=draft.exercises.length>=30;
+  $('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
-  if(field==='name'){draft.exercises[i].name=t.value;refreshComparison()}
+  if(field==='name'){draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison()}
   else {
     const ex=draft.exercises[i];
     ex.groups[j][field]=t.value;
@@ -207,6 +208,7 @@ $('exerciseList').addEventListener('input',e=>{
   }
 });
 $('exerciseList').addEventListener('click',e=>{
+  const picker=e.target.closest('[data-catalog-row]');if(picker){openCatalog(Number(picker.dataset.catalogRow));return;}
   const t=e.target.closest('[data-edit]');if(!t)return;
   const {edit,i,j}=t.dataset, ex=draft.exercises[i];
   if(edit==='removeEx'&&draft.exercises.length>1)draft.exercises.splice(Number(i),1);
@@ -226,6 +228,40 @@ $('exerciseList').addEventListener('click',e=>{
   $('exerciseList').querySelector(selector)?.focus({preventScroll:true});
 });
 $('addExercise').onclick=()=>{if(draft.exercises.length<30){draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});renderEditor();$('exerciseList').querySelector('[data-field="name"][data-i="'+(draft.exercises.length-1)+'"]').focus()}};
+// The picture picker chooses a specific exercise, not a body-part label.
+let catalogTarget=null, catalogGroup='가슴';
+function openCatalog(target=null){
+  if(!draft)return;
+  catalogTarget=Number.isInteger(target)?target:null;
+  if(catalogTarget!==null&&!draft.exercises[catalogTarget])return;
+  if(catalogTarget===null&&draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim()))return;
+  const match=catalogTarget!==null?ExerciseCatalog.items.find(e=>normalizeName(e.name)===normalizeName(draft.exercises[catalogTarget].name)):null;
+  if(match)catalogGroup=match.group;
+  $('catalogHint').textContent=catalogTarget===null?'부위를 고른 뒤 운동 그림을 누르면 정확한 종목이 추가됩니다.':'해당 종목의 이름만 바뀝니다. 입력한 중량·횟수·세트는 유지돼요.';
+  renderCatalog();$('catalogDialog').showModal();
+}
+function renderCatalog(){
+  $('catalogGroups').innerHTML=ExerciseCatalog.groups.map(g=>'<button type="button" aria-pressed="'+(g===catalogGroup)+'" class="catalog-filter" data-catalog-group="'+esc(g)+'">'+esc(g)+'</button>').join('');
+  const selected=ExerciseCatalog.items.filter(e=>e.group===catalogGroup);
+  $('catalogCount').textContent=catalogGroup+' · '+selected.length+'종목';
+  $('catalogGrid').innerHTML=selected.map(e=>'<button class="catalog-item" type="button" data-catalog-id="'+esc(e.id)+'"><span class="catalog-art">'+e.svg+'</span><strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span></button>').join('');
+}
+$('catalogAdd').onclick=()=>openCatalog();
+$('catalogGroups').onclick=e=>{
+  const t=e.target.closest('[data-catalog-group]');if(!t||!ExerciseCatalog.groups.includes(t.dataset.catalogGroup))return;
+  catalogGroup=t.dataset.catalogGroup;renderCatalog();
+  Array.from($('catalogGroups').querySelectorAll('button')).find(b=>b.dataset.catalogGroup===catalogGroup)?.focus({preventScroll:true});
+};
+$('catalogGrid').onclick=e=>{
+  const t=e.target.closest('[data-catalog-id]');if(!t||!draft)return;
+  const item=ExerciseCatalog.items.find(x=>x.id===t.dataset.catalogId);if(!item)return;
+  let i=catalogTarget;
+  if(i===null){i=draft.exercises.findIndex(x=>!x.name.trim());if(i<0){if(draft.exercises.length>=30)return;i=draft.exercises.length;draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});}}
+  if(!draft.exercises[i])return;
+  draft.exercises[i].name=item.name;
+  catalogTarget=null;$('catalogDialog').close();renderEditor();
+  $('exerciseList').querySelector('[data-field="kg"][data-i="'+i+'"][data-j="0"]')?.focus({preventScroll:true});
+};
 $('workoutForm').onsubmit=e=>{
   e.preventDefault();
   const err=$('formError');
