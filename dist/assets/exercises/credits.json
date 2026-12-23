@@ -2151,7 +2151,7 @@
     },
     {
       "catalogId": "cable-pushdown",
-      "catalogName": "케이블 푸시다운",
+      "catalogName": "케이블 푸쉬다운",
       "sourceExerciseId": "tricep-pushdowns",
       "sourceImageId": "tricep-pushdowns",
       "sourceEnglishName": "Tricep Pushdown",
@@ -2335,12 +2335,12 @@
     },
     {
       "catalogId": "rope-pushdown",
-      "catalogName": "로프 푸시다운",
+      "catalogName": "케이블 푸쉬다운(로프)",
       "sourceExerciseId": "rope-pushdown",
       "sourceImageId": "tricep-pushdowns",
       "sourceEnglishName": "Rope Pushdown",
       "recordMode": "reps",
-      "imageNote": "원본은 일반 케이블 푸시다운 이미지; 로프 손잡이는 그림에 생략",
+      "imageNote": "참고 이미지: 일반 케이블 푸쉬다운 동작이며 로프 손잡이는 그림에 생략됨",
       "aliases": [
         "케이블 로프 푸시 다운"
       ],

@@ -40,6 +40,32 @@ const css=fs.readFileSync(path.join(base,'app.css'),'utf8');
 assert(css.includes('grid-template-columns:144px minmax(0,1fr)'));
 assert(css.includes('grid-template-columns:120px minmax(0,1fr)'));
 console.log('PASS larger responsive thumbnails, independent preview, selection preserves sets.');
+
+// v9.3: disambiguate Row from Low/Hollow and preserve the old pushdown names.
+const qr=S.search(E,'로우'), er=S.search(E,'row');
+assert.equal(qr.length,17);assert.equal(er.length,17);
+for(const row of [...qr,...er])assert(/\brow\b/i.test(row.item.englishName));
+assert(!qr.some(r=>r.item.id==='rope-pushdown'||r.item.id==='cable-pushdown'));
+assert.equal(S.search(E,'로우 풀리')[0].item.id,'cable-fly-low-to-high');
+assert.equal(S.search(E,'할로우 락')[0].item.id,'hollow-body-rock');
+assert.equal(S.search(E,'케이블 푸시다운')[0].item.name,'케이블 푸쉬다운');
+assert.equal(S.search(E,'로프 푸시다운')[0].item.name,'케이블 푸쉬다운(로프)');
+assert.equal(S.search(E,'rope pushdown')[0].item.id,'rope-pushdown');
+assert.equal(S.search(E,'케이블 푸쉬다운')[0].item.id,'cable-pushdown');
+assert.equal(vm.runInContext("canonicalExerciseName('케이블 푸시다운')",ctx),'케이블 푸쉬다운');
+assert.equal(vm.runInContext("canonicalExerciseName('로프 푸시다운')",ctx),'케이블 푸쉬다운(로프)');
+assert.notEqual(vm.runInContext("normalizeName('케이블 푸시다운')",ctx),vm.runInContext("normalizeName('로프 푸시다운')",ctx));
+// Simulate Korean IME: a partial query then the completed composition.
+vm.runInContext("draft.exercises[0].name='로';renderInlineSuggestions(0);",ctx);
+const partial=el.get('inline-suggestions-0').innerHTML;assert(partial.includes('rope-pushdown'));
+el.get('exerciseList').oncompositionend({target:{dataset:{field:'name',i:'0'},value:'로우'}});
+let finalRows=el.get('inline-suggestions-0').innerHTML;
+assert(finalRows.includes('시티드 로우')&&!finalRows.includes('푸쉬다운')&&!finalRows.includes('로우 풀리'));
+vm.runInContext("catalogGroup='전체';catalogQuery='로우';renderCatalog();",ctx);
+assert.equal(el.get('catalogCount').textContent,'검색 결과 · 17종목');
+assert(!el.get('catalogGrid').innerHTML.includes('푸쉬다운'));
+console.log('PASS exact Korean/English row, partial IME refresh, full names, canonical labels and separate historical identities.');
+
 (async()=>{
  const imp=document.getElementById('importFile');
  const before=JSON.parse(saved);

@@ -7,13 +7,19 @@ const shift=(s,n)=>{const d=dateObj(s);d.setDate(d.getDate()+n);return dayKey(d)
 const todayKey=()=>dayKey(new Date());
 const dateValid=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&s>='1900-01-01'&&s<='2199-12-31'&&dayKey(dateObj(s))===s;
 const uid=()=>globalThis.crypto?.randomUUID?.()||('entry-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+function canonicalExerciseName(name){
+  const trimmed=String(name).trim(), key=trimmed.normalize('NFKC').replace(/\s+/g,'');
+  if(['케이블푸시다운','케이블푸쉬다운'].includes(key))return '케이블 푸쉬다운';
+  if(['로프푸시다운','로프푸쉬다운','케이블로프푸시다운','케이블로프푸쉬다운','케이블푸시다운(로프)','케이블푸쉬다운(로프)'].includes(key))return '케이블 푸쉬다운(로프)';
+  return trimmed;
+}
 function clean(x){
   if(!x||typeof x!=='object'||typeof x.id!=='string'||!x.id||x.id.length>100||x.id.startsWith('sample-')||
   !dateValid(x.date)||!['done','plan'].includes(x.status)||typeof x.name!=='string'||!x.name.trim()||x.name.length>60||
   !Array.isArray(x.exercises)||!x.exercises.length||x.exercises.length>30||typeof x.note!=='string'||x.note.length>400)throw new Error('invalid entry');
   const result={id:x.id,date:x.date,name:x.name.trim(),status:x.status,note:x.note,exercises:x.exercises.map(e=>{
     if(!e||typeof e.name!=='string'||!e.name.trim()||e.name.length>60||!Array.isArray(e.sets)||!e.sets.length||e.sets.length>30)throw new Error('invalid exercise');
-    return {name:e.name.trim(),sets:e.sets.map(s=>{
+    return {name:canonicalExerciseName(e.name),sets:e.sets.map(s=>{
       if(!s||typeof s.kg!=='number'||!Number.isFinite(s.kg)||s.kg<0||s.kg>9999||!Number.isInteger(s.reps)||s.reps<1||s.reps>999)throw new Error('invalid set');
       return {kg:s.kg,reps:s.reps};
     })};
@@ -41,7 +47,7 @@ function repeat(source,now){
 }
 const sample=(i,offset,name,exercises)=>({id:'sample-'+i,date:shift(todayKey(),offset),status:'done',sample:true,name,note:'',exercises:exercises.map(([name,kg,reps,n])=>({name,sets:Array.from({length:n},()=>({kg,reps}))}))});
 const samples=[
-  sample(1,-1,'가슴·삼두',[['벤치프레스',40,10,3],['케이블 푸시다운',15,12,3]]),
+  sample(1,-1,'가슴·삼두',[['벤치프레스',40,10,3],['케이블 푸쉬다운',15,12,3]]),
   sample(2,-4,'하체 A',[['스쿼트',50,8,3],['레그 프레스',80,10,3]]),
   sample(3,-6,'등·이두',[['랫 풀다운',30,10,3],['덤벨 컬',8,12,3]])
 ];
@@ -146,7 +152,7 @@ function openEditor(action,item,date=selected){
   draft.exercises=draft.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
   renderEditor();$('editor').showModal();
 }
-const normalizeName=s=>String(s).trim().normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const normalizeName=s=>canonicalExerciseName(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
 function referenceRows(ex,date,id,source,example=false){
   const name=normalizeName(ex.name);if(!name||example)return [];
   const match=x=>x.exercises.find(e=>normalizeName(e.name)===name);

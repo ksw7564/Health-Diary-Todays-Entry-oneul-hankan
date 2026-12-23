@@ -70,14 +70,16 @@ const ExerciseSearch=(()=>{
     const q=normalize(raw).slice(0,60);
     if(!q)return items.map(item=>({item,match:'browse',matched:''}));
     const direct=[];
+    const rowFamily=q==='로우'||q==='row';
     items.forEach((item,i)=>{
+      if(rowFamily&&!item.custom&&!/\brow\b/i.test(item.englishName||''))return;
       const d=directScore(item,q,raw);
       if(Number.isFinite(d.score))direct.push({item,...d,match:'direct',index:i});
     });
     const cmp=(a,b)=>a.score-b.score||a.index-b.index;
     direct.sort(cmp);
     // Only calculate expensive fuzzy suggestions when the exact/prefix/substring pass has no results.
-    if(direct.length)return direct;
+    if(direct.length||rowFamily)return direct;
     if(q.length<3||onlyInitials(q))return [];
     return items.map((item,index)=>({item,index,...fuzzyScore(item,q),match:'fuzzy'})).filter(x=>Number.isFinite(x.score)).sort(cmp).slice(0,20);
   }
