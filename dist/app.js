@@ -244,7 +244,11 @@ function renderCatalog(){
   $('catalogGroups').innerHTML=ExerciseCatalog.groups.map(g=>'<button type="button" aria-pressed="'+(g===catalogGroup)+'" class="catalog-filter" data-catalog-group="'+esc(g)+'">'+esc(g)+'</button>').join('');
   const selected=ExerciseCatalog.items.filter(e=>e.group===catalogGroup);
   $('catalogCount').textContent=catalogGroup+' · '+selected.length+'종목';
-  $('catalogGrid').innerHTML=selected.map(e=>'<button class="catalog-item" type="button" data-catalog-id="'+esc(e.id)+'"><span class="catalog-art">'+e.svg+'</span><strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span></button>').join('');
+  $('catalogGrid').innerHTML=selected.map(e=>{
+    const im=e.image;
+    const art=im?'<span class="catalog-art catalog-photo" aria-hidden="true" style="background-image:url(./assets/exercises/'+im.file+');background-size:'+im.cols*100+'% '+im.rows*100+'%;background-position:'+(im.cols>1?im.col/(im.cols-1)*100:0)+'% '+(im.rows>1?im.row/(im.rows-1)*100:0)+'%"></span>':'<span class="catalog-art catalog-placeholder">그림 확인 중</span>';
+    return '<button class="catalog-item" type="button" data-catalog-id="'+esc(e.id)+'">'+art+'<strong>'+esc(e.name)+'</strong><span class="catalog-equip">'+esc(e.equipment)+'</span></button>';
+  }).join('');
 }
 $('catalogAdd').onclick=()=>openCatalog();
 $('catalogGroups').onclick=e=>{
@@ -284,8 +288,9 @@ $('toggleSamples').onclick=()=>{
   try{localStorage.setItem('calendar-lift-show-samples-v2',samplePreference?'yes':'no')}catch{}
   render();
 };
+let historyLimit=5;
 function openHistory(context){
-  historyContext=context;
+  historyContext=context;historyLimit=5;
   $('historySearch').value='';
   $('historyHint').textContent=context==='editor'?'선택한 운동으로 현재 입력 내용을 교체합니다. 날짜와 계획 여부는 유지돼요.':'완료한 운동을 골라 오늘 운동으로 복제하세요. 원본 기록은 변하지 않아요.';
   $('historyExamples').checked=showSamples();
@@ -301,11 +306,16 @@ function renderHistory(){
     const names=x.exercises.map(e=>e.name).join(' · ');
     return '<div class="history-row"><div class="history-info"><span class="history-date">'+esc(x.date)+(x.sample?' · 예시':'')+'</span><strong>'+esc(x.name)+'</strong><span class="history-detail">'+x.exercises.length+'종목 · '+n+'세트 | '+esc(names)+'</span></div><button class="primary history-copy" type="button" data-history="'+esc(x.id)+'">'+(historyContext==='editor'?'복제로 교체':'복제')+'</button></div>';
   }).join('');
-  $('historyList').innerHTML=(real.length?list(real):'<p class="history-empty">'+(q?'일치하는 실제 운동 기록이 없어요.':'저장한 실제 운동이 아직 없어요. 먼저 운동을 저장하면 다음부터 복제할 수 있어요.')+'</p>')+(demo.length?'<div class="history-demo-title">테스트용 예시 (실제 기록 아님)</div>'+list(demo):'');
+  const visible=real.slice(0,historyLimit);
+  const remaining=real.length-visible.length;
+  const scrollTop=$('historyList').scrollTop;
+  $('historyList').innerHTML=(real.length?'<p class="history-count">최근순 · '+visible.length+' / '+real.length+'건</p>'+list(visible)+(remaining>0?'<button type="button" class="quiet history-more" id="historyMore">더 보기 · '+Math.min(10,remaining)+'건 ('+remaining+'건 남음)</button>':''):'<p class="history-empty">'+(q?'일치하는 실제 운동 기록이 없어요.':'저장한 실제 운동이 아직 없어요. 먼저 운동을 저장하면 다음부터 복제할 수 있어요.')+'</p>')+(demo.length?'<div class="history-demo-title">테스트용 예시 (실제 기록 아님)</div>'+list(demo):'');
+  $('historyList').scrollTop=scrollTop;
 }
-$('historySearch').addEventListener('input',renderHistory);
+$('historySearch').addEventListener('input',()=>{historyLimit=5;renderHistory();$('historyList').scrollTop=0;});
 $('historyExamples').addEventListener('change',renderHistory);
 $('historyList').onclick=e=>{
+  if(e.target.closest('#historyMore')){const previous=historyLimit;historyLimit+=10;renderHistory();$('historyList').querySelectorAll('[data-history]')[previous]?.focus({preventScroll:true});return;}
   const t=e.target.closest('[data-history]');if(!t)return;
   const source=getById(t.dataset.history);if(!source||source.status!=='done')return;
   $('historyDialog').close();

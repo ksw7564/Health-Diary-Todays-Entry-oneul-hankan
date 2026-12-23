@@ -68,3 +68,16 @@
 .catalog-equip{font-size:.8rem;color:var(--muted);line-height:1.4;font-weight:500}
 .catalog-disclaimer{font-size:.8rem;color:var(--muted);margin:12px 0 2px}
 @media(max-width:370px){.catalog-item{padding:6px}.catalog-grid{gap:7px}.catalog-item strong{font-size:.94rem}.catalog-filter{min-width:44px;padding:3px 6px}.catalog-equip{font-size:.76rem}}
+/* v7: the previous-workout list alone scrolls; the search stays visible. */
+#historyDialog[open]{display:flex;flex-direction:column;max-height:90dvh;overflow:hidden}
+#historyDialog .dialog-head,#historyDialog .history-options,#historyDialog>label,#historyDialog>.editor-hint{flex:none}
+#historyDialog .history-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-gutter:stable}
+.history-count{font-size:.83rem;color:var(--muted);margin:2px 0 7px;font-weight:700}
+.history-more{width:100%;margin:8px 0 12px;min-height:44px;color:var(--green);font-weight:800;border-color:#536740}
+.catalog-art{background:#F3EEE5;border:1px solid #B9C7BD}
+.catalog-art svg{display:block;width:100%;height:100%}
+@media(max-height:600px){#historyDialog[open]{max-height:94dvh}#historyDialog .editor-hint{font-size:.8rem;margin-bottom:6px}#historyDialog .dialog-head{margin-bottom:5px}}
+/* CC0 3D movement illustrations: paired frames on one optimized sprite tile. */
+.catalog-art.catalog-photo{aspect-ratio:320/232;max-height:none;background-repeat:no-repeat;background-color:#0c0e10;border-color:#3C4B42}
+.catalog-art.catalog-placeholder{aspect-ratio:320/232;max-height:none;display:grid;place-items:center;background:#202b24;border-color:var(--line);font-weight:750;color:var(--muted)}
+.catalog-disclaimer a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
