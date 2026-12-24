@@ -1,0 +1,37 @@
+/* Calendar state, counting, saving/deleting/restore. Synthetic data only. */
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const base=process.argv[2]||'dist';
+let saved=null,el=new Map(),scrollCount=0,added=[];
+const fake=id=>({id,value:'',checked:true,hidden:false,disabled:false,innerHTML:'',textContent:'',classList:{toggle(){},add(c){added.push(c)}},setAttribute(){},addEventListener(t,fn){this['on'+t]=fn},querySelector(q){return id==='dates'&&q==='[aria-pressed="true"]'?fake('selected-cell'):null},querySelectorAll(){return []},showModal(){},close(){},scrollIntoView(){scrollCount++},focus(){}});
+const document={getElementById(id){if(!el.has(id))el.set(id,fake(id));return el.get(id)},addEventListener(){}};
+const ctx=vm.createContext({document,localStorage:{getItem(k){return k==='calendar-lift-v1'?saved:null},setItem(k,v){if(k==='calendar-lift-v1')saved=v}},console,Date,Intl,JSON,Array,Set,Map,Math,Number,String,Boolean,globalThis:{},confirm:()=>true});
+for(const file of ['catalog.js','exercise-search.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
+const run=s=>vm.runInContext(s,ctx);
+const summary=()=>el.get('monthFilled').textContent;
+const markup=(date)=>el.get('dates').innerHTML.match(new RegExp('<button[^>]*data-date="'+date+'"[^>]*>.*?</button>'))?.[0];
+run(`
+const fixture=(id,date,status='done',cardio=false)=>({id,date,name:id,status,note:'',exercises:cardio?[{name:'러닝머신',cardio:{id:'treadmill-run',seconds:1800,meters:3000}}]:[{name:'스쿼트',sets:[{kg:50,reps:8}]}]});
+entries=[fixture('a','2026-12-10'),fixture('b','2026-12-10','done',true),fixture('c','2026-12-11','plan'),fixture('d','2026-12-10','plan'),fixture('e','2026-11-30')];
+month='2026-12';selected='2026-12-12';samplePreference=false;render();`);
+assert.equal(summary(),'1칸');assert.equal(el.get('monthSummary').textContent,'운동한 날 1일 · 예정 2건');
+assert(markup('2026-12-10').includes('has-done has-plan'));assert(markup('2026-12-10').includes('완료, 예정'));
+assert(markup('2026-12-11').includes('has-plan')&&!markup('2026-12-11').includes('has-done'));
+assert(markup('2026-12-12').includes('selected')&&!markup('2026-12-12').includes('has-done'));
+run("samplePreference=true;month=samples[0].date.slice(0,7);selected=samples[0].date;entries=[];render()");
+assert.equal(summary(),'0칸');const demoDate=run('samples[0].date');
+assert(markup(demoDate).includes('has-sample')&&!markup(demoDate).includes('has-done'));
+run("samplePreference=false;render()");assert(!markup(demoDate).includes('has-sample'));
+run("samplePreference=true;entries=[fixture('actual',samples[0].date)];render()");
+assert.equal(summary(),'1칸');assert(markup(demoDate).includes('has-done has-sample'));
+run("month='2026-11';selected='2026-11-30';entries=[fixture('old','2026-11-30')];render()");
+assert.equal(summary(),'1칸');run("jumpMonth(1)");assert.equal(summary(),'0칸');
+run("entries=[];samplePreference=false;openEditor('new',null,todayKey());draft.exercises=[{name:'스쿼트',groups:[{kg:50,reps:8,count:3}]}]");
+el.get('workName').value='테스트 기록';el.get('workDate').value=run('todayKey()');el.get('workNote').value='';
+el.get('workoutForm').onsubmit({preventDefault(){}});
+const today=run('todayKey()');assert.equal(summary(),'1칸');assert(markup(today).includes('has-done'));assert(added.includes('newly-filled'));assert(el.get('notice').textContent.includes('한 칸을 채웠어요'));
+const backup=saved, firstId=run('entries[0].id');
+run("entries=parseBackup("+JSON.stringify(backup)+");render()");assert.equal(summary(),'1칸');
+run("save([...entries,fixture('another',todayKey(),'done',true)]);render()");assert.equal(summary(),'1칸');
+const remove=id=>el.get('dayBody').onclick({target:{closest(){return {dataset:{do:'delete',id}}}}});
+remove(firstId);assert.equal(summary(),'1칸');remove('another');assert.equal(summary(),'0칸');assert(!markup(today).includes('has-done'));
+(async()=>{await el.get('importFile').onchange({target:{files:[{size:backup.length,text:async()=>backup}],value:'test'}});assert.equal(summary(),'1칸');assert(markup(today).includes('has-done'));console.log('PASS completed days deduplicated, mixed/plan/sample states, selected empty, sample toggle, month navigation, save celebration, reload, delete and restore.');})().catch(e=>{console.error(e);process.exitCode=1});

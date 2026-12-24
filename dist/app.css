@@ -170,3 +170,35 @@
 .cardio-lifting-labels .log-cols{font-size:.75rem;color:var(--muted);text-align:center;margin:0 0 4px}
 .cardio-summary{overflow-wrap:anywhere}
 @media(max-width:430px){.cardio-fields{gap:5px}.cardio-field,.cardio-time>span{font-size:.75rem}.cardio-time-inputs{gap:3px}.cardio-time-inputs label{gap:2px}}
+
+/* v11: one completed date = one filled calendar cell. Selection is a ring, not a fill. */
+.month-achievement{display:flex;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap;line-height:1.15}
+.month-achievement strong{color:var(--green);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:850;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.month-achievement span{color:var(--muted);font-size:.86rem;font-weight:650}
+.calendar-head{align-items:flex-start}.calendar-controls{padding-top:1px}
+.date{position:relative;min-height:63px;border-radius:8px;gap:3px;justify-content:center;border:1px solid transparent;padding:5px 1px;transition:background-color .15s ease;line-height:1.2}
+.date-number{font-size:.98rem;font-weight:850;font-variant-numeric:tabular-nums}
+.date-status{min-height:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;max-width:100%;font-size:.73rem;font-weight:800;line-height:1.15}
+.date-status-text{white-space:nowrap}
+.date-extra{display:flex;gap:2px;align-items:center}
+.date-extra .mark{width:6px;height:6px}
+.date.out{background:#1c231e;color:#859389}
+.date.has-sample{background:repeating-linear-gradient(135deg,#466443 0px,#466443 5px,#385339 5px,#385339 10px);color:#f1f9e9;border-color:#799773}
+.date.has-plan{background:#222d3a;color:#d8e6ff;border:1px dashed #a8bfea}
+.date.has-done{background:var(--green);color:var(--green-dark);border-color:#9ec54a}
+.date.has-done .mark.plan{border-color:#244981}.date.has-done .mark.sample{background:#50633d}
+.date.is-today .date-number{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.date.is-today:not(.has-done):not(.has-plan):not(.has-sample){color:var(--green);border-color:#7b9953}
+.date.selected{box-shadow:inset 0 0 0 2px var(--green),0 0 0 1px var(--green);border-color:transparent}
+.date.has-done.selected{box-shadow:inset 0 0 0 2px #263b15,0 0 0 1px #ecfbd2;color:var(--green-dark)}
+.date.selected:not(.has-done):not(.has-plan):not(.has-sample){background:#25332a;color:var(--text)}
+.date:disabled{background:transparent;border-color:transparent;box-shadow:none}
+.legend-cell{width:15px;height:15px;display:inline-block;border-radius:4px;flex:none}
+.legend-cell.done{background:var(--green);border:1px solid #9ec54a}
+.legend-cell.plan{background:#222d3a;border:1px dashed #a8bfea}
+.legend-cell.sample{background:repeating-linear-gradient(135deg,#466443 0px,#466443 3px,#385339 3px,#385339 6px);border:1px solid #799773}
+.date.newly-filled{animation:cell-filled .55s ease-out}
+@keyframes cell-filled{0%{transform:scale(.93);background:#719850}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(max-width:740px){.date{min-height:55px;gap:3px}.date-status{font-size:.68rem}.month-achievement{gap:6px}}
+@media(max-width:370px){.date-status{font-size:.62rem}.date-extra{gap:1px}.date-extra .mark{width:5px;height:5px}}
+@media(prefers-reduced-motion:reduce){.date{transition:none}.date.newly-filled{animation:none}}
