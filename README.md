@@ -122,3 +122,6 @@ v7 버전 체크아웃 시 회귀 테스트: `node tests/v7-catalog-history.test
 - 상세 설계 및 남은 작업: [v10 유산소 기능 명세](docs/v10-cardio-spec.md). 테스트: `node tests/v10-cardio.test.js dist`.
 
 - 최신 편집 가능한 화면 설계·기능 명세 PPT: [오늘한칸 v10 화면 설계서 (21장)](docs/oneul-hankan-screen-spec-v10.pptx). v5 설계서는 역사 자료로 유지합니다.
+
+## 개발일기
+- [오늘한칸 개발일기 · 의사결정 기록](docs/development-journal.md): 날짜·버전별 문제, 조사·비교, 채택 및 보류 이유, 기술 설명, 검증, 남은 작업과 필사 포인트. 기능 명세와 별도로 계속 갱신합니다.
