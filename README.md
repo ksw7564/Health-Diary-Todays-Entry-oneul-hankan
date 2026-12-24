@@ -2,7 +2,7 @@
 오늘한칸 앱 만들기
 
 # 오늘한칸 (Today’s Entry)
-달력을 중심으로 한 개인 웨이트·유산소 운동 기록 웹앱의 테스트 버전입니다. 현재 구현 기준은 v13.1입니다. 브라우저에서 실행되며 Google Play에는 출시하지 않았습니다.
+달력을 중심으로 한 개인 웨이트·유산소 운동 기록 웹앱의 테스트 버전입니다. 현재 구현 기준은 v13.1입니다. 웹은 브라우저에서 실행됩니다. Android 0.1.0-test 실기기용 APK를 별도로 제작했으며 Google Play에는 출시하지 않았습니다.
 
 ## 최종 목표 및 진행 상태
 
@@ -16,6 +16,15 @@
 - [ ] 기존 기록 터치 피로도 실제 휴대폰 측정 및 개선, 앱 전환·출시 전 검증.
 
 두 알림은 최종 개발 목표이며 **현재 v13.1에는 미구현**이다. [최신 개발노트 및 명세](docs/v13-1-unified-records-spec.md) · [개발일기](docs/development-journal.md) · [최신 전체 화면 설계 PPT (36장)](docs/oneul-hankan-screen-spec-v13.1.pptx).
+
+## Android 0.1.0-test 설치 및 개발
+
+웹 v13.1 UI/기능을 그대로 포함한 설치형 Android 테스트 앱을 제작했다. 웹 앱을 여는 링크만 설치하는 형태가 아니라, HTML/CSS/JS 운동 사전·이미지 전체를 앱에 포함하며 인터넷/로그인 없이 로컬 저장을 사용하는 설계다. 초기 운동 자동 생성은 Android에서 끄고 신규 설치는 빈 기록에서 시작한다.
+
+- Android Studio: 이 저장소를 내려받고 **android** 폴더를 File → Open으로 연다(상위의 `dist/` 유지). Gradle Sync, Android SDK 35, Build-Tools 35.0.0, JDK 17, Run.
+- 배포 테스트 APK와 Studio 개발 앱은 패키지 ID를 분리했다. 설치/USB/에뮬레이터 실행·테스터 피드백은 [Android 설치 및 테스트 가이드](docs/android-test-guide.md) 참고.
+- 웹 기록은 JSON 백업으로 옮길 수 있으며 웹·Android 자동 동기화, 운동 독려/동일 종목 비교 알림은 아직 미구현.
+- [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
 
 ## 테스트 앱 접속 및 개발용 실행
 
@@ -71,6 +80,7 @@ Windows에서 `python` 대신 `py` 명령을 사용하는 환경이면 마지막
 | `dist/catalog.js` | 242개 종목 및 한글·영문·별칭·부위·기구·CC0 이미지 연결 정보 |
 | `dist/app.js` | 달력 계산, 운동 저장·수정·복제, 성장·운동량 통계, 부위 필터, JSON 백업/복원 |
 | `.openai/hosting.json` | 테스트 사이트 배포 설정 (`dist/`를 정적 웹앱으로 제공) |
+| `android/` | Android Studio 프로젝트(Java/WebView, 로컬 자산 패키징 및 파일 선택기) |
 | `README.md` | 실행 방법, 기능, 개발 변경 이력 및 파일 설명 |
 | `samples/workout-backup.json` | 2026-12-17·19·22 기준 샘플 운동 3건(6종목, 18세트), 버전 1 백업 형식 |
 

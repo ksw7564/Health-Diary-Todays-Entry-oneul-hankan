@@ -1,0 +1,55 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.ksw7564.oneulhankan.test'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'com.ksw7564.oneulhankan.test'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0-test'
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.dev'
+            versionNameSuffix '-dev'
+        }
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+def webSource = rootProject.file('../dist')
+def bridge = rootProject.file('scripts/android-backup-bridge.js')
+def generatedAssets = layout.buildDirectory.dir('generated/localWebAssets')
+def prepareWebAssets = tasks.register('prepareWebAssets') {
+    inputs.dir(webSource)
+    inputs.file(bridge)
+    outputs.dir(generatedAssets)
+    doLast {
+        def target = new File(generatedAssets.get().asFile, 'web')
+        delete(target)
+        copy { from(webSource); into(target) }
+        def js = new File(target, 'app.js')
+        def source = js.getText('UTF-8')
+        assert source.contains('const TEST_SEED_ENABLED=true;')
+        source = source.replace('const TEST_SEED_ENABLED=true;', 'const TEST_SEED_ENABLED=false;')
+        int start = source.indexOf("\$('export').onclick=()=>{")
+        int end = source.indexOf('/* v12: read-only exercise progress.', start)
+        assert start >= 0 && end > start
+        js.setText(source.substring(0, start) + bridge.getText('UTF-8') + source.substring(end), 'UTF-8')
+        def html = new File(target, 'index.html')
+        def markup = html.getText('UTF-8')
+            .replace('운동 기록은 현재 브라우저에만 저장돼요. 다른 기기로 옮기려면 백업을 내보내세요.', '운동 기록은 현재 휴대폰 앱에만 저장돼요. 다른 기기로 옮기려면 백업을 내보내세요.')
+            .replace('운동 기록과 직접 등록한 종목은 이 브라우저에만 보관돼요.', '운동 기록과 직접 등록한 종목은 이 앱에만 보관돼요.')
+            .replace('테스트 버전', 'Android 테스트').replace(' target="_blank"', '')
+        html.setText(markup, 'UTF-8')
+    }
+}
+android.sourceSets.main.assets.srcDir(generatedAssets)
+tasks.named('preBuild').configure { dependsOn(prepareWebAssets) }

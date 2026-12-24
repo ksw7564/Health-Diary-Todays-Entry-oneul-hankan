@@ -1,0 +1,26 @@
+/* Runs actual extracted APK web assets; the native bridge is simulated in Node VM. */
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const base=process.argv[2]||'android/build/assets/web';
+let els=new Map(),data=new Map(),nativeCalls=[],approve=true;
+const fake=id=>({id,value:'',checked:true,hidden:false,disabled:false,innerHTML:'',textContent:'',classList:{toggle(){},add(){}},setAttribute(){},addEventListener(t,fn){this['on'+t]=fn},querySelector(){return null},querySelectorAll(){return []},showModal(){this.open=true},close(){this.open=false},scrollIntoView(){},focus(){}});
+const document={getElementById(id){if(!els.has(id))els.set(id,fake(id));return els.get(id)},addEventListener(){},querySelectorAll(selector){return selector==='dialog[open]'?[...els.values()].filter(e=>e.open):[]}};
+const window={OneulFiles:{exportJson(raw,filename){nativeCalls.push({type:'export',raw,filename})},importJson(){nativeCalls.push({type:'import'})}}};
+const ctx=vm.createContext({document,window,TextEncoder,localStorage:{getItem(k){return data.get(k)??null},setItem(k,v){data.set(k,v)}},console,Date,Intl,JSON,Array,Set,Map,Math,Number,String,Boolean,globalThis:{},confirm:()=>approve});
+for(const f of ['catalog.js','exercise-search.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),ctx,{filename:f});
+const run=s=>vm.runInContext(s,ctx);
+assert.equal(run('entries.length'),0);assert.equal(data.size,0);
+assert(!fs.readFileSync(path.join(base,'index.html'),'utf8').includes('테스트 기록'));
+const payload={version:1,entries:[{id:'test-one',name:'가슴',date:'2026-12-01',status:'done',note:'한글 확인',exercises:[{name:'벤치프레스',sets:[{kg:40,reps:10}]}]}]};
+window.oneulReceiveBackup(JSON.stringify(payload));
+assert.equal(run('entries.length'),1);assert.equal(run('entries[0].note'),'한글 확인');
+els.get('export').onclick();assert.equal(nativeCalls[0].type,'export');assert.equal(JSON.parse(nativeCalls[0].raw).entries[0].exercises[0].sets[0].kg,40);
+els.get('import').onclick();assert.equal(nativeCalls[1].type,'import');
+const saved=data.get('calendar-lift-v1');
+window.oneulReceiveBackup('invalid');assert.equal(data.get('calendar-lift-v1'),saved);assert(!els.get('backupError').hidden);
+approve=false;window.oneulReceiveBackup(JSON.stringify({version:1,entries:[]}));assert.equal(data.get('calendar-lift-v1'),saved);
+run('setDate("2026-12-01");openStats();statsAnchor="2026-12-01";statsKind="month";renderStats()');
+assert(els.get('statsCards').innerHTML.includes('400kg'));
+run('setBodyFilter("가슴")');assert(els.get('bodyFilterOpen').textContent.includes('1일'));
+assert(window.oneulBack());assert(!els.get('statsDialog').open);
+assert(!window.oneulBack());
+console.log('PASS packaged startup blank, Android bridge export/import, existing validation & confirmation, invalid backup protection, Korean data, calendar and totals, filter and back behavior.');
