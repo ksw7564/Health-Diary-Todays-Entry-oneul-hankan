@@ -154,3 +154,19 @@
 .routine-empty,.routine-demo-title{margin:5px 4px;font-size:.82rem;color:var(--muted)}
 .routine-demo-title{padding-top:5px;border-top:1px solid #344238}
 .routine-more{display:block;width:100%;min-height:36px;font-size:.85rem;color:var(--green);margin-top:4px}
+
+/* Compact mixed strength/cardio entry, with per-exercise labels. */
+.cardio-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:end}
+.cardio-fields label{min-width:0}
+.cardio-time{grid-column:1/-1;display:grid;gap:4px}
+.cardio-time>span,.cardio-fields .cardio-field{font-size:.78rem;color:var(--muted);font-weight:650;line-height:1.25}
+.cardio-time-inputs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.cardio-time-inputs label{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:.78rem}
+.cardio-fields .log-number{width:100%;min-width:0}
+.cardio-field{display:flex;flex-direction:column;gap:4px}
+.cardio-note,.cardio-derived{grid-column:1/-1;margin:0;font-size:.79rem;line-height:1.35;color:var(--muted)}
+.cardio-derived{color:var(--green);font-weight:750}
+.cardio-badge{display:block;color:var(--green);font-size:.75rem;font-weight:750;margin:2px 0}
+.cardio-lifting-labels .log-cols{font-size:.75rem;color:var(--muted);text-align:center;margin:0 0 4px}
+.cardio-summary{overflow-wrap:anywhere}
+@media(max-width:430px){.cardio-fields{gap:5px}.cardio-field,.cardio-time>span{font-size:.75rem}.cardio-time-inputs{gap:3px}.cardio-time-inputs label{gap:2px}}

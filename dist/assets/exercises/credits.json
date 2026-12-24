@@ -3319,7 +3319,7 @@
     },
     {
       "catalogId": "treadmill-run",
-      "catalogName": "트레드밀 달리기",
+      "catalogName": "러닝머신",
       "sourceExerciseId": "treadmill-run",
       "sourceImageId": "treadmill-run",
       "sourceEnglishName": "Treadmill Run",
