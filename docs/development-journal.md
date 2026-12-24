@@ -259,6 +259,24 @@ const completed = new Set(
 
 **문서.** [v11 달력 기능 명세](v11-calendar-spec.md) 및 [v11 화면 설계 PPT (22장)](oneul-hankan-screen-spec-v11.pptx) 갱신. 기능 구현과 같은 커밋으로 보관한다.
 
+## 2026-12-24 | 3-3 후속 수정: 달력 상태를 완료·예정 두 가지로 (v11.1)
+
+**요청·채택.** 사용자가 “예시도 완료한 거로 쳐야 한다”고 피드백했다. 달력을 실제로 채워 나가는 인상을 테스트 기록에서도 동일하게 확인하고, 별도의 예시 상태 표현은 없애기로 했다.
+
+**완료.** 달력 범례에서 예시 상태와 빗금 표현을 제거했다. 화면에 보이는 테스트 흔적은 완료와 동일한 연두색 칸과 월간 성취 수로 집계한다. 테스트 기록 숨기기를 선택하면 내장 테스트 기록은 달력과 집계에서 같이 제외된다. 상세 내역과 데이터에서는 테스트 기록을 실제 입력과 구분하여 원본 보존 및 복제 의미를 유지한다. 같은 날짜에 테스트 기록과 실제 운동이 모두 있어도 1칸이다. 예정은 이전처럼 점선이다.
+
+**기술 변경·필사 포인트.** 하나의 화면에서는 같은 기준으로 상태 및 집계를 계산해야 한다. 이전에는 상태 계산과 집계가 서로 다른 배열을 사용했지만 이제 보이는 기록을 한 번 가져와 두 함수에 똑같이 전달한다.
+
+```javascript
+const visibleEntries = allEntries();
+const { completed, planned } = calendarMonthStats(visibleEntries, month);
+const states = calendarStates(visibleEntries);
+```
+
+**검증.** 기존 및 새 회귀 테스트 통과. 개발 PC 브라우저 가상 기록에서 테스트 기록 표시 중 6칸, 숨긴 상태에서 4칸, 다시 보기 시 6칸으로 복귀 확인. 실제 기록과 예시가 같은 날짜에 존재해도 중복 집계 없음. 실제 휴대폰 가독성은 사용 검증 대상이다.
+
+**문서.** 기능 명세에 v11.1 기준을 적용하고 v11.1 화면 설계 PPT로 갱신했다. 기존 v11 내용은 변경 전 의사결정 이력으로 유지한다.
+
 ## 앞으로 개발할 때 남길 기록 양식
 
 새 기능 또는 수정이 있을 때 다음 형식으로 날짜·버전별 내용을 추가한다. 조사만 끝난 경우에도 상태를 구분해 기록한다.
@@ -284,5 +302,6 @@ const completed = new Set(
 - [v10 유산소 기능 명세 및 완료 목록](v10-cardio-spec.md)
 - [v10 화면 설계 PPT (21장, 이전 버전)](oneul-hankan-screen-spec-v10.pptx)
 - [v11 달력 기능 명세](v11-calendar-spec.md)
-- [v11 화면 설계 PPT (22장, 최신)](oneul-hankan-screen-spec-v11.pptx)
+- [v11 화면 설계 PPT (22장, 이전)](oneul-hankan-screen-spec-v11.pptx)
+- [v11.1 화면 설계 PPT (22장, 최신)](oneul-hankan-screen-spec-v11.1.pptx)
 - [Git 커밋 이력](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/commits/main/)

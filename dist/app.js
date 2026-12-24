@@ -185,16 +185,15 @@ function setDate(s,moveMonth=true){selected=s;if(moveMonth)month=s.slice(0,7);re
 function calendarStates(records){
   const states=new Map();
   for(const entry of records){
-    if(!states.has(entry.date))states.set(entry.date,{done:false,plan:false,sample:false});
+    if(!states.has(entry.date))states.set(entry.date,{done:false,plan:false});
     const state=states.get(entry.date);
-    if(entry.sample)state.sample=true;
-    else if(entry.status==='done')state.done=true;
+    if(entry.status==='done')state.done=true;
     else if(entry.status==='plan')state.plan=true;
   }
   return states;
 }
 function calendarMonthStats(records,monthKey){
-  const group=records.filter(entry=>!entry.sample&&entry.date.startsWith(monthKey+'-'));
+  const group=records.filter(entry=>entry.date.startsWith(monthKey+'-'));
   return {completed:new Set(group.filter(entry=>entry.status==='done').map(entry=>entry.date)).size,planned:group.filter(entry=>entry.status==='plan').length};
 }
 function render(){
@@ -203,15 +202,16 @@ function render(){
   const offset=(monthStart.getDay()+6)%7;
   const rows=Math.ceil((offset+m.getDate())/7)*7;
   $('monthLabel').textContent=monthStart.getFullYear()+'년 '+(monthStart.getMonth()+1)+'월';
-  const {completed,planned}=calendarMonthStats(entries,month);
+  const visibleEntries=allEntries();
+  const {completed,planned}=calendarMonthStats(visibleEntries,month);
   $('monthFilled').textContent=completed+'칸';
   $('monthSummary').textContent='운동한 날 '+completed+'일 · 예정 '+planned+'건';
-  const states=calendarStates(allEntries());
+  const states=calendarStates(visibleEntries);
   const dates=Array.from({length:rows},(_,i)=>{
     const s=shift(month+'-01',i-offset), here=s.startsWith(month+'-'), on=s===selected;
     const state=states.get(s)||{};
-    const marks=['done','plan','sample'].filter(k=>state[k]);
-    const labels={done:'완료',plan:'예정',sample:'예시'};
+    const marks=['done','plan'].filter(k=>state[k]);
+    const labels={done:'완료',plan:'예정'};
     const info=marks.map(k=>labels[k]).join(', ');
     const mainStatus=marks[0];
     const secondary=marks.slice(1);
@@ -222,7 +222,7 @@ function render(){
   $('prev').disabled=month==='1900-01';$('next').disabled=month==='2199-12';
   $('dayLabel').textContent=fmt.format(dateObj(selected));$('todayBadge').hidden=selected!==now;
   const items=allEntries().filter(x=>x.date===selected);
-  $('toggleSamples').textContent=showSamples()?'예시 숨기기':'예시 보기';
+  $('toggleSamples').textContent=showSamples()?'테스트 기록 숨기기':'테스트 기록 보기';
   $('toggleSamples').setAttribute('aria-pressed',String(showSamples()));
   const prior=pastDone().find(x=>x.date<now)||(showSamples()?samples[0]:null);
   const isFuture=selected>now;
@@ -582,7 +582,7 @@ $('workoutForm').onsubmit=e=>{
   try{
     const w=clean({...draft,reference:referenceSnapshot(comparisonSource),name:$('workName').value,date:$('workDate').value,note:$('workNote').value,exercises:draft.exercises.map(serializeDraftExercise)});
     if(w.status==='done'&&w.date>todayKey())throw new Error('future completed');
-    const firstFilled=w.status==='done'&&!entries.some(x=>!x.sample&&x.status==='done'&&x.date===w.date);
+    const firstFilled=w.status==='done'&&!allEntries().some(x=>x.status==='done'&&x.date===w.date);
     try{save([...entries.filter(x=>x.id!==w.id),w])}catch{err.textContent='이 브라우저에 저장하지 못했어요. 저장 공간이나 브라우저 설정을 확인해 주세요.';err.hidden=false;return}
     $('editor').close();setDate(w.date);notice(w.status==='plan'?'운동 일정을 저장했어요.':firstFilled?'한 칸을 채웠어요! 운동 기록을 저장했어요.':'운동 기록을 저장했어요.');
     if(firstFilled){

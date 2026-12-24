@@ -17,12 +17,15 @@ assert.equal(summary(),'1칸');assert.equal(el.get('monthSummary').textContent,'
 assert(markup('2026-12-10').includes('has-done has-plan'));assert(markup('2026-12-10').includes('완료, 예정'));
 assert(markup('2026-12-11').includes('has-plan')&&!markup('2026-12-11').includes('has-done'));
 assert(markup('2026-12-12').includes('selected')&&!markup('2026-12-12').includes('has-done'));
+assert(!fs.readFileSync(path.join(base,'index.html'),'utf8').includes('legend-cell sample'));
 run("samplePreference=true;month=samples[0].date.slice(0,7);selected=samples[0].date;entries=[];render()");
-assert.equal(summary(),'0칸');const demoDate=run('samples[0].date');
-assert(markup(demoDate).includes('has-sample')&&!markup(demoDate).includes('has-done'));
-run("samplePreference=false;render()");assert(!markup(demoDate).includes('has-sample'));
+const demoDate=run('samples[0].date');
+const demoCount=run("new Set(samples.filter(x=>x.date.startsWith(month+'-')).map(x=>x.date)).size");
+assert.equal(summary(),demoCount+'칸');assert(markup(demoDate).includes('has-done')&&!markup(demoDate).includes('has-sample'));assert(!markup(demoDate).includes('예시'));
 run("samplePreference=true;entries=[fixture('actual',samples[0].date)];render()");
-assert.equal(summary(),'1칸');assert(markup(demoDate).includes('has-done has-sample'));
+assert.equal(summary(),demoCount+'칸');assert(markup(demoDate).includes('has-done'));
+run("samplePreference=false;render()");assert.equal(summary(),'1칸');assert(markup(demoDate).includes('has-done'));
+run("entries=[];render()");assert.equal(summary(),'0칸');assert(!markup(demoDate).includes('has-done'));
 run("month='2026-11';selected='2026-11-30';entries=[fixture('old','2026-11-30')];render()");
 assert.equal(summary(),'1칸');run("jumpMonth(1)");assert.equal(summary(),'0칸');
 run("entries=[];samplePreference=false;openEditor('new',null,todayKey());draft.exercises=[{name:'스쿼트',groups:[{kg:50,reps:8,count:3}]}]");
@@ -34,4 +37,4 @@ run("entries=parseBackup("+JSON.stringify(backup)+");render()");assert.equal(sum
 run("save([...entries,fixture('another',todayKey(),'done',true)]);render()");assert.equal(summary(),'1칸');
 const remove=id=>el.get('dayBody').onclick({target:{closest(){return {dataset:{do:'delete',id}}}}});
 remove(firstId);assert.equal(summary(),'1칸');remove('another');assert.equal(summary(),'0칸');assert(!markup(today).includes('has-done'));
-(async()=>{await el.get('importFile').onchange({target:{files:[{size:backup.length,text:async()=>backup}],value:'test'}});assert.equal(summary(),'1칸');assert(markup(today).includes('has-done'));console.log('PASS completed days deduplicated, mixed/plan/sample states, selected empty, sample toggle, month navigation, save celebration, reload, delete and restore.');})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{await el.get('importFile').onchange({target:{files:[{size:backup.length,text:async()=>backup}],value:'test'}});assert.equal(summary(),'1칸');assert(markup(today).includes('has-done'));console.log('PASS completed days deduplicated, mixed/plan and displayed demo-as-completed states, selected empty, sample toggle, month navigation, save celebration, reload, delete and restore.');})().catch(e=>{console.error(e);process.exitCode=1});
