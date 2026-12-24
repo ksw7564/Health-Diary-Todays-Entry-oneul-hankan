@@ -147,7 +147,7 @@ function openEditor(action,item,date=selected){
   $('saveWorkout').textContent=draft.status==='plan'?'일정 저장':'운동 저장';
   $('copiedHint').textContent=sourceHint;$('copiedHint').hidden=!sourceHint;
   $('editorHistory').hidden=!['new','repeat','plan'].includes(action);
-  $('routineSearchHint').hidden=$('editorHistory').hidden;routineLimit=5;hideRoutineSuggestions();
+  $('routineSearchHint').hidden=$('editorHistory').hidden;hideRoutineSuggestions();
   $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
   $('workNote').value=draft.note;$('formError').hidden=true;
   draft.exercises=draft.exercises.map(e=>({name:e.name,groups:groupSets(e.sets)}));
@@ -437,16 +437,21 @@ $('toggleSamples').onclick=()=>{
   try{localStorage.setItem('calendar-lift-show-samples-v2',samplePreference?'yes':'no')}catch{}
   render();
 };
-let historyLimit=5,routineLimit=5;
+let historyLimit=5;
+const ROUTINE_MAX=5;
 function routineMatches(raw,date,id){
   const q=ExerciseSearch.normalize(raw);
   if(!q)return {real:[],demo:[]};
   const tokens=String(raw).trim().split(/\s+/).map(ExerciseSearch.normalize).filter(Boolean);
-  const matches=x=>{
+  const ranked=xs=>xs.flatMap((x,index)=>{
+    if(x.id===id||x.date>date)return [];
     const name=ExerciseSearch.normalize(x.name);
-    return x.id!==id&&x.date<=date&&(name.includes(q)||(tokens.length>1&&tokens.every(t=>name.includes(t))));
-  };
-  return {real:pastDone().filter(matches),demo:showSamples()?samples.filter(matches).slice().sort((a,b)=>b.date.localeCompare(a.date)):[]};
+    const rank=name===q?0:name.startsWith(q)?1:name.includes(q)?2:
+      tokens.length>1&&tokens.every(t=>name.includes(t))?3:null;
+    if(rank===null)return [];
+    return [{x,rank,gap:Math.abs(name.length-q.length),index}];
+  }).sort((a,b)=>a.rank-b.rank||a.gap-b.gap||b.x.date.localeCompare(a.x.date)||a.index-b.index).map(r=>r.x);
+  return {real:ranked(pastDone()),demo:showSamples()?ranked(samples):[]};
 }
 function hideRoutineSuggestions(){
   $('routineSuggestions').hidden=true;
@@ -455,17 +460,18 @@ function renderRoutineSuggestions(){
   const list=$('routineSuggestions'),q=$('workName').value.trim();
   if(!draft||!['new','repeat','plan'].includes(mode)||!ExerciseSearch.normalize(q)){hideRoutineSuggestions();list.innerHTML='';return;}
   const {real,demo}=routineMatches(q,$('workDate').value||draft.date,draft.id);
-  const visible=real.slice(0,routineLimit),remaining=real.length-visible.length;
+  const visible=real.slice(0,ROUTINE_MAX),visibleDemo=demo.slice(0,ROUTINE_MAX-visible.length),remaining=real.length-visible.length;
   const rows=xs=>xs.map(x=>{
     const count=x.exercises.reduce((n,e)=>n+e.sets.length,0);
     return '<button type="button" class="routine-choice" data-routine-id="'+esc(x.id)+'"><span class="routine-choice-info"><span class="routine-date">'+esc(x.date)+(x.sample?' · 예시':'')+'</span><strong>'+esc(x.name)+'</strong><span class="routine-summary">'+x.exercises.length+'종목 · '+count+'세트 · '+esc(x.exercises.map(e=>e.name).join(' · '))+'</span></span><span class="routine-load">불러오기</span></button>';
   }).join('');
-  list.innerHTML='<p class="routine-title">일치하는 지난 운동 · 최신순'+(real.length?' ('+real.length+'건)':'')+'</p>'+
-    (real.length?rows(visible)+(remaining?'<button type="button" id="routineMore" class="quiet routine-more">더 보기 · '+Math.min(10,remaining)+'건</button>':''):'<p class="routine-empty">일치하는 실제 운동이 없어요. 새 운동으로 기록할 수 있어요.</p>')+
-    (demo.length?'<p class="routine-demo-title">테스트용 예시 (실제 기록 아님)</p>'+rows(demo):'');
+  list.innerHTML='<p class="routine-title">일치하는 지난 운동 · 이름 일치순'+(real.length?' ('+visible.length+' / '+real.length+'건)':'')+'</p>'+
+    (real.length?rows(visible):'<p class="routine-empty">일치하는 실제 운동이 없어요. 새 운동으로 기록할 수 있어요.</p>')+
+    (visibleDemo.length?'<p class="routine-demo-title">테스트용 예시 (실제 기록 아님)</p>'+rows(visibleDemo):'')+
+    (remaining>0?'<p class="routine-empty">나머지 기록은 아래 지난 운동 불러오기에서 확인할 수 있어요.</p>':'');
   list.hidden=false;
 }
-function refreshRoutineSuggestions(){routineLimit=5;renderRoutineSuggestions();$('routineSuggestions').scrollTop=0;}
+function refreshRoutineSuggestions(){renderRoutineSuggestions();$('routineSuggestions').scrollTop=0;}
 $('workName').addEventListener('input',refreshRoutineSuggestions);
 $('workName').addEventListener('compositionend',refreshRoutineSuggestions);
 $('workName').addEventListener('focus',refreshRoutineSuggestions);
@@ -475,7 +481,6 @@ $('workName').addEventListener('keydown',e=>{
   else if(e.key==='ArrowDown'){const b=$('routineSuggestions').querySelector('button');if(b){e.preventDefault();b.focus();}}
 });
 $('routineSuggestions').addEventListener('click',e=>{
-  if(e.target.closest('#routineMore')){const previous=routineLimit;routineLimit+=10;renderRoutineSuggestions();$('routineSuggestions').querySelectorAll('[data-routine-id]')[previous]?.focus({preventScroll:true});return;}
   const choice=e.target.closest('[data-routine-id]');if(!choice||!draft)return;
   const source=getById(choice.dataset.routineId);
   if(!source||source.status!=='done'||source.id===draft.id)return;

@@ -114,9 +114,20 @@ assert(routineHtml.includes('테스트용 예시')&&!routineHtml.includes('하�
 vm.runInContext("samplePreference=false;renderRoutineSuggestions();",ctx);
 assert(!el.get('routineSuggestions').innerHTML.includes('테스트용 예시'));
 vm.runInContext("samplePreference=true;entries.push(...Array.from({length:12},(_,i)=>mockRoutine('extra-'+i,-20-i,'하체 C')));renderRoutineSuggestions();",ctx);
-assert(el.get('routineSuggestions').innerHTML.includes('더 보기 · 10건'));
-el.get('routineSuggestions').onclick({target:{closest(sel){return sel==='#routineMore'?{}:null}}});
-assert(el.get('routineSuggestions').innerHTML.includes('data-routine-id="extra-11"'));
+assert.equal((el.get('routineSuggestions').innerHTML.match(/data-routine-id=/g)||[]).length,5);
+assert(!el.get('routineSuggestions').innerHTML.includes('data-routine-id="extra-11"'));
+assert(!el.get('routineSuggestions').innerHTML.includes('테스트용 예시'));
+assert(!el.get('routineSuggestions').innerHTML.includes('routineMore'));
+// Exact matches, even older, outrank longer titles; equal names are newest first.
+vm.runInContext("entries.push(mockRoutine('exact-old',-15,'하체'),mockRoutine('exact-new',-5,'하체'),mockRoutine('contains-new',-1,'전신 하체'));$('workName').value='하체';renderRoutineSuggestions();",ctx);
+const ranked=vm.runInContext("routineMatches('하체',todayKey(),'new-routine').real",ctx);
+assert.deepEqual(Array.from(ranked.slice(0,2).map(x=>x.id)),['exact-new','exact-old']);
+assert(ranked.findIndex(x=>x.id==='older')<ranked.findIndex(x=>x.id==='contains-new'));
+const rankedHtml=el.get('routineSuggestions').innerHTML;
+assert.equal((rankedHtml.match(/data-routine-id=/g)||[]).length,5);
+assert(rankedHtml.indexOf('data-routine-id="exact-new"')<rankedHtml.indexOf('data-routine-id="exact-old"'));
+assert(rankedHtml.indexOf('data-routine-id="exact-old"')<rankedHtml.indexOf('data-routine-id="newer"'));
+assert(!rankedHtml.includes('data-routine-id="contains-new"'));
 const beforeDate=el.get('workDate').value;
 el.get('routineSuggestions').onclick({target:{closest(sel){return sel==='[data-routine-id]'?{dataset:{routineId:'newer'}}:null}}});
 assert.equal(el.get('workName').value,'하체 A');
@@ -130,7 +141,7 @@ vm.runInContext("draft.exercises[0].groups[0].kg=80",ctx);
 assert.equal(vm.runInContext("getById('newer').exercises[0].sets[0].kg",ctx),70);
 vm.runInContext("mode='plan';draft.status='plan';applyHistoryToDraft(getById('older'));",ctx);
 assert.equal(vm.runInContext('draft.status',ctx),'plan');
-console.log('PASS contextual routine lookup, duplicate titles, dates and plans, examples, pagination, independent copy and original comparison.');
+console.log('PASS contextual routine lookup, duplicate titles, dates and plans, examples, five-result cap, relevance ranking, independent copy and original comparison.');
 
 (async()=>{
  const imp=document.getElementById('importFile');
