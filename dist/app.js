@@ -162,7 +162,12 @@ const samples=[
   sample(1,-1,'가슴·삼두',[['벤치프레스',40,10,3],['케이블 푸쉬다운',15,12,3]]),
   sample(2,-4,'하체 A',[['스쿼트',50,8,3],['레그 프레스',80,10,3]]),
   sample(3,-6,'등·이두',[['랫 풀다운',30,10,3],['덤벨 컬',8,12,3]]),
-  {id:'sample-4',date:shift(todayKey(),-2),status:'done',sample:true,name:'유산소 예시',note:'기계 화면 기록 예시',exercises:[{name:'러닝머신',cardio:{id:'treadmill-run',seconds:1800,meters:3000,calories:180}},{name:'스텝밀',cardio:{id:'stair-climber',seconds:900,floors:40,calories:90}}]}
+  {id:'sample-4',date:shift(todayKey(),-2),status:'done',sample:true,name:'유산소 예시',note:'기계 화면 기록 예시',exercises:[{name:'러닝머신',cardio:{id:'treadmill-run',seconds:1800,meters:3000,calories:180}},{name:'스텝밀',cardio:{id:'stair-climber',seconds:900,floors:40,calories:90}}]},
+  sample(5,-8,'가슴·삼두',[['벤치프레스',37.5,10,3],['케이블 푸쉬다운',15,12,3]]),
+  sample(6,-12,'가슴·삼두',[['벤치프레스',35,10,3],['케이블 푸쉬다운',12.5,12,3]]),
+  sample(7,-16,'가슴·삼두',[['벤치프레스',32.5,12,3],['케이블 푸쉬다운',12.5,10,3]]),
+  {id:'sample-8',date:shift(todayKey(),-8),status:'done',sample:true,name:'유산소 예시',note:'성장 기록 테스트용 예시',exercises:[{name:'러닝머신',cardio:{id:'treadmill-run',seconds:1500,meters:2500,calories:150}}]},
+  {id:'sample-9',date:shift(todayKey(),-12),status:'done',sample:true,name:'유산소 예시',note:'성장 기록 테스트용 예시',exercises:[{name:'러닝머신',cardio:{id:'treadmill-run',seconds:1200,meters:1800,calories:120}}]}
 ];
 const fmt=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'});
 const num=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
@@ -253,7 +258,8 @@ function card(x){
 
   const details='<li class="detail-head"><span>종목</span><span>'+(x.exercises.some(isCardio)?'운동 기록':'중량 · 횟수 · 세트')+'</span></li>'+x.exercises.map(e=>{
     const comparison=comparisonMarkup(e,x.date,x.id,x.reference,!!x.sample);
-    return '<li class="detail-row"><strong>'+esc(e.name)+'</strong><div class="sets-display"><span class="current-caption">'+(x.status==='plan'?'예정 기록':'이번 기록')+'</span>'+(isCardio(e)?'<span class="current-set cardio-summary">'+esc(cardioSummary(e.cardio))+'</span>':groupSets(e.sets).map(s=>'<span class="current-set">'+num.format(s.kg)+'kg · '+s.reps+'회 · '+s.count+'세트</span>').join(''))+(comparison?'<div class="card-comparison">'+comparison+'</div>':'')+'</div></li>';
+    const exerciseLabel=x.status==='done'?'<button type="button" class="progress-exercise-link" data-do="progress" data-id="'+esc(x.id)+'" data-progress-key="'+esc(progressExerciseKey(e))+'" aria-label="'+esc(e.name)+' 성장 기록">'+esc(e.name)+'</button>':'<strong>'+esc(e.name)+'</strong>';
+    return '<li class="detail-row">'+exerciseLabel+'<div class="sets-display"><span class="current-caption">'+(x.status==='plan'?'예정 기록':'이번 기록')+'</span>'+(isCardio(e)?'<span class="current-set cardio-summary">'+esc(cardioSummary(e.cardio))+'</span>':groupSets(e.sets).map(s=>'<span class="current-set">'+num.format(s.kg)+'kg · '+s.reps+'회 · '+s.count+'세트</span>').join(''))+(comparison?'<div class="card-comparison">'+comparison+'</div>':'')+'</div></li>';
   }).join('');
   const actions=x.status==='plan'?btn('start',x.id,'오늘 운동 시작','primary'):btn('repeat',x.id,'이 운동으로 시작','primary');
   return '<article class="work"><div class="work-top"><h3>'+esc(x.name)+'</h3><span class="chip '+cl+'">'+type+'</span></div><p class="meta">'+workoutSummary(x)+'</p><ul class="detail-list">'+details+'</ul>'+(x.note?'<p class="work-note">'+esc(x.note)+'</p>':'')+'<div class="work-actions">'+actions+(!x.sample?btn('edit',x.id,'수정')+btn('delete',x.id,'삭제','quiet danger'):'')+'</div></article>';
@@ -702,7 +708,8 @@ $('historyList').onclick=e=>{
 $('dayBody').onclick=e=>{
   const t=e.target.closest('[data-do]');if(!t)return;
   const {do:action,id}=t.dataset,x=getById(id);
-  if(action==='new'||action==='plan')openEditor(action,null);
+  if(action==='progress'&&x&&x.status==='done')openProgress(t.dataset.progressKey,!!x.sample,x.date);
+  else if(action==='new'||action==='plan')openEditor(action,null);
   else if(action==='history')openHistory('today');
   else if(action==='jump'&&x){setDate(x.date);$('dayLabel').scrollIntoView({block:'nearest'})}
   else if(action==='delete'&&x&&!x.sample&&confirm('‘'+x.name+'’ 기록을 삭제할까요?')){
@@ -727,4 +734,192 @@ $('importFile').onchange=async e=>{
     save(restored,restoredCustom);$('backupDialog').close();render();notice('백업에서 '+restored.length+'건을 복원했어요.');
   }catch{err.textContent='복원하지 못했어요. 이 앱에서 내보낸 JSON 백업인지, 브라우저가 저장을 허용하는지 확인해 주세요.';err.hidden=false}
 };
+/* v12: read-only exercise progress. All results come from the existing completed records. */
+function progressExerciseKey(ex){
+  return isCardio(ex)?'cardio:'+ex.cardio.id:'reps:'+normalizeName(ex.name);
+}
+function progressGroups(records,asOf=todayKey()){
+  const groups=new Map();
+  for(const record of records){
+    if(record.status!=='done'||record.date>asOf)continue;
+    for(const exercise of record.exercises){
+      const key=progressExerciseKey(exercise);
+      if(!groups.has(key))groups.set(key,{id:key,name:exercise.name,cardioId:isCardio(exercise)?exercise.cardio.id:null,days:new Map(),latest:''});
+      const g=groups.get(key);
+      if(record.date>=g.latest){g.latest=record.date;g.name=exercise.name;}
+      if(!g.days.has(record.date))g.days.set(record.date,[]);
+      g.days.get(record.date).push({id:record.id,name:record.name,exercise});
+    }
+  }
+  return [...groups.values()].map(g=>({...g,days:[...g.days].sort(([a],[b])=>a.localeCompare(b)).map(([date,rows])=>({date,rows}))})).sort((a,b)=>a.name.localeCompare(b.name,'ko')||a.id.localeCompare(b.id));
+}
+function progressSearchGroups(groups,query){
+  if(!ExerciseSearch.normalize(query))return groups;
+  const items=groups.map(g=>{
+    const hit=catalogItems().find(item=>g.cardioId?item.id===g.cardioId:normalizeName(item.name)===normalizeName(g.name));
+    return {...g,englishName:hit?.englishName,aliases:hit?.aliases||[],custom:hit?.custom||!hit};
+  });
+  return ExerciseSearch.search(items,query).map(r=>r.item);
+}
+function progressMetrics(g){
+  if(!g.cardioId){
+    const weighted=g.days.some(d=>d.rows.some(r=>r.exercise.sets.some(s=>s.kg>0)));
+    return [{key:weighted?'kg':'reps',name:weighted?'중량':'횟수',unit:weighted?'kg':'회'}];
+  }
+  const profile=cardioProfile(g.cardioId);
+  const supported=[
+    ...(profile.distance?[{key:'meters',name:'거리',unit:profile.distance}]:[]),
+    ...(profile.floors?[{key:'floors',name:'층수',unit:'층'}]:[]),
+    ...(profile.reps?[{key:'reps',name:'횟수',unit:'회'}]:[]),
+    {key:'seconds',name:'시간',unit:'분'}
+  ];
+  return supported.filter(m=>g.days.some(d=>d.rows.some(r=>r.exercise.cardio[m.key]!=null)));
+}
+function progressBestSet(sets,metric){
+  const cmp=(a,b)=>metric.key==='kg'?(a.kg-b.kg||a.reps-b.reps):(a.reps-b.reps);
+  let best=null;
+  for(const s of sets)if(!best||cmp(s,best)>0)best=s;
+  return best;
+}
+function progressPoints(g,metric){
+  return g.days.flatMap(d=>{
+    if(!g.cardioId){
+      const sets=d.rows.flatMap(r=>r.exercise.sets);
+      const best=progressBestSet(sets,metric);
+      return best?[{...d,value:best[metric.key],best}]:[];
+    }
+    const values=d.rows.map(r=>r.exercise.cardio[metric.key]).filter(v=>v!=null);
+    if(!values.length)return [];
+    const sum=values.reduce((a,b)=>a+b,0);
+    return [{...d,value:metric.key==='meters'&&metric.unit==='km'?sum/1000:metric.key==='seconds'?sum/60:sum,raw:sum,partial:values.length<d.rows.length}];
+  });
+}
+function progressPeak(points,metric){
+  let best=null;
+  for(const point of points){
+    if(!best||point.value>best.value||point.value===best.value&&((point.best?.reps??0)>(best.best?.reps??0)||(point.best?.reps??0)===(best.best?.reps??0)&&point.date>best.date))best=point;
+  }
+  return best;
+}
+const progressPeriod=(points,range,asOf=todayKey())=>range==='all'?points:points.filter(p=>p.date>=shift(asOf,range==='90'? -89:-29)&&p.date<=asOf);
+const progressShortDate=s=>s.slice(5).replace('-','/');
+function progressValue(point,metric){
+  if(!point)return '—';
+  return metric.key==='seconds'?durationText(point.raw):num.format(point.value)+metric.unit;
+}
+function progressScale(points){
+  const min=points.reduce((a,p)=>Math.min(a,p.value),Infinity),max=points.reduce((a,p)=>Math.max(a,p.value),-Infinity);
+  if(!points.length)return {lo:0,hi:1,step:.25};
+  const span=Math.max(max-min,max===0?1:max*.12,1);
+  const scale=Math.pow(10,Math.floor(Math.log10(span/3)));
+  const ratio=span/3/scale;
+  const step=(ratio<=1?1:ratio<=2?2:ratio<=2.5?2.5:ratio<=5?5:10)*scale;
+  let lo=Math.max(0,Math.floor((min-span*.15)/step)*step),hi=Math.ceil((max+span*.15)/step)*step; 
+  if(hi<=lo)hi=lo+step*2;
+  return {lo,hi,step};
+}
+function progressChart(points,metric,selectedDate){
+  if(!points.length)return '<div class="progress-chart-empty">이 기간에 표시할 기록이 없어요.<br>기간이나 지표를 변경해 보세요.</div>';
+  const width=Math.max(340,Math.min(1800,50+points.length*24)),height=194,left=46,right=width-16,top=20,bottom=157;
+  const {lo,hi,step}=progressScale(points);
+  const first=dateObj(points[0].date).getTime(),last=dateObj(points.at(-1).date).getTime();
+  const loc=p=>({x:first===last?(left+right)/2:left+(right-left)*(dateObj(p.date).getTime()-first)/(last-first),y:bottom-(bottom-top)*(p.value-lo)/(hi-lo)});
+  let grid='';
+  for(let v=lo,i=0;v<=hi+step*.001&&i<10;v+=step,i++){
+    const yy=bottom-(bottom-top)*(v-lo)/(hi-lo);
+    grid+='<line x1="'+left+'" y1="'+yy+'" x2="'+right+'" y2="'+yy+'" class="progress-gridline"/><text x="'+(left-7)+'" y="'+(yy+4)+'" text-anchor="end" class="progress-axis">'+esc(num.format(v))+'</text>';
+  }
+  const positions=points.map(loc);
+  let labels='',lastX=-Infinity;
+  for(let i=0;i<points.length;i++){
+    const x=positions[i].x,isLast=i===points.length-1;
+    if(!isLast&&(x-lastX<51||positions.at(-1).x-x<51))continue;
+    lastX=x;const label=first===last||points[0].date.slice(0,4)===points.at(-1).date.slice(0,4)?progressShortDate(points[i].date):points[i].date.slice(2).replaceAll('-','/');
+    labels+='<text x="'+x+'" y="177" text-anchor="middle" class="progress-axis">'+esc(label)+'</text>';
+  }
+  const active=points.findIndex(p=>p.date===selectedDate);
+  const selected=active>=0?positions[active]:null;
+  const guide=selected?'<line x1="'+selected.x+'" y1="'+selected.y+'" x2="'+selected.x+'" y2="'+bottom+'" class="progress-guide"/>':'';
+  const poly='<polyline points="'+positions.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2)).join(' ')+'" class="progress-line"/>';
+  const dots=points.map((p,i)=>'<g role="button" tabindex="0" data-progress-date="'+p.date+'" aria-label="'+p.date+' '+esc(progressValue(p,metric))+'" aria-pressed="'+(p.date===selectedDate)+'" class="progress-point'+(p.date===selectedDate?' current':'')+'"><circle cx="'+positions[i].x+'" cy="'+positions[i].y+'" r="15" class="progress-hit"/><circle cx="'+positions[i].x+'" cy="'+positions[i].y+'" r="'+(p.date===selectedDate?6:3.8)+'" class="progress-dot"/></g>').join('');
+  return '<div class="progress-graph-scroll"><svg viewBox="0 0 '+width+' '+height+'" style="min-width:'+(width>340?width:0)+'px" role="group" aria-label="날짜별 '+esc(metric.name)+' 변화" class="progress-chart"><text x="8" y="12" class="progress-axis">'+esc(metric.unit)+'</text>'+grid+guide+poly+dots+labels+'</svg></div>';
+}
+let progressSample=false,progressKey=null,progressMetric=null,progressRange='30',progressDate=null;
+const progressRecords=()=>progressSample?(showSamples()?samples:[]):entries;
+const currentProgressGroups=()=>progressGroups(progressRecords());
+function renderProgressPicker(){
+  const groups=currentProgressGroups(),query=$('progressSearch').value;
+  const found=progressSearchGroups(groups,query);
+  $('progressSources').innerHTML=showSamples()?'<button type="button" class="quiet" data-progress-source="real" aria-pressed="'+!progressSample+'">내 기록</button><button type="button" class="quiet" data-progress-source="demo" aria-pressed="'+progressSample+'">테스트 기록</button>':'';
+  $('progressCount').textContent=(progressSample?'테스트 기록 · ':'기록된 종목 · ')+(query.trim()?'검색 결과 ':'전체 ')+found.length+'개';
+  $('progressList').innerHTML=(progressSample?'<p class="progress-demo-note">가상 운동 기록이에요. 내 최고 기록과 섞이지 않아요.</p>':'')+(found.length?found.map(g=>'<button type="button" class="progress-choice" data-progress-choice="'+esc(g.id)+'"><span><strong>'+esc(g.name)+'</strong><small>최근 '+esc(progressShortDate(g.latest))+' · '+g.days.length+'일 기록'+(g.cardioId?' · 유산소':'')+'</small></span><span aria-hidden="true" class="progress-choice-arrow">›</span></button>').join(''):'<p class="empty">'+(query.trim()?'검색 결과가 없어요.':'저장한 완료 운동이 없어요. 운동을 기록하면 여기에서 볼 수 있어요.')+'</p>');
+}
+function showProgressPicker(reset=false){
+  $('progressPicker').hidden=false;$('progressDetail').hidden=true;
+  if(reset)$('progressSearch').value='';
+  renderProgressPicker();
+}
+function openProgress(key=null,demo=null,date=null){
+  progressSample=showSamples()&&(demo===true||(demo===null&&!progressGroups(entries).length));
+  progressKey=key;progressMetric=null;progressRange='30';progressDate=date;
+  if(key&&currentProgressGroups().some(g=>g.id===key))selectProgressExercise(key,date);
+  else showProgressPicker(true);
+  $('progressDialog').showModal();
+}
+function selectProgressExercise(key,date=null){
+  const g=currentProgressGroups().find(x=>x.id===key);
+  if(!g){showProgressPicker();return;}
+  progressKey=key;progressMetric=progressMetrics(g)[0]?.key;progressRange='30';progressDate=date;
+  const points=progressPoints(g,progressMetrics(g)[0]);
+  if(!progressPeriod(points,'30').length||(date&&date<shift(todayKey(),-29)))progressRange='all';
+  $('progressPicker').hidden=true;$('progressDetail').hidden=false;
+  renderProgressDetail();
+}
+function progressPointDetails(point,g,metric){
+  if(!point)return '<p class="progress-chart-empty">표시할 기록이 없어요.</p>';
+  const title=progressShortDate(point.date)+(g.cardioId?' 운동 기록':' 최고 세트');
+  const body=point.rows.map(r=>'<div class="progress-set-row"><strong>'+esc(r.name)+'</strong><span>'+esc(exerciseRecordText(r.exercise))+'</span></div>').join('');
+  return '<div class="progress-day"><div class="progress-day-head"><h3>'+esc(title)+'</h3><button class="quiet" type="button" data-progress-jump="'+point.date+'">날짜 기록 보기</button></div><p class="progress-day-value">'+esc(progressValue(point,metric))+(point.best&&metric.key==='kg'?' × '+point.best.reps+'회':'')+(point.partial?' · 일부 미입력 값 제외':'')+'</p>'+body+'</div>';
+}
+function renderProgressDetail(){
+  const g=currentProgressGroups().find(x=>x.id===progressKey);
+  if(!g){showProgressPicker();return;}
+  const metrics=progressMetrics(g);
+  const metric=metrics.find(m=>m.key===progressMetric)||metrics[0];if(!metric){showProgressPicker();return;}
+  progressMetric=metric.key;
+  const all=progressPoints(g,metric),visible=progressPeriod(all,progressRange);
+  const latest=all.at(-1),peak=progressPeak(all,metric);
+  if(!visible.some(p=>p.date===progressDate))progressDate=visible.at(-1)?.date||null;
+  const point=visible.find(p=>p.date===progressDate);
+  const sub=p=>p?esc(progressShortDate(p.date))+(p.best&&metric.key==='kg'?' · '+p.best.reps+'회':'')+(p.partial?' · 일부 입력':''):'기록 없음';
+  const cards=g.cardioId?'<div class="progress-stat"><span>최근 기록일 '+esc(metric.name)+'</span><strong>'+esc(progressValue(latest,metric))+'</strong><small>'+sub(latest)+'</small></div>':'<div class="progress-stat best"><span>최고 '+esc(metric.name)+' (전체)</span><strong>'+esc(progressValue(peak,metric))+'</strong><small>'+sub(peak)+'</small></div><div class="progress-stat"><span>최근 기록</span><strong>'+esc(progressValue(latest,metric))+'</strong><small>'+sub(latest)+'</small></div>';
+  const rangeSelect='<select id="progressRange" aria-label="그래프 기간"><option value="30"'+(progressRange==='30'?' selected':'')+'>최근 30일</option><option value="90"'+(progressRange==='90'?' selected':'')+'>최근 90일</option><option value="all"'+(progressRange==='all'?' selected':'')+'>전체</option></select>';
+  const metricSelector=metrics.length>1?'<div class="progress-metrics" aria-label="유산소 지표">'+metrics.map(m=>'<button class="quiet" type="button" data-progress-metric="'+m.key+'" aria-pressed="'+(metric.key===m.key)+'">'+esc(m.name)+'</button>').join('')+'</div>':'';
+  const dateSelector=visible.length>1?'<label class="progress-date-label">기록 날짜<select id="progressDateSelect" aria-label="그래프 기록 날짜">'+visible.map(p=>'<option value="'+p.date+'"'+(p.date===progressDate?' selected':'')+'>'+p.date+' · '+esc(progressValue(p,metric))+'</option>').join('')+'</select></label>':'';
+  $('progressDetail').innerHTML='<div class="progress-name"><h3>'+esc(g.name)+'</h3><button class="quiet" type="button" data-progress-back>종목 변경</button></div>'+(progressSample?'<p class="progress-demo-note">테스트 기록 · 실제 최고 기록 아님</p>':'')+'<div class="progress-stats'+(g.cardioId?' single':'')+'">'+cards+'</div>'+metricSelector+'<section class="progress-chart-card"><div class="progress-chart-head"><h3>날짜별 '+(g.cardioId?'총 ': '최고 ')+esc(metric.name)+'</h3>'+rangeSelect+'</div>'+progressChart(visible,metric,progressDate)+dateSelector+'</section>'+progressPointDetails(point,g,metric)+(g.cardioId?'<p class="progress-footnote">같은 날짜의 입력된 값만 합산해요. 미입력한 값은 0으로 간주하지 않아요.</p>':'<p class="progress-footnote">최고 중량과 반복 횟수는 서로 다른 지표예요. 최고 기록은 전체 완료 기록 기준이에요.</p>');
+}
+$('progressOpen').onclick=()=>openProgress();
+$('progressSearch').addEventListener('input',renderProgressPicker);
+$('progressSearch').addEventListener('compositionend',renderProgressPicker);
+$('progressSources').onclick=e=>{
+  const t=e.target.closest('[data-progress-source]');if(!t)return;
+  progressSample=t.dataset.progressSource==='demo'&&showSamples();$('progressSearch').value='';renderProgressPicker();
+};
+$('progressList').onclick=e=>{const t=e.target.closest('[data-progress-choice]');if(t)selectProgressExercise(t.dataset.progressChoice);};
+$('progressDetail').onclick=e=>{
+  const target=e.target;
+  if(target.closest('[data-progress-back]')){showProgressPicker(true);return;}
+  const metric=target.closest('[data-progress-metric]');if(metric){progressMetric=metric.dataset.progressMetric;renderProgressDetail();return;}
+  const point=target.closest('[data-progress-date]');if(point){progressDate=point.dataset.progressDate;renderProgressDetail();return;}
+  const jump=target.closest('[data-progress-jump]');if(jump){$('progressDialog').close();setDate(jump.dataset.progressJump);$('dayLabel').scrollIntoView({block:'nearest'});}
+};
+$('progressDetail').onchange=e=>{
+  if(e.target.id==='progressRange'){progressRange=e.target.value;renderProgressDetail();}
+  if(e.target.id==='progressDateSelect'){progressDate=e.target.value;renderProgressDetail();}
+};
+$('progressDetail').onkeydown=e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const t=e.target.closest('[data-progress-date]');if(t){e.preventDefault();progressDate=t.dataset.progressDate;renderProgressDetail();$('progressDetail').querySelector('[data-progress-date="'+progressDate+'"]')?.focus({preventScroll:true});}
+};
+
 render();
