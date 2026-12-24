@@ -464,6 +464,8 @@ for (const set of sets) weight += set.kg * set.reps;
 
 **라이선스 검사.** 원본 Open Exercise Illustrations 고정 커밋의 CC0 1.0 원문과 출처 매핑 242건 일치, 누락/중복 0, APK 17개 WebP와 라이선스·출처 2개 파일을 byte-for-byte 대조. 상업적 사용/수정/배포가 허용되는 공개 라이선스이지만 제3자 권리 및 동작 정확성 보증은 아니다. AI 생성·동작 식별용임을 명시하고, 정식 출시 전 개별 이미지 육안 검수 및 권리 확인 항목을 남겼다. [검사 보고서](image-license-audit.md).
 
+**화면 설계서.** [Android 테스트 및 라이선스 부록 포함 전체 PPT (39장)](oneul-hankan-screen-spec-v13.1-android-test.pptx) 37~39장에 설치형 앱, Studio 실행·테스터 안내, 이미지 감사 및 남은 검증을 추가했다.
+
 **다음 작업.** Android 실제 휴대폰·지인 테스트, 피드백에 따라 수정. 운동 독려 및 지난 동일 종목 대비 감소/변화 알림은 별도 최종 목표, 실제 출시·서명/AAB·스토어 심사·권한은 출시 전 점검.
 
 ## 앞으로 개발할 때 남길 기록 양식
@@ -497,6 +499,7 @@ for (const set of sets) weight += set.kg * set.reps;
 - [v12 화면 설계 PPT (27장, 이전)](oneul-hankan-screen-spec-v12.pptx)
 - [v13 운동량 통계 및 부위 필터 명세](v13-stats-filter-spec.md)
 - [v13.1 일반 기록 통합 최신 명세](v13-1-unified-records-spec.md)
-- [v13.1 화면 설계 PPT (36장, 최신)](oneul-hankan-screen-spec-v13.1.pptx)
+- [v13.1 웹 화면 설계 PPT (36장)](oneul-hankan-screen-spec-v13.1.pptx)
+- [Android 포함 최신 전체 PPT (39장)](oneul-hankan-screen-spec-v13.1-android-test.pptx)
 - [앱 전환·출시 준비 체크리스트](release-checklist.md)
 - [Git 커밋 이력](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/commits/main/)

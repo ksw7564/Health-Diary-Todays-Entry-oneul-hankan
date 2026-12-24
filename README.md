@@ -15,7 +15,7 @@
 - [ ] **지난 동일 종목 대비 알림:** 같은 부위에서 직전 완료한 동일 종목을 찾아 오늘 기록과 비교하여 중량(kg), 세트 수, 반복 횟수의 감소 또는 변화 차이를 알기 쉽게 안내. 의도한 회복·강도 조절과 결측 기록은 구별하고 강제 운동은 하지 않는다.
 - [ ] 기존 기록 터치 피로도 실제 휴대폰 측정 및 개선, 앱 전환·출시 전 검증.
 
-두 알림은 최종 개발 목표이며 **현재 v13.1에는 미구현**이다. [최신 개발노트 및 명세](docs/v13-1-unified-records-spec.md) · [개발일기](docs/development-journal.md) · [최신 전체 화면 설계 PPT (36장)](docs/oneul-hankan-screen-spec-v13.1.pptx).
+두 알림은 최종 개발 목표이며 **현재 v13.1에는 미구현**이다. [최신 개발노트 및 명세](docs/v13-1-unified-records-spec.md) · [개발일기](docs/development-journal.md) · [최신 전체 화면 설계·Android 테스트 부록 PPT (39장)](docs/oneul-hankan-screen-spec-v13.1-android-test.pptx).
 
 ## Android 0.1.0-test 설치 및 개발
 
@@ -24,7 +24,7 @@
 - Android Studio: 이 저장소를 내려받고 **android** 폴더를 File → Open으로 연다(상위의 `dist/` 유지). Gradle Sync, Android SDK 35, Build-Tools 35.0.0, JDK 17, Run.
 - 배포 테스트 APK와 Studio 개발 앱은 패키지 ID를 분리했다. 설치/USB/에뮬레이터 실행·테스터 피드백은 [Android 설치 및 테스트 가이드](docs/android-test-guide.md) 참고.
 - 웹 기록은 JSON 백업으로 옮길 수 있으며 웹·Android 자동 동기화, 운동 독려/동일 종목 비교 알림은 아직 미구현.
-- [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
+- [Android 테스트 화면 설계 부록 포함 PPT (39장)](docs/oneul-hankan-screen-spec-v13.1-android-test.pptx) · [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
 
 ## 테스트 앱 접속 및 개발용 실행
 
