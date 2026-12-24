@@ -468,6 +468,14 @@ for (const set of sets) weight += set.kg * set.reps;
 
 **다음 작업.** Android 실제 휴대폰·지인 테스트, 피드백에 따라 수정. 운동 독려 및 지난 동일 종목 대비 감소/변화 알림은 별도 최종 목표, 실제 출시·서명/AAB·스토어 심사·권한은 출시 전 점검.
 
+## 2026-12-24 | Android 실행 설명서 경로 분리
+
+**문제.** APK를 전달받아 설치하는 경우와 GitHub의 Code → Download ZIP으로 소스를 내려받는 경우가 한 설명서에 섞여, 신규 개발자가 다음 단계에서 혼동할 수 있었다.
+
+**채택 및 검증.** [APK 설치 가이드](android-apk-install-guide.md)와 [GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md)를 분리하고 README 및 공통 테스트 가이드에서 각각 연결했다. ZIP 폴더 구조와 SDK·Gradle 버전, 개발 앱 ID는 실제 저장소의 `settings.gradle` 및 `app/build.gradle`을 기준으로 작성했다. 코드나 APK 버전은 변경하지 않았다. 실제 Windows Studio 실행은 아직 사용자 확인 필요.
+
+**필사 포인트.** APK는 이미 빌드된 설치 파일, GitHub ZIP은 빌드에 사용하는 소스 코드다. Gradle은 `../dist`의 공통 화면과 운동 로직을 Android 앱 자산으로 묶는다. 설치 목적과 개발 목적의 절차는 다르다.
+
 ## 앞으로 개발할 때 남길 기록 양식
 
 새 기능 또는 수정이 있을 때 다음 형식으로 날짜·버전별 내용을 추가한다. 조사만 끝난 경우에도 상태를 구분해 기록한다.

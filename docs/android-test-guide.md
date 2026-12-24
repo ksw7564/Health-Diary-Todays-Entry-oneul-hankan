@@ -2,23 +2,22 @@
 
 **Android 0.1.0-test** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
 
+## 실행 방법 선택
+
+| 상황 | 설명서 |
+| --- | --- |
+| 전달받은 APK로 Android 휴대폰에서 바로 테스트 | [A. APK 설치 가이드](android-apk-install-guide.md) |
+| GitHub에서 Code → Download ZIP으로 소스를 받아 Windows Android Studio로 직접 실행 | [B. GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md) |
+
+두 방식은 같은 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP에는 설치용 APK가 없습니다.
+
 ## A. Android 휴대폰에서 APK 설치
 
-1. 전달받은 `oneul-hankan-0.1.0-test.apk` 파일을 Android 8.0 이상 휴대폰에서 내려받는다.
-2. 내 파일/다운로드에서 APK를 열고 설치한다. Android에서 해당 파일을 연 앱의 출처 허용을 요청하면 파일이 신뢰할 수 있는지 확인한 후 그 출처에 한해서 허용한다. 보안 검사에서 거부되면 검사를 우회하지 말고 오류 문구를 개발자에게 전달한다.
-3. 홈 화면의 **오늘한칸**을 열어 빈 달력에서 시작한다. 첫 테스트에서는 실제 개인정보나 민감한 데이터를 입력할 필요 없다.
-4. 기존 웹 테스트 앱 기록이 필요한 경우 웹의 **백업 관리 → JSON 백업 내보내기**에서 파일을 저장하고 Android 앱의 **백업 관리 → 백업 파일 복원**을 사용한다. 복원은 현재 기록을 교체하므로 기존 데이터 먼저 백업. 앱의 기록은 앱 로컬 저장소에 있으며 웹과 자동 동기화되지 않는다. 앱 삭제 시 기록이 없어질 수 있다.
-5. 테스트 APK 패키지 ID는 `com.ksw7564.oneulhankan.test`, versionCode 1. 직접 배포한 테스트 서명을 사용하며 정식 출시 서명·AAB는 별도 단계다.
+[APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
 
 ## B. Windows Android Studio 실행
 
-1. GitHub 저장소를 내려받거나 제공한 Studio 프로젝트 ZIP을 **압축 해제**한다.
-2. Android Studio → File → Open → 압축 해제한 폴더 안의 **android** 폴더(`settings.gradle` 있는 곳)를 선택한다. `dist` 폴더는 같은 상위 폴더에 그대로 둔다.
-3. Gradle Sync를 기다린다. 최초 실행 시 인터넷이 필요하다. SDK Manager에서 **Android SDK Platform 35 / Build-Tools 35.0.0 / Platform-Tools**가 없으면 설치한다. Gradle JDK는 JDK 17 또는 지원되는 Studio 내장 JDK를 사용한다. Android Gradle Plugin 8.7.3, Gradle 8.9로 버전을 고정했다.
-4. Tools → Device Manager에서 Android 가상 기기를 만들고 실행하거나, Android 휴대폰의 개발자 옵션 및 USB 디버깅을 켜고 USB 연결 후 해당 휴대폰의 디버깅 허용을 승인한다.
-5. 상단 실행 구성 `app`과 기기를 선택하고 녹색 Run 버튼 ▶ 을 누른다. 개발 빌드는 **오늘한칸 개발**로 표시, ID `com.ksw7564.oneulhankan.test.dev`로 전달한 APK와 별도 설치되어 기존 앱을 덮어쓰지 않는다.
-6. 터미널에서도 `cd android` 후 Windows PowerShell에서 `.\gradlew.bat :app:assembleDebug` 실행 가능. 결과: `app/build/outputs/apk/debug/app-debug.apk`.
-7. 앱에서 변경한 운동 기록은 앱 데이터다. GitHub 소스에 자동 업로드되지 않는다. 앱 업데이트/재설치/다른 기기 테스트 전 기록을 JSON 백업한다.
+[GitHub ZIP·Android Studio 실행 가이드 열기](android-studio-github-guide.md) — ZIP 다운로드·폴더 구조부터 SDK/Gradle 설정, 가상 기기·휴대폰 실행, 오류 해결까지.
 
 ## C. 지인에게 테스트를 요청할 내용
 

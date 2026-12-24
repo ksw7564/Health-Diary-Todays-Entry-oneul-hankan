@@ -21,8 +21,16 @@
 
 웹 v13.1 UI/기능을 그대로 포함한 설치형 Android 테스트 앱을 제작했다. 웹 앱을 여는 링크만 설치하는 형태가 아니라, HTML/CSS/JS 운동 사전·이미지 전체를 앱에 포함하며 인터넷/로그인 없이 로컬 저장을 사용하는 설계다. 초기 운동 자동 생성은 Android에서 끄고 신규 설치는 빈 기록에서 시작한다.
 
-- Android Studio: 이 저장소를 내려받고 **android** 폴더를 File → Open으로 연다(상위의 `dist/` 유지). Gradle Sync, Android SDK 35, Build-Tools 35.0.0, JDK 17, Run.
-- 배포 테스트 APK와 Studio 개발 앱은 패키지 ID를 분리했다. 설치/USB/에뮬레이터 실행·테스터 피드백은 [Android 설치 및 테스트 가이드](docs/android-test-guide.md) 참고.
+### Android 실행 방법 선택
+
+| 방법 | 누구에게 필요한가 | 설명서 |
+| --- | --- | --- |
+| APK 직접 설치 | 전달받은 APK로 휴대폰에서 테스트하는 사용자 | [APK 설치 가이드](docs/android-apk-install-guide.md) |
+| GitHub ZIP → Android Studio | 소스를 내려받아 PC에서 직접 빌드·실행하는 개발자 | [GitHub ZIP·Android Studio 실행 가이드 (Windows)](docs/android-studio-github-guide.md) |
+
+GitHub의 **Code → Download ZIP**은 소스 코드이며 APK가 아니다. 압축 해제 후 `android` 폴더를 열고 같은 상위 폴더의 `dist/`를 유지한다. 별도의 APK 다운로드나 Git 설치는 필요하지 않다.
+
+- 배포 테스트 APK와 Studio 개발 앱은 패키지 ID를 분리했다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
 - 웹 기록은 JSON 백업으로 옮길 수 있으며 웹·Android 자동 동기화, 운동 독려/동일 종목 비교 알림은 아직 미구현.
 - [Android 테스트 화면 설계 부록 포함 PPT (39장)](docs/oneul-hankan-screen-spec-v13.1-android-test.pptx) · [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
 
