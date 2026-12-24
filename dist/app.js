@@ -212,6 +212,11 @@ function render(){
   $('monthFilled').textContent=completed+'칸';
   $('monthSummary').textContent='운동한 날 '+completed+'일 · 예정 '+planned+'건';
   const states=calendarStates(visibleEntries);
+  const hits=bodyFilter?calendarBodyDates(visibleEntries,bodyFilter):null;
+  $('bodyFilterOpen').textContent=bodyFilter?'부위: '+bodyFilter+' · '+monthMatchCount(hits.done,month)+'일':'전체 운동 ▾';
+  $('bodyFilterOpen').setAttribute('aria-pressed',String(!!bodyFilter));
+  $('bodyFilterClear').hidden=!bodyFilter;
+  $('bodyFilterLegend').hidden=!bodyFilter;
   const dates=Array.from({length:rows},(_,i)=>{
     const s=shift(month+'-01',i-offset), here=s.startsWith(month+'-'), on=s===selected;
     const state=states.get(s)||{};
@@ -220,8 +225,10 @@ function render(){
     const info=marks.map(k=>labels[k]).join(', ');
     const mainStatus=marks[0];
     const secondary=marks.slice(1);
-    const cls='date'+(here?'':' out')+(s===now?' is-today':'')+(on?' selected':'')+marks.map(k=>' has-'+k).join('');
-    return '<button class="'+cls+'" data-date="'+s+'" aria-pressed="'+on+'" aria-label="'+fmt.format(dateObj(s))+(info?', '+info:'')+'"'+(s===now?' aria-current="date"':'')+(!dateValid(s)?' disabled':'')+'><span class="date-number">'+Number(s.slice(-2))+'</span><span class="date-status" aria-hidden="true">'+(mainStatus?'<span class="date-status-text">'+(mainStatus==='done'?'✓ ':'')+labels[mainStatus]+'</span>':'')+(secondary.length?'<span class="date-extra">'+secondary.map(k=>'<i class="mark '+k+'"></i>').join('')+'</span>':'')+'</span></button>';
+    const match=hits&&(state.done?hits.done.has(s):hits.plan.has(s));
+    const filterClass=hits&&marks.length?(match?' body-match':state.done?' body-muted':''):'';
+    const cls='date'+(here?'':' out')+(s===now?' is-today':'')+(on?' selected':'')+marks.map(k=>' has-'+k).join('')+filterClass;
+    return '<button class="'+cls+'" data-date="'+s+'" aria-pressed="'+on+'" aria-label="'+fmt.format(dateObj(s))+(info?', '+info:'')+(match?', '+bodyFilter+' 일치':'')+'"'+(s===now?' aria-current="date"':'')+(!dateValid(s)?' disabled':'')+'><span class="date-number">'+Number(s.slice(-2))+'</span><span class="date-status" aria-hidden="true">'+(mainStatus?'<span class="date-status-text">'+(mainStatus==='done'?'✓ ':'')+labels[mainStatus]+'</span>':'')+(secondary.length?'<span class="date-extra">'+secondary.map(k=>'<i class="mark '+k+'"></i>').join('')+'</span>':'')+'</span></button>';
   });
   $('dates').innerHTML=dates.join('');
   $('prev').disabled=month==='1900-01';$('next').disabled=month==='2199-12';
@@ -921,5 +928,163 @@ $('progressDetail').onkeydown=e=>{
   if(e.key!=='Enter'&&e.key!==' ')return;
   const t=e.target.closest('[data-progress-date]');if(t){e.preventDefault();progressDate=t.dataset.progressDate;renderProgressDetail();$('progressDetail').querySelector('[data-progress-date="'+progressDate+'"]')?.focus({preventScroll:true});}
 };
+
+/* v13: read-only body-part calendar filter and automatically derived activity totals. */
+const BODY_GROUPS=Object.freeze(['가슴','등','하체','어깨','팔','복부','역도','유산소','기타','미분류']);
+let bodyFilter=null;
+function bodyGroupMap(items=catalogItems()){
+  const names=new Map(),aliases=new Map(),ids=new Map();
+  const add=(map,key,group)=>{
+    if(!key)return;
+    if(!map.has(key))map.set(key,new Set());
+    map.get(key).add(group);
+  };
+  for(const item of items){
+    const group=BODY_GROUPS.includes(item.group)?item.group:'미분류';
+    ids.set(item.id,group);
+    add(names,normalizeName(item.name),group);
+    for(const alias of [item.englishName,...(item.aliases||[])].filter(Boolean))add(aliases,normalizeName(alias),group);
+  }
+  return {names,aliases,ids};
+}
+function exerciseBodyGroup(ex,map){
+  if(isCardio(ex))return map.ids.get(ex.cardio.id)||'유산소';
+  const key=normalizeName(ex.name);
+  const groups=map.names.get(key)||map.aliases.get(key);
+  // Exact matches only; don't guess a group from a title or fuzzy search.
+  return groups?.size===1?[...groups][0]:'미분류';
+}
+function calendarBodyDates(records,group,map=bodyGroupMap(),asOf=todayKey()){
+  const done=new Set(),plan=new Set();
+  for(const record of records){
+    if(!record.exercises.some(ex=>exerciseBodyGroup(ex,map)===group))continue;
+    if(record.status==='done'&&record.date<=asOf)done.add(record.date);
+    else if(record.status==='plan')plan.add(record.date);
+  }
+  return {done,plan};
+}
+const monthMatchCount=(dates,monthKey)=>[...dates].filter(d=>d.startsWith(monthKey+'-')).length;
+function renderBodyFilterPicker(){
+  const visible=allEntries(),map=bodyGroupMap();
+  $('bodyFilterIntro').textContent=Number(month.slice(5))+'월 일치일 · 운동 부위 하나 선택';
+  $('bodyFilterChoices').innerHTML=BODY_GROUPS.map(group=>{
+    const count=monthMatchCount(calendarBodyDates(visible,group,map).done,month);
+    return '<button type="button" class="quiet body-choice" data-body-group="'+esc(group)+'" aria-pressed="'+(bodyFilter===group)+'"><strong>'+esc(group)+'</strong><span>'+count+'일</span></button>';
+  }).join('');
+}
+function setBodyFilter(group){
+  bodyFilter=BODY_GROUPS.includes(group)?group:null;
+  render();
+}
+$('bodyFilterOpen').onclick=()=>{renderBodyFilterPicker();$('bodyFilterDialog').showModal()};
+$('bodyFilterChoices').onclick=e=>{const t=e.target.closest('[data-body-group]');if(t){setBodyFilter(t.dataset.bodyGroup);$('bodyFilterDialog').close();}};
+$('bodyFilterClear').onclick=()=>setBodyFilter(null);
+$('bodyFilterAll').onclick=()=>{setBodyFilter(null);$('bodyFilterDialog').close()};
+
+const mondayOf=s=>shift(s,-(dateObj(s).getDay()+6)%7);
+const monthEnd=s=>{const d=dateObj(s.slice(0,7)+'-01');d.setMonth(d.getMonth()+1,0);return dayKey(d)};
+function weekTitle(s){
+  // Thursday attaches a full Mon–Sun week to the month containing most of its days.
+  const monday=mondayOf(s),thu=shift(monday,3),d=dateObj(thu);
+  const first=dateObj(thu.slice(0,7)+'-01'),offset=(first.getDay()+6)%7;
+  return (d.getMonth()+1)+'월 '+(Math.floor((d.getDate()-1+offset)/7)+1)+'주차';
+}
+function statsPeriod(anchor,kind){
+  const monthly=kind==='month',start=monthly?anchor.slice(0,7)+'-01':mondayOf(anchor),end=monthly?monthEnd(anchor):shift(start,6);
+  const buckets=[];
+  if(monthly){
+    let d=start,i=1;
+    while(d<=end){
+      const sunday=shift(mondayOf(d),6),last=sunday<end?sunday:end;
+      buckets.push({start:d,end:last,label:i+++'주차'});
+      d=shift(last,1);
+    }
+  }else for(let i=0;i<7;i++){const d=shift(start,i);buckets.push({start:d,end:d,label:'월화수목금토일'[i]});}
+  const title=monthly?dateObj(start).getFullYear()+'년 '+Number(start.slice(5,7))+'월':weekTitle(anchor);
+  return {start,end,title,buckets};
+}
+function statsTotals(records,start,end,asOf=todayKey()){
+  const dates=new Set();let sets=0,weight=0,seconds=0,timed=0,missing=0,cardio=0;
+  for(const record of records){
+    if(record.status!=='done'||record.date<start||record.date>end||record.date>asOf)continue;
+    dates.add(record.date);
+    for(const exercise of record.exercises){
+      if(isCardio(exercise)){
+        cardio++;
+        if(exercise.cardio.seconds!=null){seconds+=exercise.cardio.seconds;timed++;}
+        else missing++;
+      }else for(const set of exercise.sets){sets++;weight+=set.kg*set.reps;}
+    }
+  }
+  return {days:dates.size,sets,weight,seconds,timed,missing,cardio};
+}
+const STATS_METRICS=Object.freeze([
+  {id:'sets',label:'세트 수',unit:'세트'},
+  {id:'weight',label:'총 무게',unit:'kg'},
+  {id:'seconds',label:'유산소 시간',unit:'분'}
+]);
+function statsBuckets(records,period,metric,asOf=todayKey()){
+  return period.buckets.map(bucket=>{
+    const total=statsTotals(records,bucket.start,bucket.end,asOf);
+    return {...bucket,total,future:bucket.start>asOf,missing:metric==='seconds'&&total.missing>0&&!total.timed,
+      value:metric==='seconds'?total.seconds/60:total[metric]};
+  });
+}
+function statsTime(total){
+  if(total.missing&&!total.timed)return '시간 미입력';
+  return total.seconds%60?durationText(total.seconds):num.format(total.seconds/60)+'분';
+}
+function statsGraph(rows,metric){
+  const max=Math.max(1,...rows.filter(r=>!r.future&&!r.missing).map(r=>r.value));
+  return '<div class="stats-graph" role="group" aria-label="'+esc(metric.label)+' 막대그래프">'+rows.map(r=>{
+    const label=r.future?'—':r.missing?'미입력':num.format(r.value);
+    const detail=r.label+' '+r.start+(r.start!==r.end?' ~ '+r.end:'')+' · '+(r.future?'미래':r.missing?'시간 미입력':metric.id==='seconds'&&r.total.seconds%60?durationText(r.total.seconds):label+metric.unit)+(r.total.missing&&r.total.timed&&metric.id==='seconds'?' · 일부 시간 미입력':'');
+    const height=r.future||r.missing?0:r.value/max*100;
+    return '<div class="stats-bar-item" aria-label="'+esc(detail)+'" title="'+esc(detail)+'"><span class="stats-bar-value">'+esc(label)+'</span><div class="stats-bar-track"><div class="stats-bar-fill'+(height?'':' is-zero')+'" style="height:'+height+'%"'+(r.future||r.missing?' hidden':'')+'></div></div><span class="stats-bar-label">'+esc(r.label)+'</span></div>';
+  }).join('')+'</div>';
+}
+let statsAnchor=todayKey(),statsKind='week',statsMetric='sets',statsDemo=false;
+const statsRecords=()=>statsDemo&&showSamples()?samples:entries;
+function statsMoveAnchor(delta){
+  if(statsKind==='week')return shift(statsAnchor,delta*7);
+  const d=dateObj(statsAnchor.slice(0,7)+'-01');d.setMonth(d.getMonth()+delta);return dayKey(d);
+}
+function statsCanMove(delta){
+  const candidate=statsMoveAnchor(delta);
+  if(!dateValid(candidate))return false;
+  return statsPeriod(candidate,statsKind).start<=todayKey();
+}
+function openStats(){
+  statsAnchor=selected>todayKey()?todayKey():selected;statsKind='week';statsMetric='sets';
+  statsDemo=showSamples()&&!entries.some(e=>e.status==='done'&&e.date<=todayKey());
+  renderStats();$('statsDialog').showModal();
+}
+const statsDateSmall=s=>s.replaceAll('-','.');
+function renderStats(){
+  if(statsDemo&&!showSamples())statsDemo=false;
+  const period=statsPeriod(statsAnchor,statsKind),records=statsRecords(),total=statsTotals(records,period.start,period.end);
+  const metric=STATS_METRICS.find(m=>m.id===statsMetric)||STATS_METRICS[0];
+  const rows=statsBuckets(records,period,metric.id);
+  $('statsModes').innerHTML=['week','month'].map((id,i)=>'<button type="button" class="quiet" data-stats-kind="'+id+'" aria-pressed="'+(statsKind===id)+'">'+['주간','월간'][i]+'</button>').join('');
+  $('statsTitle').textContent=period.title;
+  $('statsRange').textContent=statsDateSmall(period.start)+' ~ '+statsDateSmall(period.end);
+  $('statsPrev').disabled=!statsCanMove(-1);$('statsNext').disabled=!statsCanMove(1);
+  $('statsSource').innerHTML=showSamples()?'<button type="button" class="quiet" data-stats-source="real" aria-pressed="'+!statsDemo+'">내 기록</button><button type="button" class="quiet" data-stats-source="demo" aria-pressed="'+statsDemo+'">테스트 기록</button>':'<span>내 기록</span>';
+  $('statsDemoNote').hidden=!statsDemo;
+  const cards=[['운동한 날',total.days+'일'],['세트 수',num.format(total.sets)+'세트'],['들어 올린 총 무게',num.format(total.weight)+'kg'],['유산소 시간',statsTime(total)]];
+  $('statsCards').innerHTML=cards.map(([label,value],i)=>'<div class="progress-stat'+(i===0?' best':'')+'"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('');
+  $('statsChartTitle').textContent=(statsKind==='month'?'주차별':'요일별')+' 운동량';
+  $('statsMetrics').innerHTML=STATS_METRICS.map(m=>'<button type="button" class="quiet" data-stats-metric="'+m.id+'" aria-pressed="'+(metric.id===m.id)+'">'+esc(m.label)+'</button>').join('');
+  $('statsChart').innerHTML='<p class="stats-unit">단위: '+esc(metric.unit)+'</p>'+statsGraph(rows,metric);
+  $('statsEmpty').hidden=total.days>0;
+  $('statsTimeNote').hidden=!total.missing;
+  $('statsTimeNote').textContent=total.missing?'시간을 입력하지 않은 유산소 '+total.missing+'건은 시간 합계에서 제외했어요.':'';
+}
+$('statsOpen').onclick=openStats;
+$('statsModes').onclick=e=>{const t=e.target.closest('[data-stats-kind]');if(t){statsKind=t.dataset.statsKind;renderStats();}};
+$('statsPrev').onclick=()=>{if(statsCanMove(-1)){statsAnchor=statsMoveAnchor(-1);renderStats()}};
+$('statsNext').onclick=()=>{if(statsCanMove(1)){statsAnchor=statsMoveAnchor(1);if(statsAnchor>todayKey())statsAnchor=todayKey();renderStats()}};
+$('statsSource').onclick=e=>{const t=e.target.closest('[data-stats-source]');if(t){statsDemo=t.dataset.statsSource==='demo'&&showSamples();renderStats();}};
+$('statsMetrics').onclick=e=>{const t=e.target.closest('[data-stats-metric]');if(t){statsMetric=t.dataset.statsMetric;renderStats();}};
 
 render();
