@@ -37,7 +37,7 @@
 - `dist/index.html`: 성장 기록 버튼과 독립 dialog, 목록·조회 화면.
 - `dist/app.css`: 기존 다크 테마 및 라임 색상, 목록, 요약/그래프 카드, 휴대폰 반응형.
 - `dist/app.js`: `progressExerciseKey`, `progressGroups`, `progressSearchGroups`, `progressMetrics`, `progressBestSet`, `progressPoints`, `progressPeak`, `progressPeriod`, `progressChart` 및 조회 이벤트. 테스트용 과거 가슴 운동 3건과 러닝머신 2건 추가.
-- 모든 값은 읽기 시 기존 데이터에서 계산; 수정/삭제/복원 후 새로 조회하면 갱신. localStorage와 JSON v1/v2는 변경 없음. 차트 SVG는 로컬 생성; 외부 차트 라이브러리·AI·서버 통신 없음.
+- 모든 값은 읽기 시 기존 데이터에서 계산; 수정/삭제/복원 후 새로 조회하면 갱신. localStorage와 JSON v1/v2는 변경 없음. 차트 SVG와 성장 통계 계산은 브라우저에서 로컬 수행; 별도 차트 라이브러리·AI·통계 서버 요청 불필요. 앱 자체는 비공개 ChatGPT Sites 클라우드에서 제공되며 로그인은 접근 권한 확인용이다. 운동 기록은 각 브라우저의 localStorage에 따로 저장되고 자동 동기화는 미구현이다. [접속 및 로컬 실행 방법](../README.md#테스트-앱-접속-및-개발용-실행) 참조.
 
 ## 검증 기준
 - [x] 완료 운동만 조회, 동일 날짜 여러 기록은 한 점, 최고 중량/동률·횟수 및 전체/기간 구분.
