@@ -133,3 +133,12 @@ v7 버전 체크아웃 시 회귀 테스트: `node tests/v7-catalog-history.test
 - 기존 데이터 형식/저장 키, 운동 입력 및 복제 방식은 변경하지 않습니다.
 - [v11 달력 기능 명세](docs/v11-calendar-spec.md) · 회귀 테스트: `node tests/v11-calendar-achievement.test.js dist`.
 - 최신 [오늘한칸 화면 설계·기능 명세 PPT v11.1 (22장)](docs/oneul-hankan-screen-spec-v11.1.pptx). [v11 이전 설계](docs/oneul-hankan-screen-spec-v11.pptx)는 보관합니다.
+
+## 후속 개발 계획 (채택 · 미구현)
+- 3-1-1 종목별 성장 그래프와 최고 기록(PR)
+- 3-1-2 주간·월간 운동량 통계
+- 3-1-3 달력 종목·부위 필터
+- 3-2 실제 기록 조작 피로도 측정 및 개선
+- 3-3 성취형 달력: v11.1 구현 완료, 모바일 실제 사용자 검증 필요.
+- **제품 원칙:** 최대한 간단하고 편의성이 높은 앱. 이미 입력된 운동 기록을 활용하여 통계를 추가하고, 필수 입력 항목이나 터치를 늘리지 않는다.
+- 자동 백업·기기 간 동기화·CSV 등 데이터 관리는 별도 [Android 앱 전환·출시 준비 체크리스트](docs/release-checklist.md)에서 검토한다.
