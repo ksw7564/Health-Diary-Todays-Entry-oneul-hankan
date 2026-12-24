@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('p
 const base=process.argv[2]||'dist';let els=new Map(),saved=null,writes=0;
 const fake=id=>({id,value:'',checked:true,hidden:false,disabled:false,innerHTML:'',textContent:'',classList:{toggle(){},add(){}},setAttribute(){},addEventListener(t,fn){this['on'+t]=fn},querySelector(){return null},querySelectorAll(){return []},showModal(){},close(){},scrollIntoView(){},focus(){}});
 const document={getElementById(id){if(!els.has(id))els.set(id,fake(id));return els.get(id)},addEventListener(){}};
-const ctx=vm.createContext({document,localStorage:{getItem(k){return k==='calendar-lift-v1'?saved:null},setItem(k,v){writes++;if(k==='calendar-lift-v1')saved=v}},console,Date,Intl,JSON,Array,Set,Map,Math,Number,String,Boolean,globalThis:{},confirm:()=>true});
+const ctx=vm.createContext({document,localStorage:{getItem(k){return k==='calendar-lift-seeded-v13-1'?'yes':k==='calendar-lift-v1'?saved:null},setItem(k,v){writes++;if(k==='calendar-lift-v1')saved=v}},console,Date,Intl,JSON,Array,Set,Map,Math,Number,String,Boolean,globalThis:{},confirm:()=>true});
 for(const file of ['catalog.js','exercise-search.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
 const run=s=>vm.runInContext(s,ctx),json=s=>JSON.parse(JSON.stringify(run(s)));
 run(`
@@ -40,7 +40,7 @@ assert.equal(run('exerciseBodyGroup(E("내 새 운동",[]),bodyGroupMap())'),'�
 assert.equal(run('exerciseBodyGroup(E("내 새 운동",[]),bodyGroupMap([{id:"custom",name:"내 새 운동",group:"등",aliases:[]}]))'),'등');
 assert.deepEqual(json('[...calendarBodyDates(fixtures,"가슴",bodyGroupMap(),"2026-12-24").done].sort()'),['2026-11-30','2026-12-01','2026-12-02']);
 assert.equal(run('calendarBodyDates(fixtures,"가슴",bodyGroupMap(),"2026-12-24").plan.has("2026-12-05")'),true);
-run('entries=fixtures.filter(e=>e.date<=todayKey());samplePreference=false;setDate("2026-12-01");const before=JSON.stringify(entries);setBodyFilter("가슴")');
+run('entries=fixtures.filter(e=>e.date<=todayKey());setDate("2026-12-01");const before=JSON.stringify(entries);setBodyFilter("가슴")');
 assert.equal(els.get('bodyFilterOpen').textContent,'부위: 가슴 · 2일');
 assert(els.get('dates').innerHTML.includes('body-match')&&els.get('dates').innerHTML.includes('body-muted'));
 assert(els.get('dayBody').innerHTML.includes('랫 풀다운'));assert.equal(els.get('monthFilled').textContent,'4칸');
@@ -50,7 +50,6 @@ assert(els.get('statsCards').innerHTML.includes('들어 올린 총 무게')&&els
 assert(els.get('statsChart').innerHTML.includes('1주차')&&!els.get('statsChart').innerHTML.includes('12월 1주차'));
 run('statsMetric="weight";renderStats()');assert(els.get('statsChart').innerHTML.includes('kg'));
 run('statsMetric="seconds";renderStats()');assert(els.get('statsChart').innerHTML.includes('분'));assert(!els.get('statsTimeNote').hidden);
-run('samplePreference=true;statsDemo=true;renderStats()');assert(!els.get('statsDemoNote').hidden);assert.equal(run('statsRecords()===samples'),true);
-run('samplePreference=false;renderStats()');assert(els.get('statsDemoNote').hidden);assert.equal(run('statsRecords()===entries'),true);
+assert.equal(run('statsRecords()===entries'),true);
 assert.equal(run('JSON.stringify(entries)'),run('before'));assert.equal(writes,0);
-console.log('PASS v13: week boundaries, monthly clipped rows and leap year, future/plans, duplicate dates, weighted and bodyweight sets, missing cardio, exact group/custom/cardio, filter state, retained details/count, stats metrics/source separation, no record writes.');
+console.log('PASS v13: week boundaries, monthly clipped rows and leap year, future/plans, duplicate dates, weighted and bodyweight sets, missing cardio, exact group/custom/cardio, filter state, retained details/count, stats metrics/unified source, no record writes.');

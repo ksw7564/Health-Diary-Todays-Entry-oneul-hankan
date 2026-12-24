@@ -1,6 +1,6 @@
 # v12 종목별 성장 기록 기능 명세 (3-1-1)
 
-2026-12-24 · 사용자 승인 UI 시안에서 구현. v11.1 달력 및 모든 기록/복제·백업 흐름을 유지한다.
+2026-12-24 · v12 당시 사용자 승인 UI 시안에서 구현. v13.1에서 조회 공급원을 통합했으므로 [최신 명세](v13-1-unified-records-spec.md) 우선. v11.1 달력 및 모든 기록/복제·백업 흐름을 유지한다.
 
 ## 화면 S08
 - S01 달력 아래 '성장 기록' 버튼 → 기록된 종목 목록 → 검색 및 선택.
@@ -52,4 +52,4 @@
 ## 후속 범위
 3-1-1 구현 완료, 3-1-2 운동량 통계, 3-1-3 달력 필터, 3-2 터치 피로도 개선은 별도 개발. Android 앱 전환·출시 준비는 [체크리스트](release-checklist.md) 참조.
 
-[승인 UI 시안](proposals/3-1-1-progress-ui-draft.pptx) · [최신 전체 PPT](oneul-hankan-screen-spec-v12.pptx) · [개발일기](development-journal.md)
+[승인 UI 시안](proposals/3-1-1-progress-ui-draft.pptx) · [v12 당시 전체 PPT](oneul-hankan-screen-spec-v12.pptx) · [개발일기](development-journal.md)
