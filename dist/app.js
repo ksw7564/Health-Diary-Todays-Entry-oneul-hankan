@@ -172,7 +172,7 @@ const samples=[
 const fmt=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'});
 const num=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let entries=[], selected=todayKey(), month=selected.slice(0,7), mode, draft, sourceHint, comparisonSource=null, historyContext='today';
+let entries=[], selected=todayKey(), month=selected.slice(0,7), mode, draft, sourceHint, comparisonSource=null;
 let storageReadable=true,customExercises=[],mergeIds=[];
 function notice(s,bad=false){const el=$('notice');el.textContent=s;el.hidden=!s;el.classList.toggle('bad',bad)}
 try{const saved=localStorage.getItem(key);if(saved){entries=parseBackup(saved);customExercises=ExerciseSearch.cleanCustoms(JSON.parse(saved).customExercises??[])}}catch{storageReadable=false;notice('저장된 기록 또는 운동 사전을 읽지 못했어요. 백업 파일이 있다면 복원할 수 있어요.',true)}
@@ -208,7 +208,7 @@ function migrateTestSeed(){
   }catch{notice('기존 기록을 유지했어요. 초기 기록을 저장하지 못했습니다. 백업 관리에서 저장 상태를 확인해 주세요.',true);}
 }
 const pastDone=()=>entries.filter(x=>x.status==='done'&&x.date<=todayKey()).slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
-function setDate(s,moveMonth=true){selected=s;if(moveMonth)month=s.slice(0,7);render()}
+function setDate(s,moveMonth=true){if(s!==selected&&storageReadable)notice('');selected=s;if(moveMonth)month=s.slice(0,7);render()}
 // One calendar date corresponds to one diary. Old duplicates are never silently deleted.
 const diariesOn=date=>entries.filter(x=>x.date===date);
 function mergeCandidate(items){
@@ -290,9 +290,8 @@ function render(){
   const items=diariesOn(selected);
   const prior=pastDone().find(x=>x.date<now);
   const isFuture=selected>now;
-  $('heroAdd').textContent=diariesOn(now).length?'오늘 운동 이어서 기록':'+ 오늘 운동 기록';
   const legacy=items.length>1?'<p class="editor-hint">이전 버전의 중복 일지입니다. 새 일지는 추가할 수 없어요.</p>'+(mergeCandidate(items)?'<button class="primary" data-do="merge">한 일지로 합치기</button>':'<p class="editor-hint">자동 통합이 어려워 기존 기록을 보존했어요. 백업 후 각 일지를 확인하세요.</p>'):'';
-  const dayActions='<div class="day-actions">'+(!items.length&&!isFuture?'<button class="primary" data-do="new">+ 운동 기록</button>':'')+(!items.length&&selected>=now?'<button class="quiet" data-do="plan">+ 일정 잡기</button>':'')+(selected===now?'<button class="quiet" data-do="history">지난 운동 불러오기</button>':'')+'</div>';
+  const dayActions=items.length?'':'<div class="day-actions">'+(!items.length&&!isFuture?'<button class="primary" data-do="new">+ 운동 기록</button>':'')+(!items.length&&selected>=now?'<button class="quiet" data-do="plan">+ 일정 잡기</button>':'')+'</div>';
   $('dayBody').innerHTML=legacy+(items.length?items.map(card).join(''):'<div class="empty"><h3>'+ (isFuture?'예정된 운동이 없어요':'아직 운동 기록이 없어요')+'</h3><p>'+ (isFuture?'이 날짜에 할 운동을 미리 잡아둘 수 있어요.':'새로 기록하거나 달력에서 지난 운동을 열어보세요.')+'</p></div>')+dayActions+(prior&&(selected===now||!items.length)?'<button class="recent" data-do="jump" data-id="'+esc(prior.id)+'">최근 ' + '운동 보기: '+esc(prior.name)+'</button>':'');
 }
 function btn(action,id,label,klass='quiet'){
@@ -680,15 +679,13 @@ $('workoutForm').onsubmit=e=>{
       const cell=$('dates').querySelector('[aria-pressed="true"]');
       if(cell){cell.classList.add('newly-filled');cell.scrollIntoView({block:'nearest'});}
       else $('dayBody').scrollIntoView({block:'nearest'});
-    }else $('dayBody').scrollIntoView({block:'nearest'});
+    }
   }catch{err.textContent='오늘의 한칸, 날짜와 운동 기록을 확인해 주세요. 웨이트 중량·횟수·세트 또는 유산소 시간·필수 거리를 입력하고, 종목을 변경했다면 검색 결과에서 선택하세요.';err.hidden=false}
 };
 $('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled)openDateWorkout(t.dataset.date);};
 $('prev').onclick=()=>jumpMonth(-1);$('next').onclick=()=>jumpMonth(1);
 $('today').onclick=()=>setDate(todayKey());
-$('heroAdd').onclick=()=>openDateWorkout(todayKey(),{startToday:true});
-$('heroHistory').onclick=()=>openHistory('today');
-$('editorHistory').onclick=()=>openHistory('editor');
+$('editorHistory').onclick=openHistory;
 let historyLimit=5;
 const ROUTINE_MAX=5;
 function routineMatches(raw,date,id){
@@ -750,11 +747,11 @@ function applyHistoryToDraft(source){
   $('copiedHint').hidden=false;$('formError').hidden=true;
   hideRoutineSuggestions();hideInlineSuggestions();renderEditor();
 }
-function openHistory(context){
+function openHistory(){
   hideRoutineSuggestions();
-  historyContext=context;historyLimit=5;
+  historyLimit=5;
   $('historySearch').value='';
-  $('historyHint').textContent=context==='editor'?'선택한 운동으로 현재 입력 내용을 교체합니다. 날짜와 계획 여부는 유지돼요.':'완료한 운동을 골라 오늘 운동으로 복제하세요. 원본 기록은 변하지 않아요.';
+  $('historyHint').textContent='선택한 운동으로 현재 입력 내용을 교체합니다. 날짜와 계획 여부는 유지돼요.';
   renderHistory();
   $('historyDialog').showModal();
 }
@@ -765,7 +762,7 @@ function renderHistory(){
   const list=(xs)=>xs.map(x=>{
 
     const names=x.exercises.map(e=>e.name).join(' · ');
-    return '<div class="history-row"><div class="history-info"><span class="history-date">'+esc(x.date) + '</span><strong>'+esc(x.name)+'</strong><span class="history-detail">'+workoutSummary(x)+' | '+esc(names)+'</span></div><button class="primary history-copy" type="button" data-history="'+esc(x.id)+'">'+(historyContext==='editor'?'복제로 교체':'복제')+'</button></div>';
+    return '<div class="history-row"><div class="history-info"><span class="history-date">'+esc(x.date) + '</span><strong>'+esc(x.name)+'</strong><span class="history-detail">'+workoutSummary(x)+' | '+esc(names)+'</span></div><button class="primary history-copy" type="button" data-history="'+esc(x.id)+'">복제로 교체</button></div>';
   }).join('');
   const visible=real.slice(0,historyLimit);
   const remaining=real.length-visible.length;
@@ -779,8 +776,7 @@ $('historyList').onclick=e=>{
   const t=e.target.closest('[data-history]');if(!t)return;
   const source=getById(t.dataset.history);if(!source||source.status!=='done')return;
   $('historyDialog').close();
-  if(historyContext==='today')repeatIntoToday(source);
-  else applyHistoryToDraft(source);
+  applyHistoryToDraft(source);
 };
 $('dayBody').onclick=e=>{
   const t=e.target.closest('[data-do]');if(!t)return;
@@ -788,7 +784,6 @@ $('dayBody').onclick=e=>{
   if(action==='progress'&&x&&x.status==='done')openProgress(t.dataset.progressKey,null,x.date);
   else if(action==='merge')openLegacyMerge(selected);
   else if(action==='new'||action==='plan'){if(diariesOn(selected).length)openDateWorkout(selected);else openEditor(action,null);}
-  else if(action==='history')openHistory('today');
   else if(action==='jump'&&x){setDate(x.date);$('dayBody').scrollIntoView({block:'nearest'})}
   else if(action==='delete'&&x&&confirm('‘'+x.name+'’ 기록을 삭제할까요?')){
     try{save(entries.filter(z=>z.id!==x.id));render();notice('기록을 삭제했어요.')}catch{notice('기록을 삭제하지 못했어요.',true)}

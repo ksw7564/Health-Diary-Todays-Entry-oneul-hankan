@@ -12,12 +12,12 @@ const fill=(name,exercise='벤치프레스')=>{els.get('workName').value=name;ru
 const today=run('todayKey()'),yesterday=run('shift(todayKey(),-1)'),tomorrow=run('shift(todayKey(),1)');
 clickDate(today);assert(els.get('editor').open);assert.equal(run('mode'),'new');assert.equal(els.get('workDate').value,today);
 fill('가슴');submit();assert.equal(run('entries.length'),1);assert(!els.get('editor').open);
-const id=run('entries[0].id');assert.equal(els.get('heroAdd').textContent,'오늘 운동 이어서 기록');
+const id=run('entries[0].id');assert(!els.has('heroAdd')&&!els.has('heroHistory'));
 clickDate(today);assert.equal(run('mode'),'edit');assert.equal(run('draft.id'),id);assert.equal(els.get('workName').value,'가슴');
 run('draft.exercises.push({name:"랫 풀다운",groups:[{kg:35,reps:12,count:3}]})');submit();assert.equal(run('entries.length'),1);assert.equal(run('entries[0].exercises.length'),2);
-els.get('heroAdd').onclick();assert.equal(run('draft.id'),id);assert.equal(run('mode'),'edit');els.get('editor').close();
+clickDate(today);assert.equal(run('draft.id'),id);assert.equal(run('mode'),'edit');els.get('editor').close();
 assert(!els.get('dayBody').innerHTML.includes('data-do="new"'));
-clickDate(yesterday);assert.equal(run('mode'),'new');fill('하체','스쿼트');submit();assert.equal(run('entries.length'),2);
+clickDate(yesterday);assert.equal(run('mode'),'new');assert.equal(els.get('editorHistory').hidden,false);els.get('editorHistory').onclick();assert(els.get('historyDialog').open);assert(els.get('historyList').innerHTML.includes('복제로 교체'));els.get('historyDialog').close();fill('하체','스쿼트');submit();assert.equal(run('entries.length'),2);
 clickDate(yesterday);assert.equal(run('mode'),'edit');assert.equal(els.get('workDate').value,yesterday);const pastId=run('draft.id');els.get('workName').value='하체 수정';submit();assert.equal(run('diariesOn(shift(todayKey(),-1))[0].id'),pastId);
 clickDate(tomorrow);assert.equal(run('draft.status'),'plan');fill('예정 운동');submit();assert.equal(run('diariesOn(shift(todayKey(),1))[0].status'),'plan');
 clickDate(tomorrow);assert.equal(run('mode'),'edit');assert.equal(run('draft.status'),'plan');
@@ -40,3 +40,12 @@ assert.equal(run('new Set(entries.map(x=>x.date)).size'),run('entries.length'));
 run('save([...entries,{id:"plan-conflict",date:todayKey(),name:"예정",status:"plan",note:"",exercises:[{name:"벤치프레스",sets:[{kg:10,reps:1}]}]}])');
 assert.equal(run('mergeCandidate(diariesOn(todayKey()))'),null);const mixed=store.get('calendar-lift-v1');run('openLegacyMerge(todayKey())');assert.equal(store.get('calendar-lift-v1'),mixed);
 console.log('PASS one-day diary: actual date clicks, new/edit old and today, same ID repeated save, future plan, collision protection, routine append, legacy confirmed merge preserving records and notes.');
+
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),css=fs.readFileSync(path.join(root,'app.css'),'utf8'),js=fs.readFileSync(path.join(root,'app.js'),'utf8');
+assert(!/heroAdd|heroHistory|hero-actions|hero-button|class="hero"/.test(html));
+assert(!/heroAdd|heroHistory|historyContext|data-do="history"/.test(js));
+assert(!/\.hero(?:-actions|-button)?\b/.test(css));
+assert(html.indexOf('class="card calendar"')<html.indexOf('id="notice"'));
+assert(html.indexOf('class="legend"')<html.indexOf('class="analysis-actions"'));
+assert(html.includes('id="editorHistory"'));
+console.log('PASS calendar-first: no header buttons, dead CSS/JS or main history action; editor history remains; legend precedes feedback and analysis.');

@@ -22,7 +22,7 @@ assert.equal(first.run('getById(entries[0].id).id'),first.run('entries[0].id'));
 first.run('setDate(entries[0].date)');
 let card=first.els.get('dayBody').innerHTML;
 assert(card.includes('data-do="edit"')&&card.includes('data-do="delete"')&&card.includes('완료')&&!card.includes('예시'));
-first.run('openProgress();openStats();openHistory("today")');
+first.run('openProgress();openStats();openHistory()');
 for(const id of ['progressList','statsCards','historyList'])assert(!first.els.get(id).innerHTML.includes('테스트 기록')&&!first.els.get(id).innerHTML.includes('예시'));
 assert(first.els.get('progressList').innerHTML.includes('벤치프레스'));
 assert(first.els.get('statsCards').innerHTML.includes('들어 올린 총 무게'));
@@ -41,7 +41,7 @@ assert(html.includes('aria-labelledby="dayLabel"')&&html.includes('id="dayLabel"
 assert(!contents['app.js'].includes("$('dayLabel').scrollIntoView"));
 first.run('setDate(todayKey())');
 assert(first.els.get('dayBody').innerHTML.includes('data-do="new"'));
-assert(first.els.get('dayBody').innerHTML.includes('data-do="history"'));
+assert(!first.els.get('dayBody').innerHTML.includes('data-do="history"'));
 first.run('setDate(shift(todayKey(),1))');
 assert(first.els.get('dayBody').innerHTML.includes('data-do="plan"'));
 assert(!first.els.get('dayBody').innerHTML.includes('data-do="new"'));
