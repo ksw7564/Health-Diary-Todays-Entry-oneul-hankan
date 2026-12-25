@@ -173,7 +173,7 @@ const fmt=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'l
 const num=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let entries=[], selected=todayKey(), month=selected.slice(0,7), mode, draft, sourceHint, comparisonSource=null, historyContext='today';
-let storageReadable=true,customExercises=[];
+let storageReadable=true,customExercises=[],mergeIds=[];
 function notice(s,bad=false){const el=$('notice');el.textContent=s;el.hidden=!s;el.classList.toggle('bad',bad)}
 try{const saved=localStorage.getItem(key);if(saved){entries=parseBackup(saved);customExercises=ExerciseSearch.cleanCustoms(JSON.parse(saved).customExercises??[])}}catch{storageReadable=false;notice('저장된 기록 또는 운동 사전을 읽지 못했어요. 백업 파일이 있다면 복원할 수 있어요.',true)}
 function save(list,custom=customExercises){
@@ -186,16 +186,16 @@ const getById=id=>entries.find(x=>x.id===id);
 const TEST_SEED_ENABLED=true;
 const seedMigrationKey='calendar-lift-seeded-v13-1';
 function migrationEntries(records,fixtures){
-  const next=records.slice();
-  const signature=x=>JSON.stringify([x.date,x.name,x.status,x.exercises]);
-  const signatures=new Set(next.map(signature)),ids=new Set(next.map(x=>x.id));
+  const next=records.slice(),occupied=new Set(records.map(x=>x.date)),ids=new Set(records.map(x=>x.id)),byDate=new Map();
   for(const fixture of fixtures){
     const id='seed-workout-v131-'+fixture.id.replace(/^sample-/,'');
+    if(occupied.has(fixture.date)||ids.has(id))continue; // never add a second diary to an already occupied date
     const entry=clean({...fixture,id,note:'',name:fixture.name.replace(/ 예시$/,'')});
-    // Ignore an identical existing record and never overwrite a saved ID.
-    if(!ids.has(id)&&!signatures.has(signature(entry))){next.push(entry);ids.add(id);signatures.add(signature(entry));}
+    const prior=byDate.get(entry.date);
+    byDate.set(entry.date,prior?clean({...prior,name:prior.name+' · '+entry.name,exercises:[...prior.exercises,...entry.exercises]}):entry);
+    ids.add(id);
   }
-  return next;
+  return next.concat([...byDate.values()]);
 }
 function migrateTestSeed(){
   if(!TEST_SEED_ENABLED||!storageReadable)return;
@@ -209,6 +209,37 @@ function migrateTestSeed(){
 }
 const pastDone=()=>entries.filter(x=>x.status==='done'&&x.date<=todayKey()).slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
 function setDate(s,moveMonth=true){selected=s;if(moveMonth)month=s.slice(0,7);render()}
+// One calendar date corresponds to one diary. Old duplicates are never silently deleted.
+const diariesOn=date=>entries.filter(x=>x.date===date);
+function mergeCandidate(items){
+  if(items.length<2||new Set(items.map(x=>x.status)).size!==1)return null;
+  const refs=[...new Map(items.filter(x=>x.reference).map(x=>[JSON.stringify(x.reference),x.reference])).values()];
+  if(refs.length>1)return null; // a single diary cannot preserve two different original snapshots
+  try{return clean({...items[0],name:[...new Set(items.map(x=>x.name))].join(' · '),
+    note:items.filter(x=>x.note.trim()).map(x=>x.name+': '+x.note).join('\n'),
+    exercises:items.flatMap(x=>x.exercises.map(cloneExercise)),reference:refs[0]??null});}catch{return null;}
+}
+function openDateWorkout(date,{startToday=false}={}){
+  if(!dateValid(date))return;
+  setDate(date);
+  const items=diariesOn(date);
+  if(items.length>1){
+    notice('이전 버전의 일지가 여러 개 있어요. 기존 기록을 확인하고 가능한 경우 한 일지로 통합하세요.',true);
+    $('dayBody').scrollIntoView({block:'nearest'});return;
+  }
+  if(items.length===1){
+    const item=items[0];
+    openEditor(startToday&&date===todayKey()&&item.status==='plan'?'start':'edit',item,date);
+  }else openEditor(date>todayKey()?'plan':'new',null,date);
+}
+function openLegacyMerge(date){
+  const items=diariesOn(date),candidate=mergeCandidate(items);
+  if(!candidate){notice('서로 다른 상태·복제 원본 또는 입력 한도 때문에 자동 통합할 수 없어요. 백업 후 기존 내용을 확인해 주세요.',true);return;}
+  if(!confirm('기존 '+items.length+'개 일지의 종목과 메모를 한 일지로 모을까요? 운동 저장을 누르기 전에는 기존 기록이 유지돼요.'))return;
+  openEditor('edit',candidate,date);mergeIds=items.map(x=>x.id);
+  $('workDate').readOnly=true;$('editorTitle').textContent='운동 일지 통합';
+  $('copiedHint').textContent='기존 일지를 한 건으로 합쳐요. 종목과 메모를 확인한 뒤 저장하세요.';$('copiedHint').hidden=false;
+}
 // Calendar state is derived from the records, not stored as an independent badge.
 function calendarStates(records){
   const states=new Map();
@@ -256,11 +287,13 @@ function render(){
   $('dates').innerHTML=dates.join('');
   $('prev').disabled=month==='1900-01';$('next').disabled=month==='2199-12';
   $('dayLabel').textContent=fmt.format(dateObj(selected));
-  const items=allEntries().filter(x=>x.date===selected);
+  const items=diariesOn(selected);
   const prior=pastDone().find(x=>x.date<now);
   const isFuture=selected>now;
-  const dayActions='<div class="day-actions">'+(isFuture?'':'<button class="primary" data-do="new">+ 운동 기록</button>')+(selected>=now?'<button class="quiet" data-do="plan">+ 일정 잡기</button>':'')+(selected===now?'<button class="quiet" data-do="history">지난 운동 불러오기</button>':'')+'</div>';
-  $('dayBody').innerHTML=(items.length?items.map(card).join(''):'<div class="empty"><h3>'+ (isFuture?'예정된 운동이 없어요':'아직 운동 기록이 없어요')+'</h3><p>'+ (isFuture?'이 날짜에 할 운동을 미리 잡아둘 수 있어요.':'새로 기록하거나 달력에서 지난 운동을 열어보세요.')+'</p></div>')+dayActions+(prior&&(selected===now||!items.length)?'<button class="recent" data-do="jump" data-id="'+esc(prior.id)+'">최근 ' + '운동 보기: '+esc(prior.name)+'</button>':'');
+  $('heroAdd').textContent=diariesOn(now).length?'오늘 운동 이어서 기록':'+ 오늘 운동 기록';
+  const legacy=items.length>1?'<p class="editor-hint">이전 버전의 중복 일지입니다. 새 일지는 추가할 수 없어요.</p>'+(mergeCandidate(items)?'<button class="primary" data-do="merge">한 일지로 합치기</button>':'<p class="editor-hint">자동 통합이 어려워 기존 기록을 보존했어요. 백업 후 각 일지를 확인하세요.</p>'):'';
+  const dayActions='<div class="day-actions">'+(!items.length&&!isFuture?'<button class="primary" data-do="new">+ 운동 기록</button>':'')+(!items.length&&selected>=now?'<button class="quiet" data-do="plan">+ 일정 잡기</button>':'')+(selected===now?'<button class="quiet" data-do="history">지난 운동 불러오기</button>':'')+'</div>';
+  $('dayBody').innerHTML=legacy+(items.length?items.map(card).join(''):'<div class="empty"><h3>'+ (isFuture?'예정된 운동이 없어요':'아직 운동 기록이 없어요')+'</h3><p>'+ (isFuture?'이 날짜에 할 운동을 미리 잡아둘 수 있어요.':'새로 기록하거나 달력에서 지난 운동을 열어보세요.')+'</p></div>')+dayActions+(prior&&(selected===now||!items.length)?'<button class="recent" data-do="jump" data-id="'+esc(prior.id)+'">최근 ' + '운동 보기: '+esc(prior.name)+'</button>':'');
 }
 function btn(action,id,label,klass='quiet'){
   return '<button class="'+klass+'" data-do="'+action+'" data-id="'+esc(id)+'">'+label+'</button>';
@@ -298,7 +331,7 @@ function jumpMonth(delta){
 }
 const blankEx=()=>({name:'',sets:[{kg:'',reps:''}]});
 function openEditor(action,item,date=selected){
-  mode=action;sourceHint='';comparisonSource=action==='repeat'?referenceSnapshot(item):((action==='edit'||action==='start')&&item?.reference?referenceSnapshot(item.reference):null);
+  mergeIds=[];mode=action;sourceHint='';comparisonSource=action==='repeat'?referenceSnapshot(item):((action==='edit'||action==='start')&&item?.reference?referenceSnapshot(item.reference):null);
   if(action==='repeat'||action==='start'){
     draft=repeat(item,todayKey());
     if(action==='start'){draft.id=item.id;draft.note=item.note}
@@ -315,12 +348,32 @@ function openEditor(action,item,date=selected){
   $('copiedHint').textContent=sourceHint;$('copiedHint').hidden=!sourceHint;
   $('editorHistory').hidden=!['new','repeat','plan'].includes(action);
   $('routineSearchHint').hidden=$('editorHistory').hidden;hideRoutineSuggestions();
-  $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
+  $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').readOnly=false;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
   $('workNote').value=draft.note;$('formError').hidden=true;
   draft.exercises=draft.exercises.map(toDraftExercise);
   renderEditor();$('editor').showModal();
 }
 const normalizeName=s=>canonicalExerciseName(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const diaryExerciseKey=e=>isCardio(e)?'cardio:'+e.cardio.id:'weight:'+normalizeName(e.name);
+function repeatIntoToday(source,action='repeat'){
+  const date=todayKey(),items=diariesOn(date);
+  if(!items.length){openEditor(action,source,date);return;}
+  if(items.length!==1){openDateWorkout(date);return;}
+  const existing=items[0];
+  if(existing.id===source.id){openDateWorkout(date,{startToday:action==='start'});return;}
+  // If today already has a diary, do not create another or replace its rows.
+  // A plan on a different date stays on that date; only its missing exercises can be copied.
+  const keys=new Set(existing.exercises.map(diaryExerciseKey)),extra=[];
+  for(const e of source.exercises){const k=diaryExerciseKey(e);if(!keys.has(k)){keys.add(k);extra.push(e);}}
+  if(!extra.length){openDateWorkout(date,{startToday:true});notice('오늘 일지에 같은 종목이 이미 있어요. 기존 기록을 수정하세요.');return;}
+  if(existing.exercises.length+extra.length>30){openDateWorkout(date,{startToday:true});notice('한 일지는 최대 30종목까지 기록할 수 있어요.',true);return;}
+  if(!confirm('오늘 일지를 유지한 채 아직 없는 종목 '+extra.length+'개를 추가할까요? 기존 종목의 무게와 횟수는 바뀌지 않아요.'))return;
+  openDateWorkout(date,{startToday:true});
+  draft.exercises.push(...extra.map(toDraftExercise));
+  if(!comparisonSource)comparisonSource=referenceSnapshot(source);
+  $('copiedHint').textContent='기존 일지에 지난 운동의 새 종목을 추가했어요. 기존 기록은 유지돼요.';$('copiedHint').hidden=false;
+  renderEditor();
+}
 function referenceRows(ex,date,id,source,example=false){
   const name=normalizeName(ex.name);if(!name)return [];
   const match=x=>x.exercises.find(e=>isCardio(ex)?isCardio(e)&&e.cardio.id===ex.cardio.id:!isCardio(e)&&normalizeName(e.name)===name);
@@ -612,9 +665,17 @@ $('workoutForm').onsubmit=e=>{
   try{
     const w=clean({...draft,reference:referenceSnapshot(comparisonSource),name:$('workName').value,date:$('workDate').value,note:$('workNote').value,exercises:draft.exercises.map(serializeDraftExercise)});
     if(w.status==='done'&&w.date>todayKey())throw new Error('future completed');
+    const previous=getById(w.id),removeIds=new Set([w.id,...mergeIds]);
+    if(mergeIds.length&&(!previous||w.date!==previous.date||mergeIds.some(id=>getById(id)?.date!==w.date))){
+      err.textContent='통합할 날짜 또는 일지가 변경됐어요. 다시 열어 주세요.';err.hidden=false;return;
+    }
+    // Do not admit any new date collision. Only editing an unchanged legacy duplicate is allowed.
+    if(entries.some(x=>x.date===w.date&&!removeIds.has(x.id))&&(mergeIds.length||previous?.date!==w.date)){
+      err.textContent='이 날짜에는 이미 운동 일지가 있어요. 날짜를 바꾸거나 달력에서 기존 일지를 수정하세요.';err.hidden=false;return;
+    }
     const firstFilled=w.status==='done'&&!allEntries().some(x=>x.status==='done'&&x.date===w.date);
-    try{save([...entries.filter(x=>x.id!==w.id),w])}catch{err.textContent='이 브라우저에 저장하지 못했어요. 저장 공간이나 브라우저 설정을 확인해 주세요.';err.hidden=false;return}
-    $('editor').close();setDate(w.date);notice(w.status==='plan'?'운동 일정을 저장했어요.':firstFilled?'한 칸을 채웠어요! 운동 기록을 저장했어요.':'운동 기록을 저장했어요.');
+    try{save([...entries.filter(x=>!removeIds.has(x.id)),w])}catch{err.textContent='이 브라우저에 저장하지 못했어요. 저장 공간이나 브라우저 설정을 확인해 주세요.';err.hidden=false;return}
+    mergeIds=[];$('editor').close();setDate(w.date);notice(w.status==='plan'?'운동 일정을 저장했어요.':firstFilled?'한 칸을 채웠어요! 운동 기록을 저장했어요.':'운동 기록을 저장했어요.');
     if(firstFilled){
       const cell=$('dates').querySelector('[aria-pressed="true"]');
       if(cell){cell.classList.add('newly-filled');cell.scrollIntoView({block:'nearest'});}
@@ -622,10 +683,10 @@ $('workoutForm').onsubmit=e=>{
     }else $('dayBody').scrollIntoView({block:'nearest'});
   }catch{err.textContent='오늘의 한칸, 날짜와 운동 기록을 확인해 주세요. 웨이트 중량·횟수·세트 또는 유산소 시간·필수 거리를 입력하고, 종목을 변경했다면 검색 결과에서 선택하세요.';err.hidden=false}
 };
-$('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled){setDate(t.dataset.date);$('dates').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});if(matchMedia('(max-width:740px)').matches)$('dayBody').scrollIntoView({block:'nearest'});}};
+$('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled)openDateWorkout(t.dataset.date);};
 $('prev').onclick=()=>jumpMonth(-1);$('next').onclick=()=>jumpMonth(1);
 $('today').onclick=()=>setDate(todayKey());
-$('heroAdd').onclick=()=>openEditor('new',null,todayKey());
+$('heroAdd').onclick=()=>openDateWorkout(todayKey(),{startToday:true});
 $('heroHistory').onclick=()=>openHistory('today');
 $('editorHistory').onclick=()=>openHistory('editor');
 let historyLimit=5;
@@ -718,19 +779,21 @@ $('historyList').onclick=e=>{
   const t=e.target.closest('[data-history]');if(!t)return;
   const source=getById(t.dataset.history);if(!source||source.status!=='done')return;
   $('historyDialog').close();
-  if(historyContext==='today')openEditor('repeat',source);
+  if(historyContext==='today')repeatIntoToday(source);
   else applyHistoryToDraft(source);
 };
 $('dayBody').onclick=e=>{
   const t=e.target.closest('[data-do]');if(!t)return;
   const {do:action,id}=t.dataset,x=getById(id);
   if(action==='progress'&&x&&x.status==='done')openProgress(t.dataset.progressKey,null,x.date);
-  else if(action==='new'||action==='plan')openEditor(action,null);
+  else if(action==='merge')openLegacyMerge(selected);
+  else if(action==='new'||action==='plan'){if(diariesOn(selected).length)openDateWorkout(selected);else openEditor(action,null);}
   else if(action==='history')openHistory('today');
   else if(action==='jump'&&x){setDate(x.date);$('dayBody').scrollIntoView({block:'nearest'})}
   else if(action==='delete'&&x&&confirm('‘'+x.name+'’ 기록을 삭제할까요?')){
     try{save(entries.filter(z=>z.id!==x.id));render();notice('기록을 삭제했어요.')}catch{notice('기록을 삭제하지 못했어요.',true)}
-  }else if(x&&['repeat','start','edit'].includes(action))openEditor(action,x);
+  }else if(x&&action==='edit')openEditor(action,x);
+  else if(x&&['repeat','start'].includes(action))repeatIntoToday(x,action);
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-close]');if(t)$(t.dataset.close).close()});
 $('backup').onclick=()=>{$('backupError').hidden=true;$('backupDialog').showModal()};

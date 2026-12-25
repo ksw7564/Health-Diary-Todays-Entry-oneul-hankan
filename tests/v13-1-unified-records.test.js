@@ -10,12 +10,14 @@ function boot(storage){
  return {run:s=>vm.runInContext(s,ctx),els};
 }
 const empty=new Map(),first=boot(empty);
-assert.equal(first.run('entries.length'),9);
+assert.equal(first.run('entries.length'),7);
+assert.equal(first.run('new Set(entries.map(x=>x.date)).size'),7);
+assert.equal(first.run('entries.reduce((n,x)=>n+x.exercises.length,0)'),first.run('samples.reduce((n,x)=>n+x.exercises.length,0)'));
 assert.equal(first.run('entries.every(x=>!x.sample&&x.status==="done")'),true);
 assert.equal(empty.get(seedKey),'yes');
 assert.equal(JSON.parse(empty.get(key)).version,2);
 assert.equal(first.run('allEntries()===entries&&statsRecords()===entries&&progressRecords()===entries'),true);
-assert.equal(first.run('pastDone().length'),9);
+assert.equal(first.run('pastDone().length'),7);
 assert.equal(first.run('getById(entries[0].id).id'),first.run('entries[0].id'));
 first.run('setDate(entries[0].date)');
 let card=first.els.get('dayBody').innerHTML;
@@ -24,15 +26,15 @@ first.run('openProgress();openStats();openHistory("today")');
 for(const id of ['progressList','statsCards','historyList'])assert(!first.els.get(id).innerHTML.includes('테스트 기록')&&!first.els.get(id).innerHTML.includes('예시'));
 assert(first.els.get('progressList').innerHTML.includes('벤치프레스'));
 assert(first.els.get('statsCards').innerHTML.includes('들어 올린 총 무게'));
-const before=empty.get(key);const second=boot(empty);assert.equal(second.run('entries.length'),9);assert.equal(empty.get(key),before);
-second.run('save(entries.slice(1))');const third=boot(empty);assert.equal(third.run('entries.length'),8);
+const before=empty.get(key);const second=boot(empty);assert.equal(second.run('entries.length'),7);assert.equal(empty.get(key),before);
+second.run('save(entries.slice(1))');const third=boot(empty);assert.equal(third.run('entries.length'),6);
 third.run('save([])');assert.equal(boot(empty).run('entries.length'),0);
 const existing=JSON.parse(before);existing.entries=[{...existing.entries[0],id:'existing-actual',note:'개인 메모'}];
-const storage=new Map([[key,JSON.stringify(existing)]]);const merged=boot(storage);assert.equal(merged.run('entries.length'),9);assert.equal(merged.run('getById("existing-actual").note'),'개인 메모');
-assert.equal(merged.run('migrationEntries(entries,samples).length'),9);
+const storage=new Map([[key,JSON.stringify(existing)]]);const merged=boot(storage);assert.equal(merged.run('entries.length'),7);assert.equal(merged.run('getById("existing-actual").note'),'개인 메모');
+assert.equal(merged.run('migrationEntries(entries,samples).length'),7);
 const old=new Map([[key,'broken']]);const broken=boot(old);assert.equal(old.get(key),'broken');assert(!old.has(seedKey));assert.equal(broken.run('entries.length'),0);
 const html=fs.readFileSync(path.join(base,'index.html'),'utf8');for(const id of ['toggleSamples','historyExamples','progressSources','statsSource','statsDemoNote'])assert(!html.includes('id="'+id+'"'));
-assert.equal(merged.run('parseBackup(JSON.stringify(backupPayload(entries,customExercises))).length'),9);
+assert.equal(merged.run('parseBackup(JSON.stringify(backupPayload(entries,customExercises))).length'),7);
 // The selected calendar cell already displays the date; the day region retains its accessible name.
 assert(!html.includes('class="day-head"')&&!html.includes('id="todayBadge"')&&!html.includes('선택한 날짜'));
 assert(html.includes('aria-labelledby="dayLabel"')&&html.includes('id="dayLabel" class="visually-hidden"'));

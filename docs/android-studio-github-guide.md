@@ -92,7 +92,7 @@ UI 실행만 할 때는 필요하지 않습니다. Android Studio Terminal을 �
 | Android Gradle plugin requires Java 17 | Gradle JDK를 JDK 17로 변경하고 다시 Sync |
 | 디렉터리 ../dist 누락 또는 app.js 읽기 오류 | ZIP 전체를 압축 해제하고 android 옆에 dist가 그대로 존재하는지 확인 |
 | No Devices / 기기 없음 | Device Manager에서 기기를 생성·부팅하거나 USB 디버깅을 허용한 휴대폰 연결 |
-| 에뮬레이터가 실행되지 않음 | 가상화 지원 및 Android Emulator 설치 상태를 확인하거나 실제 휴대폰으로 테스트 |
+| 에뮬레이터가 실행되지 않음 | Device Manager의 Windows Hypervisor Platform 경고를 확인하고 가상화 설정 및 Android Emulator 설치 상태를 점검하거나 실제 휴대폰으로 테스트 |
 | Gradle 다운로드 또는 동기화 실패 | 인터넷과 첫 오류 문구를 확인. 다른 버전으로 임의 변경하기 전에 Build 창의 오류를 확인 |
 | 앱이 실행되지만 빈 흰 화면 / 종료됨 | Android Studio Logcat과 실제 기종·Android 버전, 오류 문구를 기록해 개발자에게 전달 |
 
@@ -113,9 +113,9 @@ Gradle debug APK 빌드 및 패키지 자산 자동 검증은 완료했습니다
 
 1. GitHub에서 [최신 ZIP](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/archive/refs/heads/main.zip)을 다운로드하여 별도 폴더에 풉니다.
 2. 기존 수정한 파일과 운동 기록을 백업합니다.
-3. **2026-12-25 날짜 헤더 수정만 적용하는 경우:** 새 ZIP의 `dist/index.html`, `dist/app.css`, `dist/app.js` 세 파일을 현재 개발 프로젝트의 같은 위치에 복사합니다. 다른 코드 변경이 포함된 이후 버전은 파일 전체를 검토하거나 최신 프로젝트를 열어 사용합니다.
+3. **2026-12-25 날짜 헤더 및 1일 1일지 수정 적용:** 새 ZIP의 `dist/index.html`, `dist/app.css`, `dist/app.js` 세 파일을 현재 개발 프로젝트의 같은 위치에 복사합니다. 다른 코드 변경이 포함된 이후 버전은 파일 전체를 검토하거나 최신 프로젝트를 열어 사용합니다.
 4. 기존 Android Studio에서 Run ▶ 을 누릅니다. Gradle이 공통 웹 자산을 다시 패키징합니다.
-5. 달력에서 날짜를 선택하면 중복된 날짜 제목·오늘 배지 없이 해당 날짜 운동 내역과 기록 버튼이 표시되는지 확인합니다.
+5. 오늘 또는 과거 날짜를 직접 선택하면 기존 일지가 수정 화면으로 열리는지 확인합니다. 기록이 없는 날짜는 신규/예정 화면으로 열립니다. 같은 날짜 일지를 저장한 뒤 다시 선택하여 종목을 추가해도 한 건으로 유지되는지 확인합니다. 입력을 닫으면 날짜별 상세가 보이며 중복 날짜 제목은 없습니다.
 
 최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. Android Studio 개발 앱과 별도입니다.
 
