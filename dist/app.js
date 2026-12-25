@@ -255,7 +255,7 @@ function render(){
   });
   $('dates').innerHTML=dates.join('');
   $('prev').disabled=month==='1900-01';$('next').disabled=month==='2199-12';
-  $('dayLabel').textContent=fmt.format(dateObj(selected));$('todayBadge').hidden=selected!==now;
+  $('dayLabel').textContent=fmt.format(dateObj(selected));
   const items=allEntries().filter(x=>x.date===selected);
   const prior=pastDone().find(x=>x.date<now);
   const isFuture=selected>now;
@@ -618,11 +618,11 @@ $('workoutForm').onsubmit=e=>{
     if(firstFilled){
       const cell=$('dates').querySelector('[aria-pressed="true"]');
       if(cell){cell.classList.add('newly-filled');cell.scrollIntoView({block:'nearest'});}
-      else $('dayLabel').scrollIntoView({block:'nearest'});
-    }else $('dayLabel').scrollIntoView({block:'nearest'});
+      else $('dayBody').scrollIntoView({block:'nearest'});
+    }else $('dayBody').scrollIntoView({block:'nearest'});
   }catch{err.textContent='오늘의 한칸, 날짜와 운동 기록을 확인해 주세요. 웨이트 중량·횟수·세트 또는 유산소 시간·필수 거리를 입력하고, 종목을 변경했다면 검색 결과에서 선택하세요.';err.hidden=false}
 };
-$('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled){setDate(t.dataset.date);$('dates').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});if(matchMedia('(max-width:740px)').matches)$('dayLabel').scrollIntoView({block:'nearest'});}};
+$('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled){setDate(t.dataset.date);$('dates').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});if(matchMedia('(max-width:740px)').matches)$('dayBody').scrollIntoView({block:'nearest'});}};
 $('prev').onclick=()=>jumpMonth(-1);$('next').onclick=()=>jumpMonth(1);
 $('today').onclick=()=>setDate(todayKey());
 $('heroAdd').onclick=()=>openEditor('new',null,todayKey());
@@ -727,7 +727,7 @@ $('dayBody').onclick=e=>{
   if(action==='progress'&&x&&x.status==='done')openProgress(t.dataset.progressKey,null,x.date);
   else if(action==='new'||action==='plan')openEditor(action,null);
   else if(action==='history')openHistory('today');
-  else if(action==='jump'&&x){setDate(x.date);$('dayLabel').scrollIntoView({block:'nearest'})}
+  else if(action==='jump'&&x){setDate(x.date);$('dayBody').scrollIntoView({block:'nearest'})}
   else if(action==='delete'&&x&&confirm('‘'+x.name+'’ 기록을 삭제할까요?')){
     try{save(entries.filter(z=>z.id!==x.id));render();notice('기록을 삭제했어요.')}catch{notice('기록을 삭제하지 못했어요.',true)}
   }else if(x&&['repeat','start','edit'].includes(action))openEditor(action,x);
@@ -921,7 +921,7 @@ $('progressDetail').onclick=e=>{
   if(target.closest('[data-progress-back]')){showProgressPicker(true);return;}
   const metric=target.closest('[data-progress-metric]');if(metric){progressMetric=metric.dataset.progressMetric;renderProgressDetail();return;}
   const point=target.closest('[data-progress-date]');if(point){progressDate=point.dataset.progressDate;renderProgressDetail();return;}
-  const jump=target.closest('[data-progress-jump]');if(jump){$('progressDialog').close();setDate(jump.dataset.progressJump);$('dayLabel').scrollIntoView({block:'nearest'});}
+  const jump=target.closest('[data-progress-jump]');if(jump){$('progressDialog').close();setDate(jump.dataset.progressJump);$('dayBody').scrollIntoView({block:'nearest'});}
 };
 $('progressDetail').onchange=e=>{
   if(e.target.id==='progressRange'){progressRange=e.target.value;renderProgressDetail();}

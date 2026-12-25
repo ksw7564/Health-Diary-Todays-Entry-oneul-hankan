@@ -2,7 +2,9 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('p
 const base=process.argv[2]||'dist';let els=new Map(),saved=null,writes=0;
 const fake=id=>({id,value:'',checked:true,hidden:false,disabled:false,innerHTML:'',textContent:'',classList:{toggle(){},add(){}},setAttribute(){},addEventListener(t,fn){this['on'+t]=fn},querySelector(){return null},querySelectorAll(){return []},showModal(){},close(){},scrollIntoView(){},focus(){}});
 const document={getElementById(id){if(!els.has(id))els.set(id,fake(id));return els.get(id)},addEventListener(){}};
-const ctx=vm.createContext({document,localStorage:{getItem(k){return k==='calendar-lift-seeded-v13-1'?'yes':k==='calendar-lift-v1'?saved:null},setItem(k,v){writes++;if(k==='calendar-lift-v1')saved=v}},console,Date,Intl,JSON,Array,Set,Map,Math,Number,String,Boolean,globalThis:{},confirm:()=>true});
+// Fixed clock: the future fixture must stay future regardless of the day the test runs.
+class TestDate extends Date { constructor(...args){super(...(args.length?args:[2026,11,24,12]));} static now(){return new TestDate().getTime();} }
+const ctx=vm.createContext({document,localStorage:{getItem(k){return k==='calendar-lift-seeded-v13-1'?'yes':k==='calendar-lift-v1'?saved:null},setItem(k,v){writes++;if(k==='calendar-lift-v1')saved=v}},console,Date:TestDate,Intl,JSON,Array,Set,Map,Math,Number,String,Boolean,globalThis:{},confirm:()=>true});
 for(const file of ['catalog.js','exercise-search.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
 const run=s=>vm.runInContext(s,ctx),json=s=>JSON.parse(JSON.stringify(run(s)));
 run(`

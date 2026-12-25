@@ -33,4 +33,16 @@ assert.equal(merged.run('migrationEntries(entries,samples).length'),9);
 const old=new Map([[key,'broken']]);const broken=boot(old);assert.equal(old.get(key),'broken');assert(!old.has(seedKey));assert.equal(broken.run('entries.length'),0);
 const html=fs.readFileSync(path.join(base,'index.html'),'utf8');for(const id of ['toggleSamples','historyExamples','progressSources','statsSource','statsDemoNote'])assert(!html.includes('id="'+id+'"'));
 assert.equal(merged.run('parseBackup(JSON.stringify(backupPayload(entries,customExercises))).length'),9);
+// The selected calendar cell already displays the date; the day region retains its accessible name.
+assert(!html.includes('class="day-head"')&&!html.includes('id="todayBadge"')&&!html.includes('선택한 날짜'));
+assert(html.includes('aria-labelledby="dayLabel"')&&html.includes('id="dayLabel" class="visually-hidden"'));
+assert(!contents['app.js'].includes("$('dayLabel').scrollIntoView"));
+first.run('setDate(todayKey())');
+assert(first.els.get('dayBody').innerHTML.includes('data-do="new"'));
+assert(first.els.get('dayBody').innerHTML.includes('data-do="history"'));
+first.run('setDate(shift(todayKey(),1))');
+assert(first.els.get('dayBody').innerHTML.includes('data-do="plan"'));
+assert(!first.els.get('dayBody').innerHTML.includes('data-do="new"'));
+assert(first.els.get('dayLabel').textContent);
+
 console.log('PASS one-time seed migration, ordinary completed/editable records, no duplicate, retained user note, persistence, deletion no reseed, malformed backup preserved, unified lists/analytics, v2 backup.');
