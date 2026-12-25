@@ -107,6 +107,18 @@ Build 창은 **View → Tool Windows → Build**, Logcat은 **View → Tool Wind
 
 Gradle debug APK 빌드 및 패키지 자산 자동 검증은 완료했습니다. 실제 Windows Android Studio 화면과 개인 휴대폰/에뮬레이터 실행은 사용자 환경에서 확인해야 합니다. 앱 데이터는 GitHub에 자동으로 올라가지 않습니다. ZIP은 소스 스냅샷이므로 이후 새 코드가 필요하면 최신 ZIP을 다시 받아 별도 폴더에 풉니다. 기존 수정 파일과 운동 기록은 먼저 백업하세요.
 
+## 9. 기존 프로젝트에 최신 UI 반영 (2026-12-25)
+
+이미 Android Studio에서 앱을 실행했다면 SDK/JDK나 가상 기기를 다시 설정할 필요가 없습니다.
+
+1. GitHub에서 [최신 ZIP](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/archive/refs/heads/main.zip)을 다운로드하여 별도 폴더에 풉니다.
+2. 기존 수정한 파일과 운동 기록을 백업합니다.
+3. **2026-12-25 날짜 헤더 수정만 적용하는 경우:** 새 ZIP의 `dist/index.html`, `dist/app.css`, `dist/app.js` 세 파일을 현재 개발 프로젝트의 같은 위치에 복사합니다. 다른 코드 변경이 포함된 이후 버전은 파일 전체를 검토하거나 최신 프로젝트를 열어 사용합니다.
+4. 기존 Android Studio에서 Run ▶ 을 누릅니다. Gradle이 공통 웹 자산을 다시 패키징합니다.
+5. 달력에서 날짜를 선택하면 중복된 날짜 제목·오늘 배지 없이 해당 날짜 운동 내역과 기록 버튼이 표시되는지 확인합니다.
+
+최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. Android Studio 개발 앱과 별도입니다.
+
 ## 공식 참고 자료
 
 - [Android Studio 앱 빌드 및 실행](https://developer.android.com/studio/run)
