@@ -45,7 +45,7 @@
 - 3-3 성취형 달력: 초기 구현·PC 검증 완료, 사용 피드백 및 월 목표 선택 검토.
 - 앱 소개 강점: 운동한 날마다 한 칸을 채워 쌓이는 기록을 한눈에 확인한다.
 
-[개발일기](development-journal.md) · [최신 화면 설계 PPT](oneul-hankan-screen-spec-v11.1.pptx)
+[개발일기](development-journal.md) · [최신 통합 화면 설계서 (39장)](oneul-hankan-screen-spec.pptx)
 
 ## 수정 이력
 - v11: 완료, 예정, 예시를 서로 다른 달력 상태로 구분했다.

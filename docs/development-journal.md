@@ -259,7 +259,7 @@ const completed = new Set(
 
 **앱 소개 강점 추가.** “운동한 날마다 한 칸을 채우세요. 쌓여가는 운동 기록을 한눈에 보며 꾸준함의 성취를 느낄 수 있어요.” 단, 운동을 매일 해야 한다는 유도는 하지 않는다.
 
-**문서.** [v11 달력 기능 명세](v11-calendar-spec.md) 및 [v11 화면 설계 PPT (22장)](oneul-hankan-screen-spec-v11.pptx) 갱신. 기능 구현과 같은 커밋으로 보관한다.
+**문서.** [v11 달력 기능 명세](v11-calendar-spec.md) 및 [v11 화면 설계 PPT (22장)](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/oneul-hankan-screen-spec-v11.pptx) 갱신. 기능 구현과 같은 커밋으로 보관한다.
 
 ## 2026-12-24 | 3-3 후속 수정: 달력 상태를 완료·예정 두 가지로 (v11.1)
 
@@ -318,7 +318,7 @@ const states = calendarStates(visibleEntries);
 
 **요청.** 앱을 수정하기 전에 1번 성장 그래프·최고 기록을 어디에 어떤 UI로 추가할지 PPT로 확인하고 싶다고 했다.
 
-**시안.** [성장 기록 UI 시안 PPT (5장)](proposals/3-1-1-progress-ui-draft.pptx)를 작성했다. (1) 달력 밑 별도 ‘성장 기록’ 버튼과 이미 열린 날짜 상세의 종목명 바로가기, (2) 기록된 종목 검색 및 선택, (3) 최고 중량·최근 기록·기간별 날짜 그래프 및 선택 날짜의 세트, (4) 맨몸 횟수·유산소 시간/거리의 유형별 화면, (5) 개발 순서와 검증 기준. 기존 v11.1 색상과 구성에 맞춰 편집 가능한 도형으로 재구성했다. 숫자는 가상 기록이며 현재 앱에 추가된 기능이 아니다.
+**시안.** [성장 기록 UI 시안 PPT (5장)](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/proposals/3-1-1-progress-ui-draft.pptx)를 작성했다. (1) 달력 밑 별도 ‘성장 기록’ 버튼과 이미 열린 날짜 상세의 종목명 바로가기, (2) 기록된 종목 검색 및 선택, (3) 최고 중량·최근 기록·기간별 날짜 그래프 및 선택 날짜의 세트, (4) 맨몸 횟수·유산소 시간/거리의 유형별 화면, (5) 개발 순서와 검증 기준. 기존 v11.1 색상과 구성에 맞춰 편집 가능한 도형으로 재구성했다. 숫자는 가상 기록이며 현재 앱에 추가된 기능이 아니다.
 
 **검토할 결정.** 기본 운동 입력 버튼과 분리하여 입력 터치를 추가하지 않는 진입 방식, 최고 기록은 전체 저장 내역 기준으로 표시하고 그래프 기간 선택은 조회에만 영향, 웨이트와 맨몸 우선 구현 후 유산소 종목별 기준 검토. 이 단계에서 구현이나 배포는 하지 않으며 UI 승인 및 수정 의견을 기다린다.
 
@@ -351,7 +351,7 @@ for (const set of sets) {
 
 **검증.** 신규 자동 테스트 통과: 중복 날짜 및 세션, 최고 중량 동률과 전체/기간 분리, 맨몸 최대 횟수, 유산소 거리·시간·층수·횟수 및 미입력 제외, 검색·테스트/실제 분리, 날짜 상세 연결, 삭제·재계산·복원·빈 기록 및 조회 중 쓰기 없음. v10 및 v11 검색·복제·백업·달력 회귀 테스트 통과. 개발용 PC 브라우저에서 테스트 ‘벤치’ 검색, 4점 그래프(32.5→35→37.5→40kg), 12/12의 점을 선택하여 35kg×10회 확인 및 날짜 상세로 이동·재진입, 러닝머신 1.8/2.5/3km와 시간 전환, 별도 저장된 QA 기록 최고값과 기간 변경을 확인했다. 개발용 가상 기록일 뿐 사용자의 개인 기록을 읽거나 업로드하지 않았다. 실제 휴대폰 사용감은 검증 대기다.
 
-**문서와 배포.** v12 비공개 테스트 주소에 배포, GitHub 소스·테스트·[기능 명세](v12-progress-spec.md)·기존 누적 [화면 설계 PPT (27장)](oneul-hankan-screen-spec-v12.pptx) 반영. [원본 UI 시안](proposals/3-1-1-progress-ui-draft.pptx)은 별도 보존.
+**문서와 배포.** v12 비공개 테스트 주소에 배포, GitHub 소스·테스트·[기능 명세](v12-progress-spec.md)·기존 누적 [화면 설계 PPT (27장)](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/oneul-hankan-screen-spec-v12.pptx) 반영. [원본 UI 시안](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/proposals/3-1-1-progress-ui-draft.pptx)은 별도 보존.
 
 **남은 개발.** 3-1-2 운동량 통계, 3-1-3 달력 필터 및 3-2 터치 피로도 실제 측정·개선. 출시용 데이터 보호는 별도 체크리스트에서 관리한다.
 
@@ -394,7 +394,7 @@ for (const set of sets) {
 
 **요청.** 두 기능을 실제 앱에 적용하기 전 PPT UI 시안으로 먼저 확인한다.
 
-**시안.** [운동량 통계·달력 필터 UI 시안 (7장)](proposals/3-1-2-3-1-3-stats-filter-ui-draft.pptx). v12 색상·달력·기존 운동 입력을 유지한 편집 가능한 화면 재구성이며 가상 기록 수치를 사용한다.
+**시안.** [운동량 통계·달력 필터 UI 시안 (7장)](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/proposals/3-1-2-3-1-3-stats-filter-ui-draft.pptx). v12 색상·달력·기존 운동 입력을 유지한 편집 가능한 화면 재구성이며 가상 기록 수치를 사용한다.
 
 - **진입 위치:** 달력 아래 기존 성장 기록과 운동량 통계 버튼 나란히, 월 요약 아래 전체 운동 필터. 별도 하단 메뉴나 기록 단계 추가 없음.
 - **운동량 통계:** 독립 팝업 주간/월간 전환, 내 기록/테스트 기록 분리, 기간 앞뒤 이동. 주간 기본 월~일 기준, 월간은 해당 월 1~말일. 운동일, 웨이트 세트, 중량 볼륨, 유산소 시간 4개 카드와 세트/볼륨/유산소 시간 막대 그래프. 주간은 일자별, 월간은 월 내 주차별 집계. 미래 기간은 실패로 표시하지 않음.
@@ -405,7 +405,7 @@ for (const set of sets) {
 
 ## 2026-12-24 | 3-1-2·3-1-3 UI 시안 수정 (미구현)
 
-**피드백 및 반영.** [수정 UI 시안 (9장)](proposals/3-1-2-3-1-3-stats-filter-ui-draft-r2.pptx). 이전 7장 시안은 이력 자료로 보존한다.
+**피드백 및 반영.** [수정 UI 시안 (9장)](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/proposals/3-1-2-3-1-3-stats-filter-ui-draft-r2.pptx). 이전 7장 시안은 이력 자료로 보존한다.
 
 - 주간 기간 제목은 '12월 3주차'를 크게, '2026.12.14(월)–12.20(일)'는 작은 보조 정보로 표시한다. 월간 그래프도 '12월 1주차'처럼 월과 주차를 표시한다. 주간은 월~일 집계를 유지하고, 월 경계에서 주차 제목은 목요일이 속한 달의 달력 행 기준을 제안한다. 월간은 해당 월에 속한 날짜만 합산한다.
 - 세트·볼륨·유산소 시간 버튼을 각각 선택한 주간/월간 화면을 모두 제시한다. 요약 카드 4개는 유지하고 아래 막대그래프의 단위, 값, 막대 높이만 바뀐다. 웨이트 세트(개수), 중량 볼륨(kg × 횟수의 합), 유산소 시간(입력 시간 합, 분)을 구분하며 시간 미입력은 0으로 간주하지 않는다.
@@ -414,7 +414,7 @@ for (const set of sets) {
 
 ## 2026-12-24 | 사용자 친화적인 용어와 부위 중심 달력 (수정 시안, 미구현)
 
-**최신 시안.** [운동량 통계·부위 필터 UI 수정안 (9장)](proposals/3-1-2-3-1-3-stats-filter-ui-draft-r3.pptx). 앞선 시안은 변경 이력으로 보존한다.
+**최신 시안.** [운동량 통계·부위 필터 UI 수정안 (9장)](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/proposals/3-1-2-3-1-3-stats-filter-ui-draft-r3.pptx). 앞선 시안은 변경 이력으로 보존한다.
 
 - **두 웨이트 지표 유지:** 세트 수는 꾸준함과 수행량, 기록 중량 볼륨은 누적 들어 올린 무게에 따른 성취감, 성장 기록은 개별 종목별 중량 변화를 보여준다. 볼륨을 없애는 방안도 논의했지만 다른 운동이나 기구의 난이도를 비교하지 않는 누적 운동량 지표로 유지한다.
 - **사용자용 표기:** '웨이트 세트' → '세트 수', '중량 볼륨' → '들어 올린 총 무게'. 그래프 버튼은 '세트 수', '총 무게', '유산소 시간'. 개발 문서에서는 볼륨이라는 계산 용어를 사용할 수 있으나 사용자 화면은 직관적인 표현을 사용한다. 총 무게 = 기록된 각 세트의 kg × 횟수 합계. 기존 계산식은 변경하지 않는다.
@@ -450,7 +450,7 @@ for (const set of sets) weight += set.kg * set.reps;
 - 오늘 한 운동과 과거 같은 부위·동일 종목의 직전 완료 기록을 비교해 몇 kg, 몇 세트, 몇 회가 적거나 달라졌는지 알려준다. 예: 지난번 50kg → 오늘 45kg이면 5kg 감소. 비교 세트 기준·같은 중량에서의 반복 비교·의도적 강도 조절·회복일·누락은 후속 설계에서 검증한다. 무조건 매번 더 들어야 한다는 메시지는 피한다.
 - 둘 다 현재 기능에 포함되지 않으며 앱 알림 권한·실제 구현 방식을 따로 검토한다. README 상단 최종 목표에 노출했다.
 
-**문서.** [v13 명세](v13-stats-filter-spec.md), [v13.1 최신 명세](v13-1-unified-records-spec.md), [v13.1 전체 PPT](oneul-hankan-screen-spec-v13.1.pptx), [출시 준비 체크리스트](release-checklist.md). 남은 작업: 3-2 터치 피로도 측정·개선, 실제 Android 휴대폰 검증, 최종 알림 기능·출시 준비.
+**문서.** [v13 명세](v13-stats-filter-spec.md), [v13.1 최신 명세](v13-1-unified-records-spec.md), [v13.1 전체 PPT](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/oneul-hankan-screen-spec-v13.1.pptx), [출시 준비 체크리스트](release-checklist.md). 남은 작업: 3-2 터치 피로도 측정·개선, 실제 Android 휴대폰 검증, 최종 알림 기능·출시 준비.
 
 ## 2026-12-24 | Android 설치형 테스트 앱 0.1.0-test 및 이미지 라이선스 점검
 
@@ -464,7 +464,7 @@ for (const set of sets) weight += set.kg * set.reps;
 
 **라이선스 검사.** 원본 Open Exercise Illustrations 고정 커밋의 CC0 1.0 원문과 출처 매핑 242건 일치, 누락/중복 0, APK 17개 WebP와 라이선스·출처 2개 파일을 byte-for-byte 대조. 상업적 사용/수정/배포가 허용되는 공개 라이선스이지만 제3자 권리 및 동작 정확성 보증은 아니다. AI 생성·동작 식별용임을 명시하고, 정식 출시 전 개별 이미지 육안 검수 및 권리 확인 항목을 남겼다. [검사 보고서](image-license-audit.md).
 
-**화면 설계서.** [Android 테스트 및 라이선스 부록 포함 전체 PPT (39장)](oneul-hankan-screen-spec-v13.1-android-test.pptx) 37~39장에 설치형 앱, Studio 실행·테스터 안내, 이미지 감사 및 남은 검증을 추가했다.
+**화면 설계서.** [최신 통합 화면 설계서 (39장)](oneul-hankan-screen-spec.pptx) 37~39장에 설치형 앱, Studio 실행·테스터 안내, 이미지 감사 및 남은 검증을 추가했다.
 
 **다음 작업.** Android 실제 휴대폰·지인 테스트, 피드백에 따라 수정. 운동 독려 및 지난 동일 종목 대비 감소/변화 알림은 별도 최종 목표, 실제 출시·서명/AAB·스토어 심사·권한은 출시 전 점검.
 
@@ -475,6 +475,12 @@ for (const set of sets) weight += set.kg * set.reps;
 **채택 및 검증.** [APK 설치 가이드](android-apk-install-guide.md)와 [GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md)를 분리하고 README 및 공통 테스트 가이드에서 각각 연결했다. ZIP 폴더 구조와 SDK·Gradle 버전, 개발 앱 ID는 실제 저장소의 `settings.gradle` 및 `app/build.gradle`을 기준으로 작성했다. 코드나 APK 버전은 변경하지 않았다. 실제 Windows Studio 실행은 아직 사용자 확인 필요.
 
 **필사 포인트.** APK는 이미 빌드된 설치 파일, GitHub ZIP은 빌드에 사용하는 소스 코드다. Gradle은 `../dist`의 공통 화면과 운동 로직을 Android 앱 자산으로 묶는다. 설치 목적과 개발 목적의 절차는 다르다.
+
+## 2026-12-25 | 화면 설계 PPT 통합 관리
+
+**요청 및 결정.** 버전별 화면 설계서와 UI 시안이 여러 파일로 보이므로, 현재 기능을 담은 PPT 한 파일만 저장소에 유지한다. 기존 최신 39장 통합본(v13.1 웹과 Android 테스트 및 이미지 라이선스 부록)을 검토하여 최신 화면·기능 설명이 포함됨을 확인했다. 중복되거나 이미 변경된 과거 시안은 현재 브랜치에서 제거하고 Git 커밋 이력은 유지한다. 앞으로는 파일명을 버전마다 변경하지 않고 [통합 화면 설계서](oneul-hankan-screen-spec.pptx)를 갱신한다.
+
+**검증 및 필사.** 최신 PPT의 39장 구성 및 기존 Git blob을 확인했다. 이전 자료 링크는 정리 직전 커밋을 가리키도록 수정하여 당시의 설계 변경 이유와 기록을 보존한다. 앱 코드, APK, 배포 버전에는 변경이 없다. Git은 같은 경로의 파일을 업데이트해도 커밋마다 이전 내용을 추적할 수 있다.
 
 ## 앞으로 개발할 때 남길 기록 양식
 
@@ -499,15 +505,10 @@ for (const set of sets) weight += set.kg * set.reps;
 - [v8 기능 명세](v8-feature-spec.md)
 - [v9 기능 명세 및 앱 소개 강점](v9-feature-spec.md)
 - [v10 유산소 기능 명세 및 완료 목록](v10-cardio-spec.md)
-- [v10 화면 설계 PPT (21장, 이전 버전)](oneul-hankan-screen-spec-v10.pptx)
 - [v11 달력 기능 명세](v11-calendar-spec.md)
-- [v11 화면 설계 PPT (22장, 이전)](oneul-hankan-screen-spec-v11.pptx)
-- [v11.1 화면 설계 PPT (22장, 이전)](oneul-hankan-screen-spec-v11.1.pptx)
 - [v12 성장 기록 기능 명세](v12-progress-spec.md)
-- [v12 화면 설계 PPT (27장, 이전)](oneul-hankan-screen-spec-v12.pptx)
 - [v13 운동량 통계 및 부위 필터 명세](v13-stats-filter-spec.md)
 - [v13.1 일반 기록 통합 최신 명세](v13-1-unified-records-spec.md)
-- [v13.1 웹 화면 설계 PPT (36장)](oneul-hankan-screen-spec-v13.1.pptx)
-- [Android 포함 최신 전체 PPT (39장)](oneul-hankan-screen-spec-v13.1-android-test.pptx)
+- [최신 통합 화면 설계서 (39장)](oneul-hankan-screen-spec.pptx)
 - [앱 전환·출시 준비 체크리스트](release-checklist.md)
 - [Git 커밋 이력](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/commits/main/)

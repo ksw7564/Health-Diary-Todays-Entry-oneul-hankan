@@ -20,4 +20,4 @@
 - v13 브라우저 QA: 가상 운동 기록으로 주간 26세트/10,500kg/60분, 월간 지표 전환, 가슴 필터 5일 및 기존 전체 9칸 유지, 월 이동/해제 확인. 실제 사용자 기록 아님.
 - v13 자동 테스트에서 월 경계·윤년·예정·미래·중복 날짜·맨몸·유산소 시간 미입력·미분류·필터 상태·데이터 쓰기 없음 및 기존 v10~v12 회귀 통과. v13.1에서는 기록 통합을 반영한 테스트로 갱신했다.
 - 실제 휴대폰 검증과 터치 피로도 측정은 미완료.
-- [승인 시안](proposals/3-1-2-3-1-3-stats-filter-ui-draft-r3.pptx) (v13 당시의 역사 자료) · [최신 명세](v13-1-unified-records-spec.md).
+- [승인 시안](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/proposals/3-1-2-3-1-3-stats-filter-ui-draft-r3.pptx) (v13 당시의 역사 자료) · [최신 명세](v13-1-unified-records-spec.md).

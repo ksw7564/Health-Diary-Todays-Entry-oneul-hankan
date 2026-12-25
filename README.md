@@ -15,7 +15,9 @@
 - [ ] **지난 동일 종목 대비 알림:** 같은 부위에서 직전 완료한 동일 종목을 찾아 오늘 기록과 비교하여 중량(kg), 세트 수, 반복 횟수의 감소 또는 변화 차이를 알기 쉽게 안내. 의도한 회복·강도 조절과 결측 기록은 구별하고 강제 운동은 하지 않는다.
 - [ ] 기존 기록 터치 피로도 실제 휴대폰 측정 및 개선, 앱 전환·출시 전 검증.
 
-두 알림은 최종 개발 목표이며 **현재 v13.1에는 미구현**이다. [최신 개발노트 및 명세](docs/v13-1-unified-records-spec.md) · [개발일기](docs/development-journal.md) · [최신 전체 화면 설계·Android 테스트 부록 PPT (39장)](docs/oneul-hankan-screen-spec-v13.1-android-test.pptx).
+두 알림은 최종 개발 목표이며 **현재 v13.1에는 미구현**이다. [최신 개발노트 및 명세](docs/v13-1-unified-records-spec.md) · [개발일기](docs/development-journal.md) · [최신 통합 화면 설계서 (39장)](docs/oneul-hankan-screen-spec.pptx).
+
+**화면 설계서 관리:** 위의 최신 통합 PPT 한 파일만 유지한다. 이전 버전과 검토 시안은 [정리 전 Git 이력](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/tree/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs)에서 확인할 수 있다. 앞으로도 새 파일을 버전별로 만들지 않고 통합본을 갱신한다.
 
 ## Android 0.1.0-test 설치 및 개발
 
@@ -32,7 +34,7 @@ GitHub의 **Code → Download ZIP**은 소스 코드이며 APK가 아니다. 압
 
 - 배포 테스트 APK와 Studio 개발 앱은 패키지 ID를 분리했다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
 - 웹 기록은 JSON 백업으로 옮길 수 있으며 웹·Android 자동 동기화, 운동 독려/동일 종목 비교 알림은 아직 미구현.
-- [Android 테스트 화면 설계 부록 포함 PPT (39장)](docs/oneul-hankan-screen-spec-v13.1-android-test.pptx) · [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
+- [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
 
 ## 테스트 앱 접속 및 개발용 실행
 
@@ -176,7 +178,6 @@ v7 버전 체크아웃 시 회귀 테스트: `node tests/v7-catalog-history.test
 - 웨이트 기록과 버전 1 백업은 종전처럼 읽을 수 있습니다. 유산소가 포함된 기록은 백업 버전 2를 사용하며 이전 앱에서는 버전 2를 읽을 수 없습니다.
 - 상세 설계 및 남은 작업: [v10 유산소 기능 명세](docs/v10-cardio-spec.md). 테스트: `node tests/v10-cardio.test.js dist`.
 
-- v10 화면 설계서(21장): [이전 설계 자료](docs/oneul-hankan-screen-spec-v10.pptx). v5 설계서와 함께 역사 자료로 보관합니다.
 
 ## 개발일기
 - [오늘한칸 개발일기 · 의사결정 기록](docs/development-journal.md): 날짜·버전별 문제, 조사·비교, 채택 및 보류 이유, 기술 설명, 검증, 남은 작업과 필사 포인트. 기능 명세와 별도로 계속 갱신합니다.
@@ -187,7 +188,6 @@ v7 버전 체크아웃 시 회귀 테스트: `node tests/v7-catalog-history.test
 - 새 완료일 저장 시 “한 칸을 채웠어요!” 안내와 짧은 채움 애니메이션을 제공합니다. 모션 감소 환경에서는 애니메이션을 끕니다.
 - 기존 데이터 형식/저장 키, 운동 입력 및 복제 방식은 변경하지 않습니다.
 - [v11 달력 기능 명세](docs/v11-calendar-spec.md) · 회귀 테스트: `node tests/v11-calendar-achievement.test.js dist`.
-- 이전 [오늘한칸 화면 설계·기능 명세 PPT v11.1 (22장)](docs/oneul-hankan-screen-spec-v11.1.pptx). [v11 이전 설계](docs/oneul-hankan-screen-spec-v11.pptx)는 보관합니다.
 
 ## 후속 개발 계획 및 진행 상태
 - 3-1-1 종목별 성장 그래프와 최고 기록(PR): v12 구현 완료
@@ -208,16 +208,15 @@ v7 버전 체크아웃 시 회귀 테스트: `node tests/v7-catalog-history.test
 - 내장 벤치프레스·유산소 과거 테스트 기록을 추가하여 여러 날짜의 그래프를 확인할 수 있습니다. 테스트 기록은 실제 기록 및 백업에 자동으로 저장되지 않습니다.
 - 추가 저장 필드·차트 라이브러리·AI·서버 통신 없이 기존 데이터를 조회 시점에 집계합니다. 기존 JSON v1/v2 호환을 유지합니다.
 - [v12 성장 기록 기능 명세](docs/v12-progress-spec.md) · `node tests/v12-progress.test.js dist`.
-- 이전 [오늘한칸 v12 화면 설계·기능 명세 (27장)](docs/oneul-hankan-screen-spec-v12.pptx). [승인받은 성장 기록 UI 시안](docs/proposals/3-1-1-progress-ui-draft.pptx)은 설계 이력으로 보존합니다.
 
 
 ## v13 — 운동량 통계와 부위 필터
 - 운동일·세트 수·들어 올린 총 무게·유산소 시간 자동 집계. 주간은 월/주차와 작은 날짜, 월간은 주차별 막대. 그래프 지표는 세트 수/총 무게/유산소 시간.
 - 달력 필터는 운동 부위만 선택한다. 일치 완료일 강조, 다른 완료일 및 날짜 상세 유지. 동일 종목별 변화는 성장 기록.
-- [v13 기능 명세](docs/v13-stats-filter-spec.md) · [당시 승인 화면 시안](docs/proposals/3-1-2-3-1-3-stats-filter-ui-draft-r3.pptx).
+- [v13 기능 명세](docs/v13-stats-filter-spec.md).
 
 ## v13.1 — 일반 운동 기록으로 통합 (최신)
 - 달력·복제·추천·성장·운동량 통계의 테스트 기록 별도 보기 삭제, 기존 초기 9건은 일반 완료 운동으로 최초 한 번 저장(중복 방지). 삭제한 초기 기록은 다시 생기지 않는다.
 - 출시 빌드에서 초기 테스트 기록 자동 생성은 비활성화하고 신규 설치는 빈 달력 확인. 기존 개인 운동 데이터는 삭제하지 않는다.
-- 최신 [v13.1 기능 명세](docs/v13-1-unified-records-spec.md) · [화면 설계서 (36장)](docs/oneul-hankan-screen-spec-v13.1.pptx).
+- 최신 [v13.1 기능 명세](docs/v13-1-unified-records-spec.md).
 - 테스트: `node tests/v13-1-unified-records.test.js dist` · `node tests/v13-stats-filter.test.js dist`. 이전 기능 테스트와 기능 명세는 당시 버전 기준이며 분리 보기 관련 항목은 v13.1에서 변경됨.

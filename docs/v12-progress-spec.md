@@ -52,4 +52,4 @@
 ## 후속 범위
 3-1-1 구현 완료, 3-1-2 운동량 통계, 3-1-3 달력 필터, 3-2 터치 피로도 개선은 별도 개발. Android 앱 전환·출시 준비는 [체크리스트](release-checklist.md) 참조.
 
-[승인 UI 시안](proposals/3-1-1-progress-ui-draft.pptx) · [v12 당시 전체 PPT](oneul-hankan-screen-spec-v12.pptx) · [개발일기](development-journal.md)
+[승인 UI 시안](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/proposals/3-1-1-progress-ui-draft.pptx) · [v12 당시 전체 PPT](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/blob/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs/oneul-hankan-screen-spec-v12.pptx) · [개발일기](development-journal.md)
