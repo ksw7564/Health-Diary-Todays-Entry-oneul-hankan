@@ -1,0 +1,29 @@
+name: Publish verified 0.1.1 test APK
+on:
+  push:
+    branches: [apk-pilot-v0.1.1-test]
+    paths: ['.github/workflows/publish-pilot-0.1.1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 'b5fb860900573880db1fd935ae1bdf9fb852a32e'
+      APK_BLOB: 'ded6fb52ba5138ca8b7bab95971e99ade1734675'
+    steps:
+      - name: Verify signed binary uploaded from the build
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$APK_BLOB" --jq .content | base64 --decode > oneul-hankan-0.1.1-test.apk
+          printf '%s\n' '6ab908602bb3da6a5091609f6bb86e948f4005e0665b8d7b42b1721703c7e55e  oneul-hankan-0.1.1-test.apk' > oneul-hankan-0.1.1-test.apk.sha256
+          sha256sum -c oneul-hankan-0.1.1-test.apk.sha256
+      - name: Publish the pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v0.1.1-test oneul-hankan-0.1.1-test.apk oneul-hankan-0.1.1-test.apk.sha256 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --prerelease --title "오늘한칸 0.1.1 테스트" --notes "2026-12-27 최신 소스 기반 휴대폰 테스트 APK. Android 8.0 이상. 날짜 직접 작성·수정, 1일 1일지, 달력 중심 첫 화면, 하단 중복 상세 창 제거. 별도 테스트 앱이므로 기존 앱 삭제 금지. Google Play 미출시. APK 서명 및 자동 테스트 검증 완료, 실제 휴대폰 설치 확인 필요."
+          gh release view v0.1.1-test --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets
