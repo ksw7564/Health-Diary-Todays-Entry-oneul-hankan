@@ -1,0 +1,29 @@
+name: Publish verified 0.1.2 test APK
+on:
+  push:
+    branches: [apk-pilot-v0.1.2-test]
+    paths: ['.github/workflows/publish-pilot-0.1.2.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: '08d593974b1b040722958e04d446c55b4de9296b'
+      APK_BLOB: 'fd82c02404bf9dfc6227e94d3441928f96f3b838'
+    steps:
+      - name: Verify signed binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$APK_BLOB" --jq .content | base64 --decode > oneul-hankan-0.1.2-test.apk
+          printf '%s\n' '6be5ce855e0d8a55a2ba3764387130cdd45ca01ba79789e3dd9acfd3e3c5839d  oneul-hankan-0.1.2-test.apk' > oneul-hankan-0.1.2-test.apk.sha256
+          sha256sum -c oneul-hankan-0.1.2-test.apk.sha256
+      - name: Publish pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v0.1.2-test oneul-hankan-0.1.2-test.apk oneul-hankan-0.1.2-test.apk.sha256 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --prerelease --title "오늘한칸 0.1.2 테스트" --notes "과거 완료 일지의 ‘이 운동으로 시작’ 경로 제거. 신규 입력창의 지난 운동 불러오기와 예정 운동 시작 유지. 0.1.1-test와 동일 테스트 패키지 및 서명, versionCode 3. 앱을 삭제하지 말고 기존 기록을 백업한 뒤 업데이트. Android 8 이상, Google Play 미출시. 실제 기기 업데이트는 사용자 테스트 필요."
+          gh release view v0.1.2-test --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets

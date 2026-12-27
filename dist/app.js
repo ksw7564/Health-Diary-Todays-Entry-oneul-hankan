@@ -154,7 +154,7 @@ function parseBackup(raw){
   if(new Set(normalized.map(x=>x.id)).size!==normalized.length)throw new Error('duplicate entry');
   return normalized;
 }
-function repeat(source,now){
+function startPlanDraft(source,now){
   return {id:uid(),date:now,status:'done',name:source.name,note:'',exercises:source.exercises.map(cloneExercise)};
 }
 const sample=(i,offset,name,exercises)=>({id:'sample-'+i,date:shift(todayKey(),offset),status:'done',sample:true,name,note:'',exercises:exercises.map(([name,kg,reps,n])=>({name,sets:Array.from({length:n},()=>({kg,reps}))}))});
@@ -323,7 +323,7 @@ function card(x){
     const exerciseLabel=x.status==='done'?'<button type="button" class="progress-exercise-link" data-do="progress" data-id="'+esc(x.id)+'" data-progress-key="'+esc(progressExerciseKey(e))+'" aria-label="'+esc(e.name)+' 성장 기록">'+esc(e.name)+'</button>':'<strong>'+esc(e.name)+'</strong>';
     return '<li class="detail-row">'+exerciseLabel+'<div class="sets-display"><span class="current-caption">'+(x.status==='plan'?'예정 기록':'이번 기록')+'</span>'+(isCardio(e)?'<span class="current-set cardio-summary">'+esc(cardioSummary(e.cardio))+'</span>':groupSets(e.sets).map(s=>'<span class="current-set">'+num.format(s.kg)+'kg · '+s.reps+'회 · '+s.count+'세트</span>').join(''))+(comparison?'<div class="card-comparison">'+comparison+'</div>':'')+'</div></li>';
   }).join('');
-  const actions=x.status==='plan'?btn('start',x.id,'오늘 운동 시작','primary'):btn('repeat',x.id,'이 운동으로 시작','primary');
+  const actions=x.status==='plan'?btn('start',x.id,'오늘 운동 시작','primary'):'';
   return '<article class="work"><div class="work-top"><h3>'+esc(x.name)+'</h3><span class="chip '+cl+'">'+type+'</span></div><p class="meta">'+workoutSummary(x)+'</p><ul class="detail-list">'+details+'</ul>'+(x.note?'<p class="work-note">'+esc(x.note)+'</p>':'')+'<div class="work-actions">'+actions + btn('edit',x.id,'수정')+btn('delete',x.id,'삭제','quiet danger')+'</div></article>';
 }
 function jumpMonth(delta){
@@ -332,10 +332,10 @@ function jumpMonth(delta){
 }
 const blankEx=()=>({name:'',sets:[{kg:'',reps:''}]});
 function openEditor(action,item,date=selected){
-  mergeIds=[];mode=action;sourceHint='';comparisonSource=action==='repeat'?referenceSnapshot(item):((action==='edit'||action==='start')&&item?.reference?referenceSnapshot(item.reference):null);
-  if(action==='repeat'||action==='start'){
-    draft=repeat(item,todayKey());
-    if(action==='start'){draft.id=item.id;draft.note=item.note}
+  mergeIds=[];mode=action;sourceHint='';comparisonSource=(action==='edit'||action==='start')&&item?.reference?referenceSnapshot(item.reference):null;
+  if(action==='start'){
+    draft=startPlanDraft(item,todayKey());
+    draft.id=item.id;draft.note=item.note;
     sourceHint=fmt.format(dateObj(item.date))+' '+item.name+'의 운동 기록을 가져왔어요. 바뀐 숫자만 고치면 돼요.';
   }else if(action==='edit'){
     draft={...item,exercises:item.exercises.map(cloneExercise)};
@@ -344,10 +344,10 @@ function openEditor(action,item,date=selected){
   }
   if(action==='edit'&&comparisonSource)sourceHint=fmt.format(dateObj(comparisonSource.date))+' '+comparisonSource.name+'에서 복제한 기록입니다.';
   $('editorKicker').textContent=draft.status==='plan'?'운동 계획':'운동 일지';
-  $('editorTitle').textContent=action==='edit'?'운동 수정':draft.status==='plan'?'일정 잡기':action==='repeat'||action==='start'?'오늘 운동 기록':'새 운동 기록';
+  $('editorTitle').textContent=action==='edit'?'운동 수정':draft.status==='plan'?'일정 잡기':action==='start'?'오늘 운동 기록':'새 운동 기록';
   $('saveWorkout').textContent=draft.status==='plan'?'일정 저장':'운동 저장';
   $('copiedHint').textContent=sourceHint;$('copiedHint').hidden=!sourceHint;
-  $('editorHistory').hidden=!['new','repeat','plan'].includes(action);
+  $('editorHistory').hidden=!['new','plan'].includes(action);
   $('routineSearchHint').hidden=$('editorHistory').hidden;hideRoutineSuggestions();
   $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').readOnly=false;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
   $('workNote').value=draft.note;$('formError').hidden=true;
@@ -368,8 +368,8 @@ function renderEditorActions(){
     if(date===todayKey()&&((saved?.status==='plan'&&saved.date===todayKey())||(!saved&&['new','plan'].includes(mode)))){
       actions.push('<button type="button" class="quiet" data-editor-action="toggle-plan">'+(draft.status==='plan'?'운동 시작':'일정으로 기록')+'</button>');
     }
-    if(saved&&saved.date!==todayKey())
-      actions.push('<button type="button" class="quiet" data-editor-action="repeat">'+(saved.status==='plan'?'오늘 운동 시작':'이 운동으로 시작')+'</button>');
+    if(saved?.status==='plan'&&saved.date!==todayKey())
+      actions.push('<button type="button" class="quiet" data-editor-action="start-plan">오늘 운동 시작</button>');
     if(saved)actions.push('<button type="button" class="quiet danger" data-editor-action="delete">운동 삭제</button>');
   }
   $('editorActions').innerHTML=actions.join('');$('editorActions').hidden=!actions.length;
@@ -398,16 +398,17 @@ $('editorActions').onclick=e=>{
   const saved=mode==='edit'?getById(draft.id):null,action=t.dataset.editorAction;
   if(action==='toggle-plan')switchPlanStatus();
   else if(action==='delete')deleteDiary(saved,true);
-  else if(action==='repeat'&&saved&&canSwitchEditor())repeatIntoToday(saved,saved.status==='plan'?'start':'repeat');
+  else if(action==='start-plan'&&saved?.status==='plan'&&canSwitchEditor())startPlannedWorkoutToday(saved);
 };
 const normalizeName=s=>canonicalExerciseName(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
 const diaryExerciseKey=e=>isCardio(e)?'cardio:'+e.cardio.id:'weight:'+normalizeName(e.name);
-function repeatIntoToday(source,action='repeat'){
+function startPlannedWorkoutToday(source){
+  if(source?.status!=='plan')return;
   const date=todayKey(),items=diariesOn(date);
-  if(!items.length){setDate(date);openEditor(action,source,date);return;}
+  if(!items.length){setDate(date);openEditor('start',source,date);return;}
   if(items.length!==1){openDateWorkout(date);return;}
   const existing=items[0];
-  if(existing.id===source.id){openDateWorkout(date,{startToday:action==='start'});return;}
+  if(existing.id===source.id){openDateWorkout(date,{startToday:true});return;}
   // If today already has a diary, do not create another or replace its rows.
   // A plan on a different date stays on that date; only its missing exercises can be copied.
   const keys=new Set(existing.exercises.map(diaryExerciseKey)),extra=[];
@@ -758,7 +759,7 @@ function hideRoutineSuggestions(){
 }
 function renderRoutineSuggestions(){
   const list=$('routineSuggestions'),q=$('workName').value.trim();
-  if(!draft||!['new','repeat','plan'].includes(mode)||!ExerciseSearch.normalize(q)){hideRoutineSuggestions();list.innerHTML='';return;}
+  if(!draft||!['new','plan'].includes(mode)||!ExerciseSearch.normalize(q)){hideRoutineSuggestions();list.innerHTML='';return;}
   const {real}=routineMatches(q,$('workDate').value||draft.date,draft.id);
   const visible=real.slice(0,ROUTINE_MAX),remaining=real.length-visible.length;
   const rows=xs=>xs.map(x=>{
@@ -840,7 +841,7 @@ $('legacyList').onclick=e=>{
   else if(action==='merge')openLegacyMerge(selected);
   else if(action==='delete')deleteDiary(x);
   else if(x&&action==='edit'){$('legacyDialog').close();openEditor(action,x);}
-  else if(x&&['repeat','start'].includes(action)){$('legacyDialog').close();repeatIntoToday(x,action);}
+  else if(x?.status==='plan'&&action==='start'){$('legacyDialog').close();startPlannedWorkoutToday(x);}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-close]');if(t)$(t.dataset.close).close()});
 $('backup').onclick=()=>{$('backupError').hidden=true;$('backupDialog').showModal()};
