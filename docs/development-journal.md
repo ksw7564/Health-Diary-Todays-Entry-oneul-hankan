@@ -529,6 +529,14 @@ const diariesOn = date => entries.filter(x => x.date === date);
 
 **검증.** 실제 개발 브라우저에서 빈 26일 신규 작성, 기존 25일 일지 수정, 27일 예정 → 운동 시작 → 완료 → 수정 재진입, 화면 하단 상세 없음 확인. `tests/one-day-diary.test.js`, 통합 기록·통계/필터와 Android 자동 패키징 자산 테스트 통과. 실제 Android 최신 실행과 기존 APK 업데이트는 별도다.
 
+## 2026-12-27 | 최신 설치용 APK 0.1.1-test 제작 및 GitHub 다운로드 연결
+
+**요청 및 채택.** 사용자가 Android Studio에서 테스트를 마친 뒤 자신의 휴대폰과 지인 테스트용으로 설치 파일을 원했다. 소스 ZIP과 배포 파일을 구분한다. GitHub Releases의 테스트 사전 릴리스에 APK·SHA-256 자산 업로드 완료 (배포 확인 시 파일 해시 일치). [설치 안내](android-apk-install-guide.md)와 [다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.1-test/oneul-hankan-0.1.1-test.apk)를 연결한다.
+
+**기술 및 필사.** APK는 Android가 실행할 수 있도록 코드를 컴파일한 DEX, Manifest, 리소스, 웹 자산을 압축한 패키지이며 반드시 서명해야 설치 가능하다. Gradle의 `assembleDebug`는 개발용 APK를 자동 서명한다. 본 배포용은 `android/scripts/build-test-apk.sh`에서 `aapt2`(리소스 묶기) → 컴파일/DEX `d8` → `zipalign`(파일 정렬) → `apksigner`(서명 및 확인) 순으로 구성한다. 기존 0.1.0-test 서명을 재사용할 수 없는 상황이어서 기존 앱을 지우지 않도록 별도 테스트 ID `com.ksw7564.oneulhankan.test.pilot`을 부여했다. versionCode 2, versionName 0.1.1-test, 앱 표시 이름 오늘한칸 테스트. 추후 테스트 APK 업데이트는 동일 ID·테스트 서명과 높은 versionCode로 제작하며 테스트 서명 키는 공개 저장소에서 분리한다.
+
+**검증.** APK SHA-256 `6ab908602bb3da6a5091609f6bb86e948f4005e0665b8d7b42b1721703c7e55e`, 서명 인증서 SHA-256 `c6d3f5fc87bdd299c5fa2eaa1b70cee1c427d14d433d105551e49b5823c6458e`. v2/v3 서명·정렬·ZIP 무결성 검증, 인터넷 권한 없음. APK에서 추출한 실제 웹 자산에 날짜 입력·1일 1일지·예정 전환·통계·필터·JSON 백업 테스트 통과. 실제 Android 폰 설치 검증은 진행 중이다.
+
 ## 앞으로 개발할 때 남길 기록 양식
 
 새 기능 또는 수정이 있을 때 다음 형식으로 날짜·버전별 내용을 추가한다. 조사만 끝난 경우에도 상태를 구분해 기록한다.

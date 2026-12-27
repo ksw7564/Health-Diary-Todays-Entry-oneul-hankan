@@ -1,6 +1,6 @@
 # 오늘한칸 Android 설치 및 테스트 가이드
 
-**Android 0.1.0-test** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
+**Android 0.1.1-test** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
 
 ## 실행 방법 선택
 
@@ -9,11 +9,11 @@
 | 전달받은 APK로 Android 휴대폰에서 바로 테스트 | [A. APK 설치 가이드](android-apk-install-guide.md) |
 | GitHub에서 Code → Download ZIP으로 소스를 받아 Windows Android Studio로 직접 실행 | [B. GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md) |
 
-두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP에는 설치용 APK가 없습니다. **2026-12-25~27 UI 수정(1일 1일지, 달력 중심 첫 화면 및 하단 상세 창 제거)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않습니다.**
+두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP에는 설치용 APK가 없습니다. **2026-12-25~27 UI 수정(1일 1일지, 달력 중심 첫 화면 및 하단 상세 창 제거)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.1-test APK에는 반영되었습니다.**
 
 ## A. Android 휴대폰에서 APK 설치
 
-[APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
+[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.1-test/oneul-hankan-0.1.1-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
 
 ## B. Windows Android Studio 실행
 
@@ -39,4 +39,6 @@
 - 실제 휴대폰 설치, 키보드, 권한/SAF 파일 선택 및 네이티브 앱 화면의 동작은 본인/테스터 기기에서 확인 필요. 현재 자동 백업, 동기화, 알림은 미구현.
 - Android 8 이상 + 최신 Android System WebView 권장. 앱의 웹 기록은 서버에 전송하지 않도록 설계했다. 출처 확인 없는 APK는 설치하지 말고 본 테스트 파일만 사용한다.
 
-APK 원본 SHA-256: `8203afb830d8fcf048031390e7e4cc8568bbe5f88e9e45df3175191a89e94459` (최초 전달 파일, 추후 버전의 해시와 다를 수 있음).
+최초 0.1.0-test APK SHA-256: `8203afb830d8fcf048031390e7e4cc8568bbe5f88e9e45df3175191a89e94459` (최초 전달 파일, 추후 버전의 해시와 다를 수 있음).
+
+최신 0.1.1-test APK SHA-256: `6ab908602bb3da6a5091609f6bb86e948f4005e0665b8d7b42b1721703c7e55e`. 새 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 2. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증.

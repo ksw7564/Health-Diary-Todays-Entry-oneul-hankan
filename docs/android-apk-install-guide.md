@@ -1,20 +1,33 @@
 # 오늘한칸 APK 설치 가이드 (휴대폰 사용자용)
 
-**대상:** 개발자가 전달한 APK로 앱을 사용해 볼 사람. Android Studio, Git, Python은 필요하지 않습니다.
-**버전:** Android 0.1.0-test (웹 v13.1 기반). Google Play 미출시 테스트 앱입니다.
+**대상:** APK로 앱을 직접 사용해 볼 사람. Android Studio, Git, Python은 필요하지 않습니다.
+**버전:** Android 0.1.1-test (웹 v13.1, 2026-12-27 최신 화면 기반). Google Play 미출시 테스트 앱입니다.
 
-> GitHub의 Code → Download ZIP은 소스 코드 압축 파일이며 설치용 APK가 아닙니다. APK가 없다면 개발자에게 테스트 파일을 받으세요. 소스에서 직접 실행하려면 [GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md)를 이용하세요.
+## 1. APK 다운로드
 
-1. 전달받은 `oneul-hankan-0.1.0-test.apk` 파일을 Android 8.0 이상 휴대폰에서 내려받는다.
-2. 내 파일/다운로드에서 APK를 열고 설치한다. Android에서 해당 파일을 연 앱의 출처 허용을 요청하면 파일이 신뢰할 수 있는지 확인한 후 그 출처에 한해서 허용한다. 보안 검사에서 거부되면 검사를 우회하지 말고 오류 문구를 개발자에게 전달한다.
-3. 홈 화면의 **오늘한칸**을 열어 빈 달력에서 시작한다. 첫 테스트에서는 실제 개인정보나 민감한 데이터를 입력할 필요 없다.
-4. 기존 웹 테스트 앱 기록이 필요한 경우 웹의 **백업 관리 → JSON 백업 내보내기**에서 파일을 저장하고 Android 앱의 **백업 관리 → 백업 파일 복원**을 사용한다. 복원은 현재 기록을 교체하므로 기존 데이터 먼저 백업. 앱의 기록은 앱 로컬 저장소에 있으며 웹과 자동 동기화되지 않는다. 앱 삭제 시 기록이 없어질 수 있다.
-5. 테스트 APK 패키지 ID는 `com.ksw7564.oneulhankan.test`, versionCode 1. 직접 배포한 테스트 서명을 사용하며 정식 출시 서명·AAB는 별도 단계다.
+- **[oneul-hankan-0.1.1-test.apk 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.1-test/oneul-hankan-0.1.1-test.apk)**
+- [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) · [파일 SHA-256](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.1-test/oneul-hankan-0.1.1-test.apk.sha256)
 
-> **버전 안내:** 최초 전달된 0.1.0-test APK는 2026-12-24 빌드입니다. 2026-12-25~27 중복 날짜 헤더 삭제, 1일 1일지 및 달력 중심 첫 화면 개선은 최신 GitHub 소스·웹 테스트 앱에 적용되었으며 기존 APK에는 자동으로 반영되지 않습니다.
+GitHub의 Code → Download ZIP은 설치 파일이 아니라 개발용 소스입니다. 직접 빌드하려면 [Android Studio 가이드 6번](android-studio-github-guide.md#6-apk-파일을-직접-빌드하는-방법-선택)을 참고하세요.
 
-## 설치 성공 확인
+## 2. 휴대폰 설치
 
-휴대폰에 **오늘한칸**이 표시되고 열었을 때 빈 달력이 보이면 첫 실행을 확인한 것입니다. 설치만으로 Google Play에 게시되지는 않습니다.
+1. Android 8.0 이상 휴대폰에서 위 APK 파일을 다운로드합니다.
+2. 내 파일/다운로드에서 APK를 열어 설치합니다. Android에서 파일을 연 앱의 출처 허용을 요청하면 신뢰할 수 있는 위 GitHub 파일인지 확인 후 해당 출처에 한해서 허용합니다. 보안 검사에서 거부되면 검사를 우회하지 말고 오류를 개발자에게 전달합니다.
+3. 홈 화면의 **오늘한칸 테스트**를 엽니다. 신규 설치는 빈 달력에서 시작합니다. 첫 테스트에는 실제 개인정보나 민감한 데이터를 입력할 필요가 없습니다.
+4. 기록은 해당 앱과 휴대폰에만 저장됩니다. 다른 기기의 운동 기록을 옮기려면 기존 앱에서 백업 관리 → JSON 백업 내보내기, 새 앱에서 백업 관리 → 백업 파일 복원을 사용합니다. 복원은 현재 기록을 교체하므로 먼저 백업합니다.
+5. 앱을 삭제하면 기록이 사라질 수 있습니다. 기존 앱을 삭제하지 않은 상태에서 설치합니다.
 
-[운동 기능 테스트 항목 및 피드백 양식](android-test-guide.md#c-지인에게-테스트를-요청할-내용) · [현재 검증 범위](android-test-guide.md#d-현재-검증-범위-및-보안)
+## 3. 버전 및 서명
+
+| 앱 | 패키지 ID | 비고 |
+| --- | --- | --- |
+| 오늘한칸 테스트 0.1.1-test | com.ksw7564.oneulhankan.test.pilot | versionCode 2, 새 테스트 서명 |
+| 오늘한칸 개발 (Studio Run) | com.ksw7564.oneulhankan.test.dev | PC별 개발 서명 |
+| 최초 오늘한칸 0.1.0-test | com.ksw7564.oneulhankan.test | 2026-12-24 구버전 |
+
+세 앱의 저장 공간은 별개입니다. 0.1.1-test는 이전 앱을 덮어쓰지 않습니다. 최초 파일의 서명과 달라 별도 테스트 ID로 설치하며, 이후 이 테스트 앱의 업데이트는 같은 ID·서명과 더 높은 versionCode를 사용합니다. 정식 출시 서명은 별도입니다.
+
+검증: APK v2/v3 서명, 정렬 및 ZIP 무결성, 추출 자산 자동 테스트 통과. 인터넷 권한 없음. 새 APK의 실제 휴대폰 설치·실행은 테스트 대상입니다.
+
+[운동 기능 테스트 및 피드백 양식](android-test-guide.md#c-지인에게-테스트를-요청할-내용) · [현재 검증 범위](android-test-guide.md#d-현재-검증-범위-및-보안)

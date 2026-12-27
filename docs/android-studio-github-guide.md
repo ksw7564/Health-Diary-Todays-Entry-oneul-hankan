@@ -2,7 +2,7 @@
 
 **대상:** GitHub에서 소스를 다운로드해 Android Studio로 직접 빌드하고 실행하려는 사람. 이 방법은 APK 파일을 미리 받을 필요가 없으며, Git을 설치하지 않아도 됩니다.
 
-현재 프로젝트: Android 0.1.0-test / 웹 v13.1 / Android SDK 35 / AGP 8.7.3 / Gradle 8.9. 최초 빌드는 인터넷 연결이 필요합니다. Android Studio 버전에 따라 메뉴 이름과 위치가 조금 다를 수 있습니다.
+현재 프로젝트: Android 0.1.1-test / 웹 v13.1 / Android SDK 35 / AGP 8.7.3 / Gradle 8.9. 최초 빌드는 인터넷 연결이 필요합니다. Android Studio 버전에 따라 메뉴 이름과 위치가 조금 다를 수 있습니다.
 
 **휴대폰에 전달받은 APK만 설치하려면** [APK 설치 가이드](android-apk-install-guide.md)를 참고하세요.
 
@@ -69,7 +69,7 @@ Health-Diary-Todays-Entry-oneul-hankan-main/
 4. Android Studio 상단 기기 목록에서 연결된 휴대폰과 실행 구성 **app**을 선택하고 **Run ▶**을 누릅니다.
 5. 휴대폰에 **오늘한칸 개발**이 설치·실행됩니다. 디버깅 후 필요 없다면 USB 디버깅을 끕니다.
 
-이미 받은 `오늘한칸` APK와 Studio의 `오늘한칸 개발`은 서로 다른 앱 ID이므로 함께 설치할 수 있습니다. 기록도 각 앱에 별도로 저장되고 자동 동기화되지 않습니다.
+최초 `오늘한칸` APK, 최신 `오늘한칸 테스트` APK 및 Studio의 `오늘한칸 개발`은 서로 다른 앱 ID이므로 함께 설치할 수 있습니다. 기록도 각 앱에 별도로 저장되고 자동 동기화되지 않습니다.
 
 ## 6. APK 파일을 직접 빌드하는 방법 (선택)
 
@@ -81,7 +81,19 @@ UI 실행만 할 때는 필요하지 않습니다. Android Studio Terminal을 �
 
 저장소 최상위 폴더에서 터미널을 시작한 경우에만 먼저 `cd android`를 입력합니다. SDK/JDK가 정상 설정되어 있어야 합니다.
 
-성공하면 `android/app/build/outputs/apk/debug/app-debug.apk`가 생성됩니다. 이 APK는 개발용이며 기존 전달용 APK나 Google Play 출시용 AAB와 다릅니다. Android Studio Run으로 이미 설치했다면 다시 받을 필요가 없습니다.
+성공하면 `android/app/build/outputs/apk/debug/app-debug.apk`가 생성됩니다. 이 APK는 개발용이며 최신 전달용 테스트 APK나 Google Play 출시용 AAB와 다릅니다. Android Studio Run으로 이미 설치했다면 다시 받을 필요가 없습니다.
+
+### 보통 APK는 어떻게 만들어지는가? (필사 포인트)
+
+1. **소스 작성**: Java/Kotlin 네이티브 코드와 화면, 리소스를 준비한다. 오늘한칸은 웹 화면·운동 사전도 앱에 포함한다.
+2. **빌드(Gradle)**: Java/Kotlin을 컴파일하여 DEX 형태로 변환하고, Android 리소스·Manifest·웹 자산을 묶는다. `assembleDebug`는 개발용 APK를 만든다.
+3. **서명**: Android Studio 개발 빌드는 자동 개발용 서명을 사용하고, 테스트 배포·정식 배포는 별도 키로 서명한다. Android는 설치·업데이트 시 서명을 검증한다.
+4. **검증·설치**: APK 서명과 버전, 파일 무결성 검사 후 Android 휴대폰에서 실제 실행한다. Google Play 출시용으로는 일반적으로 서명된 AAB를 제출한다.
+5. **배포**: 소스는 main 브랜치, 설치 파일은 [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) 및 [테스트 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.1-test/oneul-hankan-0.1.1-test.apk)로 안내한다.
+
+이번 배포용 APK는 `android/scripts/build-test-apk.sh`가 Android SDK 도구(aapt2, D8, zipalign, apksigner)를 사용하여 직접 빌드하고 테스트 전용 키로 서명했다. 서명 키/비밀번호는 공개 Git에 올리지 않는다. Studio의 개발 APK와 별도 패키지 ID를 사용한다. APK를 갱신할 때는 같은 테스트 ID·서명, 더 높은 versionCode를 유지해야 실제 데이터에 안전한 업데이트가 가능하다.
+
+[Android 공식 앱 서명 설명](https://developer.android.com/studio/publish/app-signing)
 
 ## 7. 막힌 경우 확인할 곳
 
@@ -117,7 +129,7 @@ Gradle debug APK 빌드 및 패키지 자산 자동 검증은 완료했습니다
 4. 기존 Android Studio에서 Run ▶ 을 누릅니다. Gradle이 공통 웹 자산을 다시 패키징합니다.
 5. 오늘 또는 과거 날짜를 직접 선택하면 기존 일지가 수정 화면으로 열리는지 확인합니다. 기록이 없는 날짜는 신규/예정 화면으로 열립니다. 같은 날짜 일지를 저장한 뒤 다시 선택하여 종목을 추가해도 한 건으로 유지되는지 확인합니다. 입력을 닫거나 저장하면 달력으로 돌아옵니다. 달력 아래 별도 상세 창은 없습니다. 기존 운동의 삭제·복제는 입력창 안에 있습니다. 당일 예정 운동도 입력창의 운동 시작으로 완료 전환합니다. 첫 화면에는 두 바로가기 및 반복 대제목 없이 달력이 바로 표시되고 완료·예정 범례가 잘리지 않는지 확인합니다. 지난 운동 불러오기는 새 기록 입력창 안에서 사용합니다.
 
-최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. Android Studio 개발 앱과 별도입니다.
+최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. 최신 0.1.1-test 배포 APK와 Studio 개발 앱은 모두 별도 앱입니다. [설치 설명서](android-apk-install-guide.md)를 참고하세요.
 
 ## 공식 참고 자료
 
