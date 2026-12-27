@@ -1,3 +1,9 @@
+# 최신 설치 파일은 [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases)
+
+**[0.1.2-test APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.2-test/oneul-hankan-0.1.2-test.apk)** · [설치 가이드](../docs/android-apk-install-guide.md)
+
+아래는 이전 버전 보관용입니다.
+
 # 오늘한칸 0.1.1 테스트 APK
 
 [APK 다운로드](oneul-hankan-0.1.1-test.apk) · [SHA-256](oneul-hankan-0.1.1-test.apk.sha256)

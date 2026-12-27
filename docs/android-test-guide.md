@@ -1,6 +1,6 @@
 # 오늘한칸 Android 설치 및 테스트 가이드
 
-**Android 0.1.1-test** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
+**Android 0.1.2-test** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
 
 ## 실행 방법 선택
 
@@ -9,11 +9,11 @@
 | 전달받은 APK로 Android 휴대폰에서 바로 테스트 | [A. APK 설치 가이드](android-apk-install-guide.md) |
 | GitHub에서 Code → Download ZIP으로 소스를 받아 Windows Android Studio로 직접 실행 | [B. GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md) |
 
-두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP에는 설치용 APK가 없습니다. **2026-12-25~27 UI 수정(1일 1일지, 달력 중심 첫 화면 및 하단 상세 창 제거)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.1-test APK에는 반영되었습니다.**
+두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP에는 설치용 APK가 없습니다. **2026-12-25~27 UI 수정(1일 1일지, 달력 중심 첫 화면 및 하단 상세 창 제거)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.2-test APK에는 반영되었습니다.**
 
 ## A. Android 휴대폰에서 APK 설치
 
-[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.1-test/oneul-hankan-0.1.1-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
+[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.2-test/oneul-hankan-0.1.2-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
 
 ## B. Windows Android Studio 실행
 
@@ -22,7 +22,7 @@
 ## C. 지인에게 테스트를 요청할 내용
 
 - 앱이 정상 설치/실행되는지, 홈 달력과 글자가 읽기 쉬운지.
-- 최신 GitHub 소스로 실행한 개발 앱에서는 날짜를 선택하면 해당 날짜의 신규·수정·예정 입력 창이 바로 열리는지 확인. 같은 날 저장을 반복해도 한 일지에 종목이 추가되고, 입력을 닫으면 달력과 성장 기록·운동량 통계만 남는지 확인. 기존 일지의 삭제·복제 및 예정 운동의 완료 전환이 입력창에서 동작하는지 확인. 최초 APK는 이전 화면일 수 있다.
+- 최신 GitHub 소스로 실행한 개발 앱에서는 날짜를 선택하면 해당 날짜의 신규·수정·예정 입력 창이 바로 열리는지 확인. 같은 날 저장을 반복해도 한 일지에 종목이 추가되고, 입력을 닫으면 달력과 성장 기록·운동량 통계만 남는지 확인. 기존 일지의 삭제·수정 및 예정 운동의 완료 전환이 입력창에서 동작하는지 확인. 최초 APK는 이전 화면일 수 있다.
 - 운동을 새로 작성: 가슴/등 등 제목, 종목 검색/그림, 40kg × 10회 × 3세트 등 입력, 저장 후 달력 확인. 실제 운동 강도나 개인정보 입력은 요구하지 않는다.
 - 홈에서 달력과 완료/예정 범례가 스크롤 없이 표시되는지 확인. 새 기록 입력창에서 지난 운동을 복제한 뒤 무게나 횟수만 수정. 기록 수정·삭제가 예상대로 동작하는지.
 - 러닝머신 거리·시간과 평균속도, 성장 기록, 주간/월간 운동량, 부위 필터.
@@ -41,4 +41,4 @@
 
 최초 0.1.0-test APK SHA-256: `8203afb830d8fcf048031390e7e4cc8568bbe5f88e9e45df3175191a89e94459` (최초 전달 파일, 추후 버전의 해시와 다를 수 있음).
 
-최신 0.1.1-test APK SHA-256: `6ab908602bb3da6a5091609f6bb86e948f4005e0665b8d7b42b1721703c7e55e`. 새 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 2. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증.
+최신 0.1.2-test APK SHA-256: `6be5ce855e0d8a55a2ba3764387130cdd45ca01ba79789e3dd9acfd3e3c5839d`. 기존 0.1.1-test와 동일한 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 3. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증. 기존 0.1.1-test를 삭제하지 않고 업데이트하도록 동일 서명을 확인했다.

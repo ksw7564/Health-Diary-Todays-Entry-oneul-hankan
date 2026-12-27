@@ -537,6 +537,14 @@ const diariesOn = date => entries.filter(x => x.date === date);
 
 **검증.** APK SHA-256 `6ab908602bb3da6a5091609f6bb86e948f4005e0665b8d7b42b1721703c7e55e`, 서명 인증서 SHA-256 `c6d3f5fc87bdd299c5fa2eaa1b70cee1c427d14d433d105551e49b5823c6458e`. v2/v3 서명·정렬·ZIP 무결성 검증, 인터넷 권한 없음. APK에서 추출한 실제 웹 자산에 날짜 입력·1일 1일지·예정 전환·통계·필터·JSON 백업 테스트 통과. 실제 Android 폰 설치 검증은 진행 중이다.
 
+## 2026-12-27 | 중복 복제 진입점 제거 (0.1.2-test)
+
+**요청.** 실기기 테스트 중 과거 완료 일지에서만 나타나는 “이 운동으로 시작”이 혼동을 유발한다고 판단하여 사용자 요청으로 버튼과 전용 완료 운동 복제를 제거했다. 날짜 선택의 의도는 해당 날짜의 조회·수정이다.
+
+**채택 및 필사.** `renderEditorActions()` 및 구형 중복 기록 카드에서 완료 운동 전용 버튼을 생성하지 않고, 기존 `repeat` 액션/모드와 `repeatIntoToday()` 진입점을 삭제했다. 예정 운동은 `startPlannedWorkoutToday()`라는 별도 상태 검사 동작으로 유지한다. 신규 입력창의 `applyHistoryToDraft()`와 제목 추천, 이전 기록 비교는 목적이 달라 기존대로 유지한다. 같은 기능을 여러 위치에서 제공하기보다 신규 기록 안에서만 이전 운동 불러오기를 제공한다.
+
+**검증.** 과거 25일 완료 수정 화면에서 버튼 삭제, 26일 빈 날짜에서 지난 운동 불러오기 정상 실제 브라우저 검증. 기존 수정·저장·삭제, 예정 시작, 통계 및 백업 테스트 통과. APK 0.1.2-test / versionCode 3, 동일 pilot ID·인증서 SHA-256 `c6d3f5fc87bdd299c5fa2eaa1b70cee1c427d14d433d105551e49b5823c6458e`, APK SHA-256 `6be5ce855e0d8a55a2ba3764387130cdd45ca01ba79789e3dd9acfd3e3c5839d`. 최신 [테스트 APK](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.2-test/oneul-hankan-0.1.2-test.apk). 실제 업데이트는 기기에서 확인해야 한다.
+
 ## 앞으로 개발할 때 남길 기록 양식
 
 새 기능 또는 수정이 있을 때 다음 형식으로 날짜·버전별 내용을 추가한다. 조사만 끝난 경우에도 상태를 구분해 기록한다.
