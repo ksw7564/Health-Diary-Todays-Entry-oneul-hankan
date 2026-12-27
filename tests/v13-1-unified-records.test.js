@@ -19,9 +19,9 @@ assert.equal(JSON.parse(empty.get(key)).version,2);
 assert.equal(first.run('allEntries()===entries&&statsRecords()===entries&&progressRecords()===entries'),true);
 assert.equal(first.run('pastDone().length'),7);
 assert.equal(first.run('getById(entries[0].id).id'),first.run('entries[0].id'));
-first.run('setDate(entries[0].date)');
-let card=first.els.get('dayBody').innerHTML;
-assert(card.includes('data-do="edit"')&&card.includes('data-do="delete"')&&card.includes('완료')&&!card.includes('예시'));
+first.run('openDateWorkout(entries[0].date)');
+assert(first.els.get('editorActions').innerHTML.includes('운동 삭제'));
+assert(first.els.get('exerciseList').innerHTML.includes('data-editor-progress'));
 first.run('openProgress();openStats();openHistory()');
 for(const id of ['progressList','statsCards','historyList'])assert(!first.els.get(id).innerHTML.includes('테스트 기록')&&!first.els.get(id).innerHTML.includes('예시'));
 assert(first.els.get('progressList').innerHTML.includes('벤치프레스'));
@@ -35,16 +35,10 @@ assert.equal(merged.run('migrationEntries(entries,samples).length'),7);
 const old=new Map([[key,'broken']]);const broken=boot(old);assert.equal(old.get(key),'broken');assert(!old.has(seedKey));assert.equal(broken.run('entries.length'),0);
 const html=fs.readFileSync(path.join(base,'index.html'),'utf8');for(const id of ['toggleSamples','historyExamples','progressSources','statsSource','statsDemoNote'])assert(!html.includes('id="'+id+'"'));
 assert.equal(merged.run('parseBackup(JSON.stringify(backupPayload(entries,customExercises))).length'),7);
-// The selected calendar cell already displays the date; the day region retains its accessible name.
-assert(!html.includes('class="day-head"')&&!html.includes('id="todayBadge"')&&!html.includes('선택한 날짜'));
-assert(html.includes('aria-labelledby="dayLabel"')&&html.includes('id="dayLabel" class="visually-hidden"'));
-assert(!contents['app.js'].includes("$('dayLabel').scrollIntoView"));
-first.run('setDate(todayKey())');
-assert(first.els.get('dayBody').innerHTML.includes('data-do="new"'));
-assert(!first.els.get('dayBody').innerHTML.includes('data-do="history"'));
-first.run('setDate(shift(todayKey(),1))');
-assert(first.els.get('dayBody').innerHTML.includes('data-do="plan"'));
-assert(!first.els.get('dayBody').innerHTML.includes('data-do="new"'));
-assert(first.els.get('dayLabel').textContent);
+// All ordinary date operations take place in the editor; no home details card.
+assert(!/dayBody|dayLabel|class="card day"|todayBadge/.test(html));
+assert(!/dayBody|dayLabel/.test(contents['app.js']));
+first.run('openDateWorkout(todayKey())');assert(first.els.get('editorTitle').textContent.includes('새 운동 기록'));
+first.run('openDateWorkout(shift(todayKey(),1))');assert(first.els.get('saveWorkout').textContent.includes('일정 저장'));
 
 console.log('PASS one-time seed migration, ordinary completed/editable records, no duplicate, retained user note, persistence, deletion no reseed, malformed backup preserved, unified lists/analytics, v2 backup.');

@@ -45,7 +45,7 @@ assert.equal(run('calendarBodyDates(fixtures,"가슴",bodyGroupMap(),"2026-12-24
 run('entries=fixtures.filter(e=>e.date<=todayKey());setDate("2026-12-01");const before=JSON.stringify(entries);setBodyFilter("가슴")');
 assert.equal(els.get('bodyFilterOpen').textContent,'부위: 가슴 · 2일');
 assert(els.get('dates').innerHTML.includes('body-match')&&els.get('dates').innerHTML.includes('body-muted'));
-assert(els.get('dayBody').innerHTML.includes('랫 풀다운'));assert.equal(els.get('monthFilled').textContent,'4칸');
+run('openDateWorkout("2026-12-01")');assert(els.get('legacyList').innerHTML.includes('랫 풀다운'));assert.equal(els.get('monthFilled').textContent,'4칸');
 run('setBodyFilter(null)');assert(!els.get('dates').innerHTML.includes('body-muted'));assert(els.get('bodyFilterClear').hidden);
 run('openStats();statsKind="month";statsAnchor="2026-12-01";renderStats()');
 assert(els.get('statsCards').innerHTML.includes('들어 올린 총 무게')&&els.get('statsCards').innerHTML.includes('세트 수'));
