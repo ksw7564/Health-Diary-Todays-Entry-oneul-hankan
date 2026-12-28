@@ -1,0 +1,29 @@
+name: Publish verified 0.1.7 habit widget test APK
+on:
+  push:
+    branches: [apk-pilot-v0.1.7-test]
+    paths: ['.github/workflows/publish-pilot-0.1.7.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: '3aae5733d5dfa46cc214dcd592d0f5361a3f1005'
+      APK_BLOB: '6f1aaf82e0a75f26660b5e7addbc7726431eddfc'
+    steps:
+      - name: Verify signed binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$APK_BLOB" --jq .content | base64 --decode > oneul-hankan-0.1.7-test.apk
+          printf '%s\n' 'e0d95ccd688fe0022d91c67a6e53397289e3840d75d73426cb22f6870690401c  oneul-hankan-0.1.7-test.apk' > oneul-hankan-0.1.7-test.apk.sha256
+          sha256sum -c oneul-hankan-0.1.7-test.apk.sha256
+      - name: Publish pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v0.1.7-test oneul-hankan-0.1.7-test.apk oneul-hankan-0.1.7-test.apk.sha256 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --prerelease --title "오늘한칸 0.1.7 테스트 (운동 습관 위젯)" --notes "홈 화면 2×2 운동 습관 위젯, 설정·백업 → 위젯 운동 목표(없음 또는 주 1~7회), 완료일 집계 및 목표 초과 표시. Android 8 이상, API 36, 기존 pilot 패키지·동일 서명 versionCode 8. JSON 백업 후 삭제 없이 업데이트하고 앱을 한번 실행한 뒤 위젯 추가. 계산 및 APK 추출 자산 자동 테스트, Gradle 빌드와 미서명 AAB 검증 완료. 실제 런처 크기/갱신 및 휴대폰 설치는 사용자 테스트 필요. Google Play 미출시."
+          gh release view v0.1.7-test --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets
