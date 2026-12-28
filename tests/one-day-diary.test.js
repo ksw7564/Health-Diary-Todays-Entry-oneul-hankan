@@ -107,3 +107,21 @@ const simulated={style:{},offsetWidth:96,offsetHeight:48,clientHeight:46,scrollH
 ctx.simulated=simulated;run('fitExerciseName(simulated)');assert.equal(simulated.style.height,'74px');assert.equal(simulated.value,'케이블 푸쉬다운');
 simulated.scrollHeight=32;run('fitExerciseName(simulated)');assert.equal(simulated.style.height,'48px');
 console.log('PASS exercise name wrapping: soft wrap, fit height and unchanged original name.');
+
+// Approved layout and addition flow: retain one blank editable row and preserve existing input.
+const cardHtml=els.get('exerciseList').innerHTML;
+assert(cardHtml.indexOf('log-exercise-head')<cardHtml.indexOf('log-labels'));
+assert(cardHtml.indexOf('log-name')<cardHtml.indexOf('data-field="kg"'));
+assert(!/log-left|log-right|log-header|cardio-lifting-labels/.test(js+css));
+assert(html.indexOf('id="exerciseList"')<html.indexOf('id="addExercise"'));
+assert(html.indexOf('id="exerciseList"')<html.indexOf('id="catalogAdd"'));
+assert(html.includes('<span>이름 검색</span>')&&html.includes('<span>그림 선택</span>'));
+run('openEditor("new",null,todayKey());');
+els.get('addExercise').onclick();els.get('addExercise').onclick();assert.equal(run('draft.exercises.length'),1);
+run('draft.exercises[0].name="벤치프레스";draft.exercises[0].groups[0]={kg:40,reps:10,count:3};renderEditor()');
+els.get('addExercise').onclick();assert.equal(run('draft.exercises.length'),2);els.get('addExercise').onclick();assert.equal(run('draft.exercises.length'),2);
+assert.equal(run('draft.exercises[0].groups[0].kg'),40);
+run('draft.exercises=Array.from({length:30},(_,i)=>({name:i===29?"":"스쿼트",groups:[{kg:40,reps:10,count:1}]}));renderEditor()');
+assert(!els.get('addExercise').disabled&&!els.get('catalogAdd').disabled);els.get('addExercise').onclick();assert.equal(run('draft.exercises.length'),30);run('draft.exercises[29].name="스쿼트";updateExerciseAddButtons()');assert(els.get('addExercise').disabled&&els.get('catalogAdd').disabled);
+const logo=fs.readFileSync(path.join(root,'assets/oneul-hankan-icon.svg'),'utf8');assert(html.includes('assets/oneul-hankan-icon.svg'));assert(logo.includes('M24,23H84')&&logo.includes('M29,63H79'));
+console.log('PASS selected exercise header layout, equal bottom add controls, blank reuse, 30-exercise cap, logo asset.');

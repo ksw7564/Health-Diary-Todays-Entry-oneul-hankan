@@ -2,7 +2,7 @@
 오늘한칸 앱 만들기
 
 # 오늘한칸 (Today’s Entry)
-달력을 중심으로 한 개인 웨이트·유산소 운동 기록 웹앱의 테스트 버전입니다. 현재 구현 기준은 v13.1입니다. 웹은 브라우저에서 실행됩니다. Android 0.1.4-test 실기기용 APK를 별도로 제작했으며 Google Play에는 출시하지 않았습니다.
+달력을 중심으로 한 개인 웨이트·유산소 운동 기록 웹앱의 테스트 버전입니다. 현재 구현 기준은 v13.1입니다. 웹은 브라우저에서 실행됩니다. Android 0.1.5-test 실기기용 APK를 별도로 제작했으며 Google Play에는 출시하지 않았습니다.
 
 ## 최종 목표 및 진행 상태
 
@@ -27,11 +27,13 @@
 
 **2026-12-28 종목명 가독성:** 모바일 종목명은 띄어쓰기 단위로 줄바꿈하고 긴 이름은 입력칸 높이를 자동 조절한다. 원래 이름·검색·저장값은 변경하지 않는다. 360px·393px·720px에서 242종목(총 726사례) 검사, 잘림 0건·폭에 들어가는 단어의 중간 끊김 0건. 모바일 숫자 입력 칸 최소 44px(검사 화면 기준). 괄호가 붙은 긴 이름은 괄호 앞에서 줄바꿈될 수 있다.
 
-## Android 0.1.4-test 설치 및 개발
+**2026-12-28 확정 UI·브랜드 (0.1.5-test):** 종목명은 카드 상단, 성장 기록과 삭제는 이름 오른쪽. 중량·횟수·세트는 이름 아래 넓은 가로 입력 칸에 배치한다. 웨이트와 유산소 모두 같은 종목 카드 구조를 사용한다. 종목 추가 아래의 **이름 검색**(돋보기·빈 이름 칸 자동 포커스), **그림 선택**(자체 운동 동작 아이콘·사전)을 같은 연두색·동일 크기로 배치한다. 웹 헤더·Android 설치 아이콘은 자체 제작 달력+미니멀 바벨 벡터로 통일했다. 360·393·720px에서 이름 242종목씩 검사하여 잘림·불필요한 중간 끊김 0건을 다시 확인했다.
 
-**[최신 테스트 APK 바로 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.4-test/oneul-hankan-0.1.4-test.apk)** · [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) · [SHA-256](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.4-test/oneul-hankan-0.1.4-test.apk.sha256)
+## Android 0.1.5-test 설치 및 개발
 
-2026-12-28 빌드. 달력 전용 홈, 1일 1일지, 예정 운동 완료 전환 및 날짜 입력창 간소화·동일 비교 수치 통합·종목명 단어 단위 줄바꿈을 포함한다. 0.1.1/0.1.2/0.1.3-test와 동일한 테스트 ID·서명으로 업데이트 가능하며 설치 전 JSON 백업을 권장한다. Android 8 이상, 표시 이름 **오늘한칸 테스트**. 기존 APK와 Studio 개발 앱은 삭제하지 않고 별도 설치할 수 있다. Android 실기기 설치·실행 검증은 진행 중이다.
+**[최신 테스트 APK 바로 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.5-test/oneul-hankan-0.1.5-test.apk)** · [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) · [SHA-256](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.5-test/oneul-hankan-0.1.5-test.apk.sha256)
+
+2026-12-28 빌드. 달력 전용 홈, 1일 1일지, 예정 운동 완료 전환 및 날짜 입력창의 종목 카드·하단 이름 검색/그림 선택 및 새 달력 바벨 아이콘을 포함한다. 0.1.1~0.1.4-test와 동일한 테스트 ID·서명으로 업데이트 가능하며 설치 전 JSON 백업을 권장한다. Android 8 이상, 표시 이름 **오늘한칸 테스트**. 기존 APK와 Studio 개발 앱은 삭제하지 않고 별도 설치할 수 있다. Android 실기기 설치·실행 검증은 진행 중이다.
 
 웹 v13.1 UI/기능을 그대로 포함한 설치형 Android 테스트 앱을 제작했다. 웹 앱을 여는 링크만 설치하는 형태가 아니라, HTML/CSS/JS 운동 사전·이미지 전체를 앱에 포함하며 인터넷/로그인 없이 로컬 저장을 사용하는 설계다. 초기 운동 자동 생성은 Android에서 끄고 신규 설치는 빈 기록에서 시작한다.
 
@@ -39,12 +41,12 @@
 
 | 방법 | 누구에게 필요한가 | 설명서 |
 | --- | --- | --- |
-| APK 직접 설치 | 휴대폰에서 바로 테스트하는 사용자 | [APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.4-test/oneul-hankan-0.1.4-test.apk) · [APK 설치 가이드](docs/android-apk-install-guide.md) |
+| APK 직접 설치 | 휴대폰에서 바로 테스트하는 사용자 | [APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.5-test/oneul-hankan-0.1.5-test.apk) · [APK 설치 가이드](docs/android-apk-install-guide.md) |
 | GitHub ZIP → Android Studio | 소스를 내려받아 PC에서 직접 빌드·실행하는 개발자 | [GitHub ZIP·Android Studio 실행 가이드 (Windows)](docs/android-studio-github-guide.md) |
 
 GitHub의 **Code → Download ZIP**은 소스 코드이며 APK가 아니다. 압축 해제 후 `android` 폴더를 열고 같은 상위 폴더의 `dist/`를 유지한다. 별도의 APK 다운로드나 Git 설치는 필요하지 않다.
 
-- 설치형 0.1.4-test APK는 `com.ksw7564.oneulhankan.test.pilot`(versionCode 5), Studio 개발 앱은 `com.ksw7564.oneulhankan.test.dev`, 최초 0.1.0-test APK는 `com.ksw7564.oneulhankan.test`로 구분된다. 기존 데이터를 삭제하지 않는다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
+- 설치형 0.1.5-test APK는 `com.ksw7564.oneulhankan.test.pilot`(versionCode 6), Studio 개발 앱은 `com.ksw7564.oneulhankan.test.dev`, 최초 0.1.0-test APK는 `com.ksw7564.oneulhankan.test`로 구분된다. 기존 데이터를 삭제하지 않는다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
 - 웹 기록은 JSON 백업으로 옮길 수 있으며 웹·Android 자동 동기화, 운동 독려/동일 종목 비교 알림은 아직 미구현.
 - [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
 
@@ -74,7 +76,7 @@ Windows에서 `python` 대신 `py` 명령을 사용하는 환경이면 마지막
 
 ## 기능과 데이터
 - 월간 달력, 날짜별 예정/완료 운동, 운동 복제 및 수정
-- 종목·중량·횟수·세트 가로 입력, 동일 세트 묶기 및 나누기
+- 종목명 상단, 중량·횟수·세트 가로 입력, 동일 세트 묶기 및 나누기
 - 이전 운동 검색 및 종목별 이전 기록 비교, 저장 후에도 비교 표시
 - 초기 가상 운동 9개 묶음은 7개 날짜별 일지로 최초 1회 저장 (2026-12-25 개선); 기존 저장 기록 보존, 수정·삭제·복제 가능
 - 사용자 기록은 브라우저 localStorage에만 저장되며 JSON 백업으로 옮길 수 있습니다. 소스 저장소에 개인 운동 기록이나 계정 인증정보를 커밋하지 않습니다.
@@ -118,7 +120,7 @@ Windows에서 `python` 대신 `py` 명령을 사용하는 환경이면 마지막
 이 파일에는 개인 운동 기록이 포함되어 있지 않습니다. 초기 테스트 운동은 브라우저에서 최초 진입할 때만 오늘 날짜를 기준으로 일반 기록에 저장되며, 이 파일은 그 샘플을 고정 날짜로 테스트할 때 사용하는 독립 JSON 파일입니다.
 
 ## v6 — 운동 종목 그림 선택 (1-1)
-- 당시 운동 입력창의 공통 버튼 또는 종목별 그림 선택을 제공했습니다. 현재는 공통 종목 검색·그림 선택만 사용합니다(2026-12-28).
+- 당시 운동 입력창의 공통 버튼 또는 종목별 그림 선택을 제공했습니다. 현재는 하단 종목 추가의 이름 검색·그림 선택과 종목명 직접 검색을 사용합니다(2026-12-28).
 - 가슴/등/하체/어깨/팔/복부로 구분한 20종목의 개별 동작 그림과 정확한 명칭, 기구 유형을 표시합니다.
 - 그림 카드를 선택하면 종목 이름이 입력되며, 기존 종목의 이름만 바꿀 때는 이미 입력한 세트 값을 보존합니다.
 - 직접 입력과 이전 기록 비교, 복제, 기존 JSON 백업 형식은 그대로 유지합니다.

@@ -485,32 +485,29 @@ function fitExerciseNames(){
 }
 if(typeof window!=='undefined')window.addEventListener?.('resize',()=>{if($('editor').open)fitExerciseNames()});
 function renderEditor(){
-  const mixed=draft.exercises.some(isCardio);
-  const labels='<div class="log-cols"><span>중량(kg)</span><span>횟수</span><span>세트</span><span></span></div>';
-  const head='<div class="log-header"><span>종목</span>'+(mixed?'<span>운동 기록</span>':labels)+'</div>';
-  $('exerciseList').innerHTML=head+draft.exercises.map((e,i)=>{
+  const labels='<div class="log-cols log-labels"><span>중량(kg)</span><span>횟수</span><span>세트</span><span></span></div>';
+  $('exerciseList').innerHTML=draft.exercises.map((e,i)=>{
     const previous=previousMarkup(e);
     const saved=mode==='edit'&&!mergeIds.length&&getById(draft.id)?.status==='done';
     const growth=saved&&getById(draft.id).exercises.some(x=>progressExerciseKey(x)===progressExerciseKey(e))?'<button class="log-action progress-exercise-link" type="button" data-editor-progress="'+esc(progressExerciseKey(e))+'" aria-label="'+esc(e.name)+' 성장 기록">성장 기록</button>':'';
-    const left='<div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" wrap="soft" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명 검색" aria-controls="inline-suggestions-'+i+'">'+esc(e.name)+'</textarea>'+(isCardio(e)?'<span class="cardio-badge">유산소</span>':'')+'<button class="log-delete exercise-remove danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>×</button>'+growth+'</div>';
+    const header='<div class="log-exercise-head"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" wrap="soft" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명 검색" aria-controls="inline-suggestions-'+i+'">'+esc(e.name)+'</textarea>'+(isCardio(e)?'<span class="cardio-badge">유산소</span>':'')+growth+'<button class="log-delete exercise-remove danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>×</button></div>';
     const comparison='<div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div>';
     const inline='<div class="inline-suggestions" id="inline-suggestions-'+i+'" data-inline-list="'+i+'" role="region" aria-label="종목 '+(i+1)+' 추천 목록" hidden></div>';
-    if(isCardio(e))return '<div class="log-exercise">'+left+'<div class="log-right">'+renderCardioFields(e,i)+comparison+'</div>'+inline+'</div>';
+    if(isCardio(e))return '<div class="log-exercise">'+header+inline+'<div class="log-body">'+renderCardioFields(e,i)+comparison+'</div></div>';
     const total=totalGroups(e);
     const rows=e.groups.map((g,j)=>{
       const input=(field,label,mode,max,step,min)=>'<input class="log-number" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' '+label+'" data-field="'+field+'" data-i="'+i+'" data-j="'+j+'" type="number" inputmode="'+mode+'" min="'+min+'" max="'+max+'" step="'+step+'" required value="'+esc(g[field])+'">';
       return '<div class="log-cols log-row">'+input('kg','중량','decimal',9999,'0.01',0)+input('reps','횟수','numeric',999,1,1)+input('count','세트','numeric',30,1,1)+'<button class="log-delete danger" data-edit="removeGroup" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' 삭제"'+(e.groups.length===1?' disabled':'')+'>×</button></div>';
     }).join('');
     const controls='<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>세트 나누기</button></div>';
-    return '<div class="log-exercise">'+left+'<div class="log-right">'+(mixed?'<div class="cardio-lifting-labels">'+labels+'</div>':'')+rows+controls+comparison+'</div>'+inline+'</div>';
+    return '<div class="log-exercise">'+header+inline+'<div class="log-body">'+labels+rows+controls+comparison+'</div></div>';
   }).join('');
   fitExerciseNames();
-  $('addExercise').disabled=draft.exercises.length>=30;
-  $('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());
+  updateExerciseAddButtons();
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
-  if(field==='name'){fitExerciseName(t);draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison();renderInlineSuggestions(Number(i));}
+  if(field==='name'){fitExerciseName(t);draft.exercises[i].name=t.value;updateExerciseAddButtons();refreshComparison();renderInlineSuggestions(Number(i));}
   else if(field.startsWith('cardio-')){
     const ex=draft.exercises[i],k=field.slice(7);
     if(!isCardio(ex)||!Object.prototype.hasOwnProperty.call(ex.cardio,k)||k==='id')return;
@@ -559,7 +556,16 @@ $('exerciseList').addEventListener('click',e=>{
   const selector=edit==='addSet'?'[data-field="kg"][data-i="'+i+'"][data-j="'+(ex.groups.length-1)+'"]':edit==='split'?'[data-field="kg"][data-i="'+i+'"][data-j="0"]':'[data-field="name"][data-i="'+Math.min(Number(i),draft.exercises.length-1)+'"]';
   $('exerciseList').querySelector(selector)?.focus({preventScroll:true});
 });
-$('addExercise').onclick=()=>{if(draft.exercises.length<30){draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});renderEditor();$('exerciseList').querySelector('[data-field="name"][data-i="'+(draft.exercises.length-1)+'"]').focus()}};
+function updateExerciseAddButtons(){
+  const full=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());
+  $('addExercise').disabled=full;$('catalogAdd').disabled=full;
+}
+$('addExercise').onclick=()=>{
+  if(!draft)return;
+  let i=draft.exercises.findIndex(e=>!e.name.trim());
+  if(i<0){if(draft.exercises.length>=30)return;i=draft.exercises.length;draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});renderEditor();}
+  $('exerciseList').querySelector('[data-field="name"][data-i="'+i+'"]')?.focus();
+};
 // Search and register exact movements, without changing the saved workout schema.
 let catalogTarget=null, catalogGroup='가슴',catalogBaseGroup='가슴',catalogQuery='',catalogRegistering=false;
 const catalogItems=()=>[...ExerciseCatalog.items,...customExercises];
@@ -626,7 +632,7 @@ function renderInlineSuggestions(i){
   list.hidden=false;
 }
 $('exerciseList').addEventListener('compositionend',e=>{
-  const t=e.target;if(t.dataset.field==='name'&&draft?.exercises[Number(t.dataset.i)]){draft.exercises[Number(t.dataset.i)].name=t.value;refreshComparison();renderInlineSuggestions(Number(t.dataset.i));}
+  const t=e.target;if(t.dataset.field==='name'&&draft?.exercises[Number(t.dataset.i)]){draft.exercises[Number(t.dataset.i)].name=t.value;fitExerciseName(t);updateExerciseAddButtons();refreshComparison();renderInlineSuggestions(Number(t.dataset.i));}
 });
 $('exerciseList').addEventListener('focusin',e=>{
   const t=e.target;if(t.dataset.field==='name')renderInlineSuggestions(Number(t.dataset.i));

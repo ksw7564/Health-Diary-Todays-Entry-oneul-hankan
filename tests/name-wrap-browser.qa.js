@@ -4,6 +4,9 @@
   openEditor('new',null,todayKey());
   const names=ExerciseCatalog.items.map(item=>item.name);
   draft.exercises=names.map(name=>({name,groups:[{kg:40,reps:10,count:3}]}));
+  // Model a saved record in memory only to include the growth action beside every name.
+  const fixture={id:draft.id,date:draft.date,name:'검증용',status:'done',note:'',exercises:names.map(name=>({name,sets:[{kg:40,reps:10}]}))};
+  entries=[...entries,fixture];mode='edit';
   renderEditor();
   fitExerciseNames();
   const fields=Array.from(document.querySelectorAll('.log-name'));
