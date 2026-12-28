@@ -17,7 +17,7 @@ clickDate(today);assert.equal(run('mode'),'edit');assert.equal(run('draft.id'),i
 run('draft.exercises.push({name:"랫 풀다운",groups:[{kg:35,reps:12,count:3}]})');submit();assert.equal(run('entries.length'),1);assert.equal(run('entries[0].exercises.length'),2);
 clickDate(today);assert.equal(run('draft.id'),id);assert.equal(run('mode'),'edit');els.get('editor').close();
 assert(!els.has('dayBody')&&!els.has('dayLabel'));
-clickDate(yesterday);assert.equal(run('mode'),'new');assert.equal(els.get('editorHistory').hidden,false);els.get('editorHistory').onclick();assert(els.get('historyDialog').open);assert(els.get('historyList').innerHTML.includes('복제로 교체'));els.get('historyDialog').close();fill('하체','스쿼트');submit();assert.equal(run('entries.length'),2);
+clickDate(yesterday);assert.equal(run('mode'),'new');assert.equal(els.get('routineSearchHint').hidden,false);assert(els.get('routineSuggestions').hidden);fill('하체','스쿼트');submit();assert.equal(run('entries.length'),2);
 clickDate(yesterday);assert.equal(run('mode'),'edit');assert.equal(els.get('workDate').value,yesterday);const pastId=run('draft.id');els.get('workName').value='하체 수정';submit();assert.equal(run('diariesOn(shift(todayKey(),-1))[0].id'),pastId);
 clickDate(tomorrow);assert.equal(run('draft.status'),'plan');fill('예정 운동','스쿼트');submit();assert.equal(run('diariesOn(shift(todayKey(),1))[0].status'),'plan');
 clickDate(tomorrow);assert.equal(run('mode'),'edit');assert.equal(run('draft.status'),'plan');
@@ -50,8 +50,8 @@ assert(!/heroAdd|heroHistory|historyContext|data-do="history"|이 운동으로 �
 assert(!/\.hero(?:-actions|-button)?\b/.test(css));
 assert(html.indexOf('class="card calendar"')<html.indexOf('id="notice"'));
 assert(html.indexOf('class="legend"')<html.indexOf('class="analysis-actions"'));
-assert(html.includes('id="editorHistory"'));assert(!/dayBody|dayLabel|class="card day"/.test(html));assert(!/dayBody|dayLabel|day-actions/.test(js));assert(!/\.day-actions|\.recent\b|\.layout\b/.test(css));
-console.log('PASS calendar-first: no header buttons, dead CSS/JS or main history action; editor history remains; legend precedes feedback and analysis.');
+assert(html.includes('id="catalogAdd"'));assert(!/editorHistory|historyDialog|historySearch|historyList|catalog-replace|data-catalog-row/.test(html+js+css));assert(!/openHistory|renderHistory|historyLimit/.test(js));assert(!/dayBody|dayLabel|class="card day"/.test(html));assert(!/dayBody|dayLabel|day-actions/.test(js));assert(!/\.day-actions|\.recent\b|\.layout\b/.test(css));
+console.log('PASS calendar-first: no header buttons, dead CSS/JS or main history action; title recommendations remain; legend precedes feedback and analysis.');
 
 // Zero-record date and direct plan-to-completed change: no second home card, no write until submit.
 els.get('legacyDialog').close();run('save(entries.filter(x=>x.date!==todayKey()))');
@@ -65,8 +65,12 @@ els.get('workNote').value='실제 운동 메모';submit();assert.equal(run('diar
 clickDate(today);assert(els.get('exerciseList').innerHTML.includes('data-editor-progress'));assert(els.get('editorActions').innerHTML.includes('운동 삭제'));approve=false;clickAction('delete');assert.equal(run('diariesOn(todayKey()).length'),1);approve=true;clickAction('delete');assert.equal(run('diariesOn(todayKey()).length'),0);assert(!els.get('editor').open);
 // Graph point jumps directly to editor, not old home pane.
 run('openProgress()');els.get('progressDetail').onclick({target:{closest:s=>s==='[data-progress-jump]'?{dataset:{progressJump:yesterday}}:null}});assert(els.get('editor').open);assert.equal(els.get('workDate').value,yesterday);els.get('editor').close();
-// Both prior-workout paths: cancellation protects unsaved inputs. No storage write until save.
-clickDate(today);fill('가슴','스쿼트');els.get('workNote').value='임시 메모';els.get('editorHistory').onclick();const unsaved=store.get('calendar-lift-v1');
-approve=false;els.get('historyList').onclick({target:{closest:s=>s==='[data-history]'?{dataset:{history:pastId}}:null}});assert.equal(els.get('workNote').value,'임시 메모');assert.equal(run('draft.exercises[0].name'),'스쿼트');assert(els.get('historyDialog').open);
-approve=true;els.get('historyList').onclick({target:{closest:s=>s==='[data-history]'?{dataset:{history:pastId}}:null}});assert(!els.get('historyDialog').open);assert.equal(els.get('workDate').value,today);assert.equal(store.get('calendar-lift-v1'),unsaved);
-console.log('PASS calendar-only: direct saved edit, inline record actions, plan start on same ID, cancel/delete, progress date jump, protected history copy, legacy modal only.');
+// Title-based prior-workout selection is the single entry point; protect draft inputs.
+clickDate(today);fill('하체','스쿼트');els.get('workNote').value='임시 메모';els.get('workName').oninput();const unsaved=store.get('calendar-lift-v1');
+assert(els.get('routineSuggestions').innerHTML.includes(pastId));assert(!els.get('routineSuggestions').hidden);
+const selectRoutine=()=>els.get('routineSuggestions').onclick({target:{closest:s=>s==='[data-routine-id]'?{dataset:{routineId:pastId}}:null}});
+approve=false;selectRoutine();assert.equal(els.get('workNote').value,'임시 메모');assert.equal(run('draft.exercises[0].name'),'스쿼트');assert(!els.get('routineSuggestions').hidden);
+approve=true;selectRoutine();assert(els.get('routineSuggestions').hidden);assert.equal(els.get('workDate').value,today);assert.equal(store.get('calendar-lift-v1'),unsaved);
+assert(!els.get('exerciseList').innerHTML.includes('그림 선택'));assert(!els.get('exerciseList').innerHTML.includes('catalog-row'));
+run('openCatalog()');assert(els.get('catalogDialog').open);assert.equal(run('catalogTarget'),null);
+console.log('PASS simplified editor: single title lookup, protected copying, shared catalog, no redundant buttons or handlers.');

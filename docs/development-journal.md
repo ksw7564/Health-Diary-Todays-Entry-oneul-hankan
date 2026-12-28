@@ -575,3 +575,14 @@ const diariesOn = date => entries.filter(x => x.date === date);
 - [최신 통합 화면 설계서 (39장)](oneul-hankan-screen-spec.pptx)
 - [앱 전환·출시 준비 체크리스트](release-checklist.md)
 - [Git 커밋 이력](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/commits/main/)
+
+
+## 2026-12-28 | 날짜 기록 입력창의 중복 기능 제거
+
+**요구와 결정.** 날짜를 눌러 기록할 때 종목 아래 그림 선택과 중앙 공통 종목 검색·그림 선택이 중복되고, 오늘의 한칸 제목 추천과 별도 지난 운동 불러오기 역시 중복된다. 두 별도 진입점을 없애 화면을 가볍게 한다. 제목 추천 최대 5건과 종목명 입력 추천은 기존 설계대로 유지한다.
+
+**구현·필사.** HTML의 editorHistory 및 historyDialog 전체를 제거하고 JS의 openHistory, renderHistory, historyLimit, 관련 이벤트를 제거했다. 종목별 catalog-replace 마크업/클릭 분기만 없애되 공통 openCatalog, 검색 결과에서 선택하는 경로, applyHistoryToDraft/confirmHistoryReplacement는 제거하지 않는다. CSS의 전용 선택자도 정리했으며 제목 검색 안내는 mode에 직접 연결했다. 기존 저장 구조와 기록은 변경하지 않았다.
+
+**테스트.** one-day-diary, v13-1-unified-records, v13-stats-filter 테스트 통과. 393×852 브라우저 모의 화면에서 12월 28일 빈 날짜와 가슴·삼두 두 종목 복제, 별도 버튼 부재, 스크롤·고정 저장 영역 확인. 설치형 Android 0.1.2-test는 12월 27일 빌드이며 최신 소스·웹과 구별한다.
+
+**추가 디자인 후보(검토만).** 실제 모바일 화면을 보면 상단 안내 두 문단과 복제 안내, 반복되는 세트 보조 기능/종목 삭제 및 비교 문장이 시각적 밀도를 높인다. 안내 한 줄화, 비교 정보의 간결한 요약, 삭제/나누기 등 보조 동작의 시각적 위계 조정 순으로 검토할 수 있다. 필수 기록 동작은 숨기지 않는다.
