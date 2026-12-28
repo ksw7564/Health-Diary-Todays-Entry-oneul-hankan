@@ -1,0 +1,29 @@
+name: Publish verified 0.1.6 API 36 test APK
+on:
+  push:
+    branches: [apk-pilot-v0.1.6-test]
+    paths: ['.github/workflows/publish-pilot-0.1.6.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: '305f21df60f7edbee654ba5c916fc6af1a63a614'
+      APK_BLOB: 'dcb9995239bd7d42c1754c39545aeb9d482225fd'
+    steps:
+      - name: Verify signed binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$APK_BLOB" --jq .content | base64 --decode > oneul-hankan-0.1.6-test.apk
+          printf '%s\n' '14e4dbe96a9b6f693d35eb7179b00de912832d01b51472459a2b63d8349185f9  oneul-hankan-0.1.6-test.apk' > oneul-hankan-0.1.6-test.apk.sha256
+          sha256sum -c oneul-hankan-0.1.6-test.apk.sha256
+      - name: Publish pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v0.1.6-test oneul-hankan-0.1.6-test.apk oneul-hankan-0.1.6-test.apk.sha256 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --prerelease --title "오늘한칸 0.1.6 테스트 (API 36)" --notes "Android 16(API 36) 대상 SDK 대응, Android 8 이상 설치 가능. 기존 테스트 패키지와 같은 서명, versionCode 7. 앱 삭제 없이 JSON 백업 후 업데이트. Android 시스템 뒤로 가기 및 미저장 일지 확인 대응. 기존 UI와 운동 기능 유지. 실제 기기 설치/시스템 바/키보드/뒤로 가기 검증은 사용자 테스트 필요. Google Play 미출시."
+          gh release view v0.1.6-test --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets
