@@ -1,0 +1,29 @@
+name: Publish verified 0.1.5 test APK
+on:
+  push:
+    branches: [apk-pilot-v0.1.5-test]
+    paths: ['.github/workflows/publish-pilot-0.1.5.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 'b37d4257e347d246b1524be23382ec83e5b2e50b'
+      APK_BLOB: 'f6fd0cc80c9e1e1c406ed38cca4448170548da4f'
+    steps:
+      - name: Verify signed binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$APK_BLOB" --jq .content | base64 --decode > oneul-hankan-0.1.5-test.apk
+          printf '%s\n' '35b75d980141e00667a390b8093461e170d724459f1720acfcf38e4f4c5b84ab  oneul-hankan-0.1.5-test.apk' > oneul-hankan-0.1.5-test.apk.sha256
+          sha256sum -c oneul-hankan-0.1.5-test.apk.sha256
+      - name: Publish pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v0.1.5-test oneul-hankan-0.1.5-test.apk oneul-hankan-0.1.5-test.apk.sha256 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --prerelease --title "오늘한칸 0.1.5 테스트" --notes "확정 UI: 종목명 카드 상단, 숫자 입력 아래, 하단 이름 검색과 그림 선택 동일 연두색, 자체 달력 미니멀 바벨 런처와 웹 로고 통일. 242종목 × 3화면 이름 검사, 기존 기록 및 유산소 비교 유지. 기존 0.1.1~0.1.4-test와 동일 테스트 패키지 및 서명, versionCode 6. 기존 앱 삭제 없이 JSON 백업 후 업데이트. Android 8 이상, Google Play 미출시. 실제 기기 업데이트는 사용자 테스트 필요."
+          gh release view v0.1.5-test --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets
