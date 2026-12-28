@@ -8,6 +8,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
 import android.view.View;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import android.webkit.ValueCallback;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
@@ -40,14 +42,19 @@ public final class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/assets/index.html";
     private static final int IMPORT = 501, EXPORT = 502, MAX_BACKUP = 5 * 1024 * 1024;
     private WebView web;
+    private Object backCallback;
     private boolean pickerPending;
     private String pendingExport;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(Color.rgb(18,23,21));
-        getWindow().setNavigationBarColor(Color.rgb(18,23,21));
+        // Android 15+ draws system bars over the window. The root supplies
+        // the dark background and padding below handles cutouts, bars and IME.
+        if (Build.VERSION.SDK_INT < 35) {
+            getWindow().setStatusBarColor(Color.rgb(18,23,21));
+            getWindow().setNavigationBarColor(Color.rgb(18,23,21));
+        }
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(18,23,21));
         web = new WebView(this);
@@ -105,6 +112,11 @@ public final class MainActivity extends Activity {
         // The two methods can only be called by packaged content; external navigation/frames/network are blocked.
         web.addJavascriptInterface(new LocalFiles(),"OneulFiles");
         web.loadUrl(HOME);
+        // Android 13+ predictive back dispatch must pass through our WebView
+        // dialog handling instead of exiting directly on target API 36.
+        if (Build.VERSION.SDK_INT >= 33) {
+            backCallback = BackApi33.register(this);
+        }
     }
 
     private static boolean allowed(Uri u) {
@@ -191,12 +203,31 @@ public final class MainActivity extends Activity {
             }catch(Exception e){showStatus("JSON 백업을 읽지 못했어요. 5MB 이하 파일인지 확인해 주세요.");}
         }});
     }
-    @Override public void onBackPressed() {
-        if(web==null){super.onBackPressed();return;}
+    // Keep references to API 33 classes isolated for Android 8–12 devices.
+    private static final class BackApi33 {
+        static Object register(final MainActivity activity) {
+            OnBackInvokedCallback callback = new OnBackInvokedCallback() {
+                @Override public void onBackInvoked() { activity.handleBack(); }
+            };
+            activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback);
+            return callback;
+        }
+        static void unregister(MainActivity activity, Object callback) {
+            activity.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((OnBackInvokedCallback) callback);
+        }
+    }
+    @Override public void onBackPressed() { handleBack(); }
+    private void handleBack() {
+        if(web==null){finish();return;}
         if(web.getUrl()!=null&&!web.getUrl().startsWith(HOME)&&web.canGoBack()){web.goBack();return;}
         web.evaluateJavascript("window.oneulBack ? window.oneulBack() : false",new ValueCallback<String>(){public void onReceiveValue(String value){if(!"true".equals(value))finish();}});
     }
     @Override protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= 33 && backCallback != null) {
+            BackApi33.unregister(this, backCallback);
+            backCallback = null;
+        }
         io.shutdown();
         if(web!=null){web.removeJavascriptInterface("OneulFiles");web.destroy();web=null;}
         super.onDestroy();

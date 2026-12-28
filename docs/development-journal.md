@@ -466,7 +466,7 @@ for (const set of sets) weight += set.kg * set.reps;
 
 **라이선스 검사.** 원본 Open Exercise Illustrations 고정 커밋의 CC0 1.0 원문과 출처 매핑 242건 일치, 누락/중복 0, APK 17개 WebP와 라이선스·출처 2개 파일을 byte-for-byte 대조. 상업적 사용/수정/배포가 허용되는 공개 라이선스이지만 제3자 권리 및 동작 정확성 보증은 아니다. AI 생성·동작 식별용임을 명시하고, 정식 출시 전 개별 이미지 육안 검수 및 권리 확인 항목을 남겼다. [검사 보고서](image-license-audit.md).
 
-**화면 설계서.** [최신 통합 화면 설계서 (40장)](oneul-hankan-screen-spec.pptx) 37~39장에 설치형 앱, Studio 실행·테스터 안내, 이미지 감사 및 남은 검증을 추가했다.
+**화면 설계서.** [최신 통합 화면 설계서 (41장)](oneul-hankan-screen-spec.pptx) 37~39장에 설치형 앱, Studio 실행·테스터 안내, 이미지 감사 및 남은 검증을 추가했다.
 
 **다음 작업.** Android 실제 휴대폰·지인 테스트, 피드백에 따라 수정. 운동 독려 및 지난 동일 종목 대비 감소/변화 알림은 별도 최종 목표, 실제 출시·서명/AAB·스토어 심사·권한은 출시 전 점검.
 
@@ -574,7 +574,7 @@ const diariesOn = date => entries.filter(x => x.date === date);
 - [v12 성장 기록 기능 명세](v12-progress-spec.md)
 - [v13 운동량 통계 및 부위 필터 명세](v13-stats-filter-spec.md)
 - [v13.1 일반 기록 통합 최신 명세](v13-1-unified-records-spec.md)
-- [최신 통합 화면 설계서 (40장)](oneul-hankan-screen-spec.pptx)
+- [최신 통합 화면 설계서 (41장)](oneul-hankan-screen-spec.pptx)
 - [앱 전환·출시 준비 체크리스트](release-checklist.md)
 - [Git 커밋 이력](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/commits/main/)
 
@@ -628,3 +628,17 @@ const diariesOn = date => entries.filter(x => x.date === date);
 **필사·개발 예정.** 기존 1일 1일지의 완료 날짜를 월/주 단위로 중복 없이 집계한다. 주간 목표가 있을 때 실제 완료일 수를 분자로 그대로 쓴다. 분자가 목표보다 크면 초과 달성, 같으면 달성, 작으면 진행 상태다. Android 위젯에서 기록/목표/주 경계 변경 시 갱신하는 방법 및 크기별 글자 잘림을 검증할 예정이다. 사용자 요청에 따라 입력 피로도 개선 항목은 완료로 바꾸었다. 실제 기기 터치 수와 사용성 측정은 아직 완료하지 않았으므로 출시 검증에 남긴다.
 
 **변경 범위.** README, 최신 기능 명세, 개발일기, 출시 체크리스트, 확정 이미지와 기존 통합 화면설계서만 갱신. 앱 코드·웹 배포 및 APK는 변경 없음.
+
+## 2026-12-28 | Android 16(API 36) 대응 및 Google Play 출시 준비 (0.1.6-test)
+
+**문제·조사.** 사용자가 지인 테스트부터 Play 출시까지 진행하고 싶다고 요청했다. 신규 앱의 현재 targetSdk 요구가 36으로 올라갔으나 기존 테스트 APK는 35였다. SDK만 숫자 변경하면 Android 16 동작·Gradle 호환 문제가 발생할 수 있어 [API 정책](https://support.google.com/googleplay/android-developer/answer/11926878?hl=ko) 및 [AGP 호환표](https://developer.android.com/build/releases/agp-8-10-0-release-notes), [Android 16 동작 변경](https://developer.android.com/about/versions/16/behavior-changes-16)을 확인했다.
+
+**채택·필사.** compileSdk/targetSdk를 36으로 변경하고 minSdk 26을 보존했다. AGP 8.7.3→8.10.1 / Wrapper 8.9→8.11.1 / Build-Tools 36.0.0 / JDK17. `android/build-versions.properties`를 추가하여 빌드 버전/SDK/패키지 ID를 Gradle과 pilot 직접 빌드가 함께 읽도록 한다. Gradle 개발용 ID(.test.dev) 및 기존 pilot ID(.test.pilot), 서명 유지. 정식 후보 ID com.ksw7564.oneulhankan은 별도 저장 공간으로 최초 Play 업로드 전에 본인 확인이 필요하다.
+
+**Android 동작 대응.** 기존 시스템바·카메라 영역·IME 인셋 padding을 유지하고 Android 15 이상에서는 앱 루트 배경을 사용한다. API 33 이상 OnBackInvokedCallback을 등록해 WebView의 열린 창 닫기/미저장 내용 확인을 거치며 API 26~32 기존 경로도 유지한다. 콜백 등록 해제는 onDestroy에서 처리. 여기에 Android 추출 자산 테스트로 변경 취소 시 편집 유지, 확인 시 기존 저장값 유지 검사를 추가했다. 앱의 정식 AAB에서만 테스트 배지를 제거한다. 그 외 웹 UI, 운동 스키마·서버 구조와 미구현 위젯은 변경하지 않는다.
+
+**검증.** 공식 SDK 36/Build-Tools 압축 체크섬, JDK17/Gradle 8.11.1 체크섬 확인. pilot APK 0.1.6-test(versionCode 7) 서명·정렬·ZIP, min26/target36 확인: SHA-256 14e4dbe96a9b6f693d35eb7179b00de912832d01b51472459a2b63d8349185f9. Gradle assembleDebug/bundleRelease 실행 성공, release bundletool validate 및 package/targetSdk 확인. AAB는 미서명. 25개 웹 자산은 정식 AAB의 테스트 배지 제거를 제외하고 APK/개발 APK/AAB에서 일치하며 native .so 라이브러리 없음. 입력·복제·저장·초기 빈 달력·검색·비교·백업·통계/필터·Android 뒤로 가기 확인 로직 자동 테스트 통과. 실제 Android 16/이전 기기의 시스템 바·키보드·뒤로 가기·파일 선택기는 사용자 테스트 필요.
+
+**출시 방향.** Google Play 개발자 계정 25달러 1회 등록비 및 신규 개인 계정 12명/연속 14일 비공개 테스트, AAB·정식 업로드 키, 개인정보 정책·데이터 안전성·건강 앱 신고를 확인했다. 지인 GitHub 테스트와 Play 테스트는 별개. 아이콘/소개 그래픽, 앱 소개 문구·정책 초안 및 상세 Windows/Play 단계 문서를 준비하되, 사용자 연락처 공개 및 결제·계정등록·정식 서명/업로드·심사는 진행하지 않았다. 242개 이미지 권리/동작 최종 육안 검수와 실제 기기 스크린샷은 출시 전 남겨둔다.
+
+**문서.** [출시 상세 가이드](google-play-release-guide.md), [개인정보처리방침 초안](google-play-privacy-draft.md), [출시 체크리스트](release-checklist.md), [통합 화면설계서 41장](oneul-hankan-screen-spec.pptx). 과거 UI 변경 이력은 그대로 보존한다.

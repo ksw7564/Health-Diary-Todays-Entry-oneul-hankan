@@ -23,4 +23,14 @@ assert(els.get('statsCards').innerHTML.includes('400kg'));
 run('setBodyFilter("가슴")');assert(els.get('bodyFilterOpen').textContent.includes('1일'));
 assert(window.oneulBack());assert(!els.get('statsDialog').open);
 assert(!window.oneulBack());
-console.log('PASS packaged startup blank, Android bridge export/import, existing validation & confirmation, invalid backup protection, Korean data, calendar and totals, filter and back behavior.');
+// Android system back must keep an unsaved draft on Cancel.
+run('openEditor("edit",entries[0],entries[0].date)');
+els.get('workNote').value='저장하지 않은 변경';
+approve=false;
+assert(window.oneulBack());assert(els.get('editor').open);
+assert.equal(data.get('calendar-lift-v1'),saved);
+approve=true;
+assert(window.oneulBack());assert(!els.get('editor').open);
+assert.equal(data.get('calendar-lift-v1'),saved);
+assert(!window.oneulBack());
+console.log('PASS packaged startup blank, Android bridge export/import, existing validation & confirmation, invalid backup protection, Korean data, calendar and totals, filter, back behavior, unsaved draft protection.');

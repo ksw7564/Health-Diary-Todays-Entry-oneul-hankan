@@ -1,20 +1,23 @@
 plugins { id 'com.android.application' }
 
+def versions = new Properties()
+rootProject.file('build-versions.properties').withInputStream { versions.load(it) }
+
 android {
     namespace 'com.ksw7564.oneulhankan.test'
-    compileSdk 35
-    buildToolsVersion '35.0.0'
+    compileSdk versions.getProperty('compileSdk').toInteger()
+    buildToolsVersion versions.getProperty('buildToolsVersion')
     defaultConfig {
-        applicationId 'com.ksw7564.oneulhankan.test'
-        minSdk 26
-        targetSdk 35
-        versionCode 6
-        versionName '0.1.5-test'
+        applicationId versions.getProperty('applicationId')
+        minSdk versions.getProperty('minSdk').toInteger()
+        targetSdk versions.getProperty('targetSdk').toInteger()
+        versionCode versions.getProperty('versionCode').toInteger()
+        versionName versions.getProperty('versionName')
     }
     buildTypes {
         debug {
-            applicationIdSuffix '.dev'
-            versionNameSuffix '-dev'
+            applicationIdSuffix versions.getProperty('debugSuffix')
+            versionNameSuffix '-test-dev'
         }
         release { minifyEnabled false }
     }
@@ -51,5 +54,22 @@ def prepareWebAssets = tasks.register('prepareWebAssets') {
         html.setText(markup, 'UTF-8')
     }
 }
-android.sourceSets.main.assets.srcDir(generatedAssets)
-tasks.named('preBuild').configure { dependsOn(prepareWebAssets) }
+// Keep the test badge in debug/pilot builds; a Play release must not be labeled a test app.
+def generatedReleaseAssets = layout.buildDirectory.dir('generated/releaseWebAssets')
+def prepareReleaseWebAssets = tasks.register('prepareReleaseWebAssets') {
+    dependsOn(prepareWebAssets)
+    inputs.dir(generatedAssets)
+    outputs.dir(generatedReleaseAssets)
+    doLast {
+        def target = generatedReleaseAssets.get().asFile
+        delete(target)
+        copy { from(generatedAssets); into(target) }
+        def html = new File(target, 'web/index.html')
+        def markup = html.getText('UTF-8')
+        assert markup.contains(' <small>Android 테스트</small>')
+        html.setText(markup.replace(' <small>Android 테스트</small>', ''), 'UTF-8')
+    }
+}
+android.sourceSets.debug.assets.srcDir(generatedAssets)
+android.sourceSets.release.assets.srcDir(generatedReleaseAssets)
+tasks.named('preBuild').configure { dependsOn(prepareWebAssets, prepareReleaseWebAssets) }

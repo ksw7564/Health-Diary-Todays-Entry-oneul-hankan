@@ -7,20 +7,33 @@ sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
 : "${ANDROID_SIGNING_KEYSTORE:?test signing keystore required (not in Git)}"
 : "${ANDROID_SIGNING_STORE_PASS:?test signing password required in environment}"
 alias="${ANDROID_SIGNING_ALIAS:-oneul-pilot}"
-platform="$sdk/platforms/android-35/android.jar"
-tools="$sdk/build-tools/35.0.0"
+properties="$android/build-versions.properties"
+prop() { awk -F= -v key="$1" '$1 == key { print substr($0, index($0,"=")+1); exit }' "$properties"; }
+platform="$sdk/platforms/android-$(prop compileSdk)/android.jar"
+tools="$sdk/build-tools/$(prop buildToolsVersion)"
+min_sdk="$(prop minSdk)"
+test -f "$platform" && test -x "$tools/aapt2" || {
+  echo "Install Android SDK Platform $(prop compileSdk) and Build-Tools $(prop buildToolsVersion)." >&2; exit 1;
+}
 work="$android/build"
 mkdir -p "$work/assets" "$work/classes" "$work/dex"
 # Use a distinct pilot package so old distribution and Studio apps remain intact.
-version="$(python3 -c 'import sys,xml.etree.ElementTree as E; print(E.parse(sys.argv[1]).getroot().get("{http://schemas.android.com/apk/res/android}versionName"))' "$android/app/src/main/AndroidManifest.xml")"
+version="$(prop versionName)-test"
 output="$work/oneul-hankan-$version.apk"
-python3 - "$android/app/src/main/AndroidManifest.xml" "$work/pilot-manifest.xml" "$android/app/src/main/res" "$work/pilot-res" <<'PYBUILD'
+python3 - "$android/app/src/main/AndroidManifest.xml" "$work/pilot-manifest.xml" "$android/app/src/main/res" "$work/pilot-res" "$properties" <<'PYBUILD'
 from pathlib import Path
-import shutil, sys
-src, dest, resources, out = map(Path, sys.argv[1:])
-text = src.read_text()
-assert 'package="com.ksw7564.oneulhankan.test"' in text
-dest.write_text(text.replace('package="com.ksw7564.oneulhankan.test"', 'package="com.ksw7564.oneulhankan.test.pilot"'))
+import shutil, sys, xml.etree.ElementTree as ET
+src, dest, resources, out, properties = map(Path, sys.argv[1:])
+props = dict(line.strip().split("=", 1) for line in properties.read_text().splitlines() if line.strip() and not line.lstrip().startswith("#"))
+ns = "http://schemas.android.com/apk/res/android"
+ET.register_namespace("android", ns)
+manifest = ET.parse(src)
+root = manifest.getroot()
+root.set("package", props["pilotApplicationId"])
+root.set(f"{{{ns}}}versionCode", props["versionCode"])
+root.set(f"{{{ns}}}versionName", props["versionName"] + "-test")
+root.insert(0, ET.Element("uses-sdk", {f"{{{ns}}}minSdkVersion": props["minSdk"], f"{{{ns}}}targetSdkVersion": props["targetSdk"]}))
+manifest.write(dest, encoding="utf-8", xml_declaration=True)
 shutil.copytree(resources, out, dirs_exist_ok=True)
 p = out / "values/strings.xml"
 p.write_text(p.read_text().replace(">오늘한칸<", ">오늘한칸 테스트<"))
@@ -38,7 +51,7 @@ else
 fi
 rm -f "$work/classes.jar"
 (cd "$work/classes" && zip -qr "$work/classes.jar" .)
-"$tools/d8" --lib "$platform" --min-api 26 --output "$work/dex" "$work/classes.jar"
+"$tools/d8" --lib "$platform" --min-api "$min_sdk" --output "$work/dex" "$work/classes.jar"
 cp "$work/base.apk" "$work/unsigned.apk"
 zip -qj "$work/unsigned.apk" "$work/dex/classes.dex"
 "$tools/zipalign" -f 4 "$work/unsigned.apk" "$work/aligned.apk"

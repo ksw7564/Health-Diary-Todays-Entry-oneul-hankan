@@ -14,4 +14,11 @@ window.oneulReceiveBackup=raw=>{
     save(restored,restoredCustom);$('backupDialog').close();render();notice('백업에서 '+restored.length+'건을 복원했어요.');
   }catch{err.textContent='복원하지 못했어요. 이 앱에서 내보낸 JSON 백업인지, 저장 공간을 확인해 주세요.';err.hidden=false;}
 };
-window.oneulBack=()=>{const dialogs=[...document.querySelectorAll('dialog[open]')];if(dialogs.length){dialogs.at(-1).close();return true;}return false;};
+window.oneulBack=()=>{
+  const dialogs=[...document.querySelectorAll('dialog[open]')];
+  if(!dialogs.length)return false;
+  const top=dialogs.at(-1);
+  // Back is consumed even if the user cancels; never exit over an unsaved editor.
+  if(top===$('editor')&&!canSwitchEditor())return true;
+  top.close();return true;
+};

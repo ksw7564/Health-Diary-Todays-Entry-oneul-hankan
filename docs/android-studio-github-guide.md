@@ -2,7 +2,7 @@
 
 **대상:** GitHub에서 소스를 다운로드해 Android Studio로 직접 빌드하고 실행하려는 사람. 이 방법은 APK 파일을 미리 받을 필요가 없으며, Git을 설치하지 않아도 됩니다.
 
-현재 프로젝트: Android 0.1.5-test / 웹 v13.1 / Android SDK 35 / AGP 8.7.3 / Gradle 8.9. 최초 빌드는 인터넷 연결이 필요합니다. Android Studio 버전에 따라 메뉴 이름과 위치가 조금 다를 수 있습니다.
+현재 프로젝트: Android 0.1.6-test / 웹 v13.1 / Android SDK 36 / AGP 8.10.1 / Gradle 8.11.1. 최초 빌드는 인터넷 연결이 필요합니다. Android Studio 버전에 따라 메뉴 이름과 위치가 조금 다를 수 있습니다.
 
 **휴대폰에 전달받은 APK만 설치하려면** [APK 설치 가이드](android-apk-install-guide.md)를 참고하세요.
 
@@ -18,6 +18,7 @@ Health-Diary-Todays-Entry-oneul-hankan-main/
 ├── android/               ← Android Studio에서 열 폴더
 │   ├── settings.gradle
 │   ├── build.gradle
+│   ├── build-versions.properties
 │   ├── gradlew.bat
 │   ├── gradle/
 │   └── app/
@@ -41,13 +42,13 @@ Health-Diary-Todays-Entry-oneul-hankan-main/
 
 ## 3. SDK 및 Gradle 확인 (처음 한 번)
 
-이미 필요한 도구가 설치되어 있고 Gradle Sync가 성공했다면 이 단계는 건너뛰어도 됩니다.
+API 36과 Build-Tools 36.0.0이 이미 설치되어 있고 Gradle Sync가 성공했다면 건너뛰어도 됩니다. AGP 8.10 호환 Android Studio를 사용하세요.
 
-- **Tools → SDK Manager** (또는 설정 검색에서 SDK Manager): SDK Platforms에서 **Android 15.0 / API Level 35**를 설치합니다.
-- SDK Tools 탭에서 **Show Package Details**를 켜고 **Android SDK Build-Tools 35.0.0**, **Android SDK Platform-Tools**를 선택합니다. 가상 기기를 사용할 때는 **Android Emulator**도 설치합니다. Apply/OK 후 필요한 SDK 라이선스를 확인합니다.
-- **File → Settings → Build, Execution, Deployment → Build Tools → Gradle**에서 Gradle JDK를 **JDK 17**로 설정합니다. 목록에 없으면 Download JDK로 17을 설치하거나 지원되는 내장 JDK를 사용합니다. 프로젝트에 이미 Gradle Wrapper가 있어 Gradle 8.9를 별도 설치할 필요가 없습니다.
+- **Tools → SDK Manager** (또는 설정 검색에서 SDK Manager): SDK Platforms에서 **Android 16.0 / API Level 36**를 설치합니다.
+- SDK Tools 탭에서 **Show Package Details**를 켜고 **Android SDK Build-Tools 36.0.0**, **Android SDK Platform-Tools**를 선택합니다. 가상 기기를 사용할 때는 **Android Emulator**도 설치합니다. Apply/OK 후 필요한 SDK 라이선스를 확인합니다.
+- **File → Settings → Build, Execution, Deployment → Build Tools → Gradle**에서 Gradle JDK를 **JDK 17**로 설정합니다. 목록에 없으면 Download JDK로 17을 설치하거나 지원되는 내장 JDK를 사용합니다. 프로젝트에 이미 Gradle Wrapper가 있어 Gradle 8.11.1를 별도 설치할 필요가 없습니다.
 - **File → Sync Project with Gradle Files**를 실행합니다. 메뉴가 보이지 않으면 Shift를 두 번 눌러 해당 동작을 검색합니다.
-- AGP/Gradle 업그레이드 팝업이 나타나도 첫 실행에서는 기존 버전을 유지합니다.
+- 이 저장소는 AGP 8.10.1 / Gradle 8.11.1로 이미 업그레이드했습니다. 임의로 이전 버전으로 변경하지 않습니다.
 
 ## 4. PC 가상 휴대폰(에뮬레이터)에서 실행
 
@@ -56,7 +57,7 @@ Health-Diary-Todays-Entry-oneul-hankan-main/
 1. **View → Tool Windows → Device Manager**를 엽니다 (일부 버전에서는 Tools → Device Manager).
 2. **+ → Create Virtual Device** 또는 **Create Device**를 선택합니다.
 3. Phone에서 Pixel 등 일반적인 휴대폰 모델을 선택하고 Next.
-4. 시스템 이미지에서 **API 35**를 선택합니다. 필요하면 Download를 눌러 다운로드하고 Finish 합니다. 기존 API 26 이상 가상 기기가 있으면 사용할 수도 있습니다.
+4. 시스템 이미지에서 **API 36**를 선택합니다. 필요하면 Download를 눌러 다운로드하고 Finish 합니다. 기존 API 26 이상 가상 기기가 있으면 사용할 수도 있습니다.
 5. Device Manager에서 생성한 기기의 ▶를 눌러 부팅을 기다립니다.
 6. Android Studio 상단 실행 구성에서 **app**, 기기 목록에서 방금 생성한 가상 기기를 선택한 뒤 **Run ▶**을 누릅니다.
 7. 가상 휴대폰에 **오늘한칸 개발**이 열리고 빈 달력이 보이면 정상 실행입니다.
@@ -89,7 +90,7 @@ UI 실행만 할 때는 필요하지 않습니다. Android Studio Terminal을 �
 2. **빌드(Gradle)**: Java/Kotlin을 컴파일하여 DEX 형태로 변환하고, Android 리소스·Manifest·웹 자산을 묶는다. `assembleDebug`는 개발용 APK를 만든다.
 3. **서명**: Android Studio 개발 빌드는 자동 개발용 서명을 사용하고, 테스트 배포·정식 배포는 별도 키로 서명한다. Android는 설치·업데이트 시 서명을 검증한다.
 4. **검증·설치**: APK 서명과 버전, 파일 무결성 검사 후 Android 휴대폰에서 실제 실행한다. Google Play 출시용으로는 일반적으로 서명된 AAB를 제출한다.
-5. **배포**: 소스는 main 브랜치, 설치 파일은 [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) 및 [테스트 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.5-test/oneul-hankan-0.1.5-test.apk)로 안내한다.
+5. **배포**: 소스는 main 브랜치, 설치 파일은 [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) 및 [테스트 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.6-test/oneul-hankan-0.1.6-test.apk)로 안내한다.
 
 이번 배포용 APK는 `android/scripts/build-test-apk.sh`가 Android SDK 도구(aapt2, D8, zipalign, apksigner)를 사용하여 직접 빌드하고 테스트 전용 키로 서명했다. 서명 키/비밀번호는 공개 Git에 올리지 않는다. Studio의 개발 APK와 별도 패키지 ID를 사용한다. APK를 갱신할 때는 같은 테스트 ID·서명, 더 높은 versionCode를 유지해야 실제 데이터에 안전한 업데이트가 가능하다.
 
@@ -100,7 +101,7 @@ UI 실행만 할 때는 필요하지 않습니다. Android Studio Terminal을 �
 | 증상 | 우선 확인 |
 | --- | --- |
 | app 실행 구성 없음 / Run 비활성 | `settings.gradle`이 있는 android 폴더를 제대로 열었는지, Gradle Sync가 끝났는지 확인 |
-| SDK location not found / API 35 없음 | SDK Manager에서 SDK 위치와 API 35, Build-Tools 35.0.0 확인 |
+| SDK location not found / API 36 없음 | SDK Manager에서 SDK 위치와 API 36, Build-Tools 36.0.0 확인 |
 | Android Gradle plugin requires Java 17 | Gradle JDK를 JDK 17로 변경하고 다시 Sync |
 | 디렉터리 ../dist 누락 또는 app.js 읽기 오류 | ZIP 전체를 압축 해제하고 android 옆에 dist가 그대로 존재하는지 확인 |
 | No Devices / 기기 없음 | Device Manager에서 기기를 생성·부팅하거나 USB 디버깅을 허용한 휴대폰 연결 |
@@ -117,19 +118,19 @@ Build 창은 **View → Tool Windows → Build**, Logcat은 **View → Tool Wind
 - JSON 백업과 복원(복원 전 현재 기록 백업), 오프라인 실행, 휴대폰 키보드 및 뒤로 가기.
 - [공통 테스트 체크리스트와 피드백 양식](android-test-guide.md#c-지인에게-테스트를-요청할-내용).
 
-Gradle debug APK 빌드 및 패키지 자산 자동 검증은 완료했습니다. 실제 Windows Android Studio 화면과 개인 휴대폰/에뮬레이터 실행은 사용자 환경에서 확인해야 합니다. 앱 데이터는 GitHub에 자동으로 올라가지 않습니다. ZIP은 소스 스냅샷이므로 이후 새 코드가 필요하면 최신 ZIP을 다시 받아 별도 폴더에 풉니다. 기존 수정 파일과 운동 기록은 먼저 백업하세요.
+API 36 Gradle debug APK 및 미서명 AAB 빌드, 패키지 자산 자동 검증은 완료했습니다. 정식 Play 출시 준비는 [상세 Google Play 출시 가이드](google-play-release-guide.md)를 참고하세요. 실제 Windows Android Studio 화면과 개인 휴대폰/에뮬레이터 실행은 사용자 환경에서 확인해야 합니다. 앱 데이터는 GitHub에 자동으로 올라가지 않습니다. ZIP은 소스 스냅샷이므로 이후 새 코드가 필요하면 최신 ZIP을 다시 받아 별도 폴더에 풉니다. 기존 수정 파일과 운동 기록은 먼저 백업하세요.
 
 ## 9. 기존 프로젝트에 최신 UI 반영 (2026-12-27)
 
-이미 Android Studio에서 앱을 실행했다면 SDK/JDK나 가상 기기를 다시 설정할 필요가 없습니다.
+API 36 대응 버전은 Gradle/SDK/Java/Manifest도 변경되었으므로 아래처럼 최신 ZIP 전체의 android 폴더를 새로 열고 API 36 도구를 확인합니다. 기존 가상 기기 Galaxy S25 API 36은 재사용할 수 있습니다.
 
 1. GitHub에서 [최신 ZIP](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/archive/refs/heads/main.zip)을 다운로드하여 별도 폴더에 풉니다.
 2. 기존 수정한 파일과 운동 기록을 백업합니다.
-3. **2026-12-27 하단 상세 창 제거 및 달력 중심 UI 수정 적용:** 새 ZIP의 `dist/index.html`, `dist/app.css`, `dist/app.js` 세 파일을 현재 개발 프로젝트의 같은 위치에 복사합니다. 다른 코드 변경이 포함된 이후 버전은 파일 전체를 검토하거나 최신 프로젝트를 열어 사용합니다.
+3. **API 36 대응:** 새 ZIP의 `android/` 전체를 Android Studio에서 엽니다. `dist/`만 복사하면 SDK·Gradle·앱 버전 변경이 적용되지 않습니다. 이미 수정한 로컬 파일은 보존하고 필요한 변경만 이관합니다.
 4. 기존 Android Studio에서 Run ▶ 을 누릅니다. Gradle이 공통 웹 자산을 다시 패키징합니다.
 5. 오늘 또는 과거 날짜를 직접 선택하면 기존 일지가 수정 화면으로 열리는지 확인합니다. 기록이 없는 날짜는 신규/예정 화면으로 열립니다. 같은 날짜 일지를 저장한 뒤 다시 선택하여 종목을 추가해도 한 건으로 유지되는지 확인합니다. 입력을 닫거나 저장하면 달력으로 돌아옵니다. 달력 아래 별도 상세 창은 없습니다. 기존 완료 운동의 삭제·수정은 입력창 안에 있습니다. 이전 운동 복제는 신규 입력창의 오늘의 한칸 제목 검색으로 합니다. 당일 예정 운동도 입력창의 운동 시작으로 완료 전환합니다. 첫 화면에는 두 바로가기 및 반복 대제목 없이 달력이 바로 표시되고 완료·예정 범례가 잘리지 않는지 확인합니다. 12월 28일 최신 소스에서 별도 지난 운동 불러오기·종목별 그림 선택 버튼은 없으며 제목 추천과 하단 종목 추가의 이름 검색·그림 선택을 사용합니다. 각 종목명은 중량/횟수/세트 위, 성장 기록과 삭제는 이름 오른쪽에 있습니다. 새 달력 바벨 아이콘은 웹 로고와 Android 런처에서 동일한 도형을 사용합니다. 종목 삭제는 ×, 세트 복사 버튼 없이 + 다른 세트와 세트 나누기를 사용합니다. 세트 개수는 숫자 칸에서 직접 변경하고, 복제 원본과 직전 값이 동일하면 날짜와 수치를 한 번만 표시합니다. 종목명은 띄어쓰기 단위로 표시하고 길이에 따라 칸 높이가 자동 조절됩니다. 이름을 추가·검색·수정해도 실제 저장 문자열에는 줄바꿈을 강제 삽입하지 않습니다.
 
-최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. 최신 0.1.5-test 배포 APK와 Studio 개발 앱은 모두 별도 앱입니다. [설치 설명서](android-apk-install-guide.md)를 참고하세요.
+최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. 최신 0.1.6-test 배포 APK와 Studio 개발 앱은 모두 별도 앱입니다. [설치 설명서](android-apk-install-guide.md)를 참고하세요.
 
 ## 공식 참고 자료
 
