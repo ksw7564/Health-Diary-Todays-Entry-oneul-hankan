@@ -74,3 +74,28 @@ approve=true;selectRoutine();assert(els.get('routineSuggestions').hidden);assert
 assert(!els.get('exerciseList').innerHTML.includes('그림 선택'));assert(!els.get('exerciseList').innerHTML.includes('catalog-row'));
 run('openCatalog()');assert(els.get('catalogDialog').open);assert.equal(run('catalogTarget'),null);
 console.log('PASS simplified editor: single title lookup, protected copying, shared catalog, no redundant buttons or handlers.');
+
+// Exact comparison and compact editor controls: copy snapshot is not mutated.
+assert(!/copySet|\+ 복사/.test(js));assert(!/log-hint/.test(html+css));
+assert(html.includes('제목으로 지난 운동을 찾아 불러올 수 있어요.'));
+run('save([])');
+run('save([{id:"copy",date:shift(todayKey(),-8),name:"가슴",status:"done",note:"",exercises:[{name:"벤치프레스",sets:[{kg:40,reps:10},{kg:40,reps:10},{kg:40,reps:10}]}]},{id:"last",date:shift(todayKey(),-1),name:"가슴",status:"done",note:"",exercises:[{name:"벤치프레스",sets:[{kg:40,reps:10}]},{name:"벤치 프레스",sets:[{kg:40,reps:10},{kg:40,reps:10}]}]}])');
+const original=store.get('calendar-lift-v1');
+const compare=()=>run('comparisonMarkup({name:"벤치프레스"},todayKey(),"new",referenceSnapshot(getById("copy")))');
+let comp=compare();assert(comp.includes('compare-combined'));assert(comp.includes('복제 ')&&comp.includes('직전 '));assert.equal((comp.match(/40kg · 10회 · 3세트/g)||[]).length,1);
+assert.equal(run('referenceRows({name:"벤치프레스"},todayKey(),"new",referenceSnapshot(getById("copy")))[1].exercises.length'),2);
+run('entries.find(x=>x.id==="last").exercises[1].sets[1].kg=45');
+comp=compare();assert(!comp.includes('compare-combined'));assert(comp.includes('복제 원본')&&comp.includes('직전 기록')&&comp.includes('45kg'));assert.equal(store.get('calendar-lift-v1'),original);
+run('entries=entries.filter(x=>x.id==="copy")');
+comp=compare();assert(comp.includes('복제·직전')&&comp.includes('compare-combined'));
+run('entries=[{id:"cardio-source",date:shift(todayKey(),-5),status:"done",exercises:[{name:"러닝머신",cardio:{id:"treadmill-run",seconds:1800,meters:3000,calories:0}}]},{id:"cardio-last",date:shift(todayKey(),-1),status:"done",exercises:[{name:"러닝머신",cardio:{id:"treadmill-run",seconds:1800,meters:3000}}]}]');
+const cardioCompare=()=>run('comparisonMarkup({name:"러닝머신",cardio:{id:"treadmill-run"}},todayKey(),"new",referenceSnapshot(getById("cardio-source")))');
+assert(!cardioCompare().includes('compare-combined'));run('entries[1].exercises[0].cardio.calories=0');assert(cardioCompare().includes('compare-combined'));
+run('openEditor("new",null,todayKey());draft.exercises=[{name:"벤치프레스",groups:[{kg:40,reps:10,count:3}]},{name:"스쿼트",groups:[{kg:50,reps:8,count:1}]}];renderEditor()');
+const clickEdit=(edit,i=0,j=0)=>els.get('exerciseList').onclick({target:{closest:s=>s==='[data-edit]'?{dataset:{edit,i:String(i),j:String(j)}}:null}});
+assert(els.get('exerciseList').innerHTML.includes('세트 나누기'));assert(els.get('exerciseList').innerHTML.includes('exercise-remove'));assert(!els.get('exerciseList').innerHTML.includes('>종목 삭제<'));
+clickEdit('copySet');assert.equal(run('draft.exercises[0].groups[0].count'),3);
+clickEdit('split');assert.equal(run('draft.exercises[0].groups.length'),3);assert.equal(run('totalGroups(draft.exercises[0])'),3);assert(run('draft.exercises[0].groups.every(g=>g.kg===40&&g.reps===10&&g.count===1)'));
+clickEdit('addSet');assert.equal(run('draft.exercises[0].groups.length'),4);assert.equal(run('draft.exercises[0].groups[3].kg'),'');
+clickEdit('removeEx',1);assert.equal(run('draft.exercises.length'),1);clickEdit('removeEx',0);assert.equal(run('draft.exercises.length'),1);
+console.log('PASS compact editor: exact weight/cardio comparison, multiple matching blocks, missing vs zero, no duplicate metrics, no copy handler, split/add/delete and preserved storage.');

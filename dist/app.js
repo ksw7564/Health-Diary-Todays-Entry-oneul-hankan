@@ -421,22 +421,32 @@ function startPlannedWorkoutToday(source){
   $('copiedHint').textContent='기존 일지에 지난 운동의 새 종목을 추가했어요. 기존 기록은 유지돼요.';$('copiedHint').hidden=false;
   renderEditor();
 }
-function referenceRows(ex,date,id,source,example=false){
+// Compare every matching block in each reference diary, not just the first exercise.
+function referenceRows(ex,date,id,source){
   const name=normalizeName(ex.name);if(!name)return [];
-  const match=x=>x.exercises.find(e=>isCardio(ex)?isCardio(e)&&e.cardio.id===ex.cardio.id:!isCardio(e)&&normalizeName(e.name)===name);
-  const selected=source&&match(source)?{x:source,e:match(source),label:'복제 원본'}:null;
-  const actual=pastDone().find(x=>x.id!==id&&x.date<date&&match(x));
+  const matches=x=>x.exercises.filter(e=>isCardio(ex)?isCardio(e)&&e.cardio.id===ex.cardio.id:!isCardio(e)&&normalizeName(e.name)===name);
+  const selected=source?matches(source):[];
+  const actual=pastDone().find(x=>x.id!==id&&x.date<date&&matches(x).length);
   const rows=[];
-  if(selected)rows.push(selected);
-  if(actual&&(!selected||(actual.id!==selected.x.id&&!(actual.date===selected.x.date&&JSON.stringify(match(actual))===JSON.stringify(selected.e)))))rows.push({x:actual,e:match(actual),label:'직전 기록'});
+  if(selected.length)rows.push({x:source,exercises:selected,label:'복제 원본'});
+  if(actual)rows.push({x:actual,exercises:matches(actual),label:'직전 기록'});
   return rows;
 }
-function comparisonMarkup(ex,date,id,source,example=false){
-  return referenceRows(ex,date,id,source,example).map(prev=>{
-    const day=prev.x.date.slice(5).replace('-','/');
-    const values=exerciseRecordText(prev.e);
-    return '<span class="compare-line"><span class="compare-date">'+prev.label+' '+day+'</span> <span>'+esc(values)+'</span></span>';
-  }).join('');
+function referenceMetricKey(exercises){
+  // Compare exact saved metrics, not rounded strings or totals.
+  return JSON.stringify(isCardio(exercises[0])?exercises.map(e=>cleanCardio(e.cardio)):exercises.flatMap(e=>e.sets.map(s=>[s.kg,s.reps])));
+}
+function referenceRecordText(exercises){
+  return isCardio(exercises[0])?exercises.map(exerciseRecordText).join(' / '):exerciseRecordText({sets:exercises.flatMap(e=>e.sets)});
+}
+function comparisonMarkup(ex,date,id,source){
+  const rows=referenceRows(ex,date,id,source);
+  const day=row=>row.x.date.slice(5).replace('-','/');
+  if(rows.length===2&&referenceMetricKey(rows[0].exercises)===referenceMetricKey(rows[1].exercises)){
+    const label=rows[0].x.date===rows[1].x.date?'복제·직전 '+day(rows[0]):'복제 '+day(rows[0])+' · 직전 '+day(rows[1]);
+    return '<span class="compare-line compare-combined"><span class="compare-date">'+label+'</span><span class="compare-values">'+esc(referenceRecordText(rows[0].exercises))+'</span></span>';
+  }
+  return rows.map(prev=>'<span class="compare-line"><span class="compare-date">'+prev.label+' '+day(prev)+'</span> <span>'+esc(referenceRecordText(prev.exercises))+'</span></span>').join('');
 }
 function previousMarkup(ex){
   return comparisonMarkup(ex,$('workDate').value||draft.date,draft.id,comparisonSource);
@@ -472,7 +482,7 @@ function renderEditor(){
     const previous=previousMarkup(e);
     const saved=mode==='edit'&&!mergeIds.length&&getById(draft.id)?.status==='done';
     const growth=saved&&getById(draft.id).exercises.some(x=>progressExerciseKey(x)===progressExerciseKey(e))?'<button class="log-action progress-exercise-link" type="button" data-editor-progress="'+esc(progressExerciseKey(e))+'" aria-label="'+esc(e.name)+' 성장 기록">성장 기록</button>':'';
-    const left='<div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명 검색" aria-controls="inline-suggestions-'+i+'">'+esc(e.name)+'</textarea>'+(isCardio(e)?'<span class="cardio-badge">유산소</span>':'')+'<button class="log-action danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>종목 삭제</button>'+growth+'</div>';
+    const left='<div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명 검색" aria-controls="inline-suggestions-'+i+'">'+esc(e.name)+'</textarea>'+(isCardio(e)?'<span class="cardio-badge">유산소</span>':'')+'<button class="log-delete exercise-remove danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>×</button>'+growth+'</div>';
     const comparison='<div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div>';
     const inline='<div class="inline-suggestions" id="inline-suggestions-'+i+'" data-inline-list="'+i+'" role="region" aria-label="종목 '+(i+1)+' 추천 목록" hidden></div>';
     if(isCardio(e))return '<div class="log-exercise">'+left+'<div class="log-right">'+renderCardioFields(e,i)+comparison+'</div>'+inline+'</div>';
@@ -481,7 +491,7 @@ function renderEditor(){
       const input=(field,label,mode,max,step,min)=>'<input class="log-number" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' '+label+'" data-field="'+field+'" data-i="'+i+'" data-j="'+j+'" type="number" inputmode="'+mode+'" min="'+min+'" max="'+max+'" step="'+step+'" required value="'+esc(g[field])+'">';
       return '<div class="log-cols log-row">'+input('kg','중량','decimal',9999,'0.01',0)+input('reps','횟수','numeric',999,1,1)+input('count','세트','numeric',30,1,1)+'<button class="log-delete danger" data-edit="removeGroup" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' 삭제"'+(e.groups.length===1?' disabled':'')+'>×</button></div>';
     }).join('');
-    const controls='<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="copySet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 복사</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>나누기</button></div>';
+    const controls='<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>세트 나누기</button></div>';
     return '<div class="log-exercise">'+left+'<div class="log-right">'+(mixed?'<div class="cardio-lifting-labels">'+labels+'</div>':'')+rows+controls+comparison+'</div>'+inline+'</div>';
   }).join('');
   $('addExercise').disabled=draft.exercises.length>=30;
@@ -504,7 +514,7 @@ $('exerciseList').addEventListener('input',e=>{
     const el=t.closest('.log-exercise');
     if(el){
       const total=totalGroups(ex);
-      for(const button of el.querySelectorAll('[data-edit="addSet"],[data-edit="copySet"]'))button.disabled=total>=30;
+      const add=el.querySelector('[data-edit="addSet"]');if(add)add.disabled=total>=30;
       el.querySelector('[data-edit="split"]').disabled=!ex.groups.some(g=>Number(g.count)>1);
     }
   }
@@ -521,11 +531,11 @@ $('exerciseList').addEventListener('click',e=>{
   if(inlineRegister){const i=Number(inlineRegister.dataset.inlineRegister);openCatalog(i,draft.exercises[i]?.name||'');openCustomForm();return;}
   const t=e.target.closest('[data-edit]');if(!t)return;
   const {edit,i,j}=t.dataset, ex=draft.exercises[i];
+  if(!ex||!['removeEx','removeGroup','addSet','split'].includes(edit))return;
   if(edit==='removeEx'&&draft.exercises.length>1)draft.exercises.splice(Number(i),1);
   if(isCardio(ex)&&edit!=='removeEx')return;
   if(edit==='removeGroup'&&ex.groups.length>1)ex.groups.splice(Number(j),1);
   if(edit==='addSet'&&totalGroups(ex)<30)ex.groups.push({kg:'',reps:'',count:1});
-  if(edit==='copySet'&&totalGroups(ex)<30){const last=ex.groups.at(-1);last.count=Math.max(1,Number(last.count)||1)+1}
   if(edit==='split'){
     const counts=ex.groups.map(g=>Number(g.count));
     if(counts.some(n=>!Number.isInteger(n)||n<1||n>30)||counts.reduce((a,b)=>a+b,0)>30){
@@ -535,7 +545,7 @@ $('exerciseList').addEventListener('click',e=>{
   }
   $('formError').hidden=true;
   renderEditor();
-  const selector=edit==='addSet'?'[data-field="kg"][data-i="'+i+'"][data-j="'+(ex.groups.length-1)+'"]':edit==='copySet'?'[data-field="count"][data-i="'+i+'"][data-j="'+(ex.groups.length-1)+'"]':edit==='split'?'[data-field="kg"][data-i="'+i+'"][data-j="0"]':'[data-field="name"][data-i="'+Math.min(Number(i),draft.exercises.length-1)+'"]';
+  const selector=edit==='addSet'?'[data-field="kg"][data-i="'+i+'"][data-j="'+(ex.groups.length-1)+'"]':edit==='split'?'[data-field="kg"][data-i="'+i+'"][data-j="0"]':'[data-field="name"][data-i="'+Math.min(Number(i),draft.exercises.length-1)+'"]';
   $('exerciseList').querySelector(selector)?.focus({preventScroll:true});
 });
 $('addExercise').onclick=()=>{if(draft.exercises.length<30){draft.exercises.push({name:'',groups:[{kg:'',reps:'',count:1}]});renderEditor();$('exerciseList').querySelector('[data-field="name"][data-i="'+(draft.exercises.length-1)+'"]').focus()}};

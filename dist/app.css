@@ -2,7 +2,6 @@
 
 /* Compact workout grid: one row for identical consecutive sets. */
 #editor{width:min(96vw,660px);padding:clamp(10px,3vw,22px)}
-.log-hint{color:var(--muted);font-size:.875rem;margin:0 0 10px;line-height:1.4}
 #exerciseList{--name-col:minmax(86px, .85fr);--set-col:minmax(0,1.7fr);background:#182019;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 10px}
 .log-header,.log-exercise{display:grid;grid-template-columns:var(--name-col) var(--set-col);gap:8px;padding:8px}
 .log-header{font-size:.875rem;color:var(--muted);font-weight:750;align-items:center;border-bottom:1px solid var(--line);background:var(--panel)}
@@ -22,6 +21,8 @@
 .log-action:not(:disabled):hover{color:var(--green)}
 .log-action.danger{color:#ffc0b8}
 .log-left .log-action{padding-left:0}
+.exercise-remove{display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;font-size:1.15rem;line-height:1;color:#ffc0b8}
+.log-controls .log-action{min-height:44px}
 .detail-list li.detail-head,.detail-list li.detail-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:7px;align-items:start;padding:5px 0;margin:0}
 .detail-head{font-size:.875rem;color:var(--muted);border-bottom:1px solid var(--line)}
 .detail-row+.detail-row{border-top:1px solid var(--line)}
@@ -40,6 +41,8 @@
 .card-comparison{display:grid;gap:5px;border-top:1px dashed var(--line);margin-top:3px;padding-top:5px}
 .compare-line{font-size:.875rem;line-height:1.4;display:block;color:var(--muted);overflow-wrap:anywhere}
 .compare-line .compare-date{font-weight:750;color:var(--green);white-space:nowrap;margin-right:4px}
+.compare-combined .compare-date{display:block;white-space:normal;margin-right:0}
+.compare-combined .compare-values{display:block}
 .log-previous{gap:4px}
 /* v6 original visual exercise catalog */
 .catalog-open{width:100%;display:block;margin:8px 0 13px;color:var(--green);border-color:#536740;text-align:center;min-height:44px}
