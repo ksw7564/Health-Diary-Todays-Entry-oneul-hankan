@@ -12,19 +12,20 @@
 - [x] 달력 부위 필터: 다른 완료일을 유지하면서 해당 부위의 날짜 강조.
 - [x] **운동 습관 형성 및 동기 부여:** Android 홈 화면 2×2 위젯에서 이번 달 운동일 또는 선택한 주간 목표 대비 실제 운동 횟수를 표시한다. 요일·시간 지정 없이 운동 성취감을 제공하며 휴식일을 실패로 판단하지 않는다. [확정 시안](docs/assets/widget-2x2-design.png)
 - [x] **지난 동일 종목 기록 비교:** 종목 입력 시 같은 종목의 직전 완료 기록(중량·횟수·세트 또는 유산소 기록)을 카드 아래 계속 표시하여 현재 입력값과 비교할 수 있다. 푸시 알림 기능이 아니다.
+- [x] **오늘의 한칸 제목 입력 보조:** 직접 입력과 부위 복수 선택을 함께 제공. 순서가 다른 동일 부위 제목도 이전 운동 추천에서 검색. 통계는 실제 운동 종목의 부위 기준 유지.
 - [x] 기존 운동 기록 터치 피로도 개선: 날짜 직접 선택, 제목 기반 과거 운동 추천·복제, 세트 묶음·나누기, 중복 버튼 삭제 및 종목 입력 배치 개선.
 - [x] Android 16(API 36) 대상 SDK 대응 및 테스트 APK·미서명 출시 후보 AAB 빌드/검증.
 - [ ] 실제 휴대폰 사용성 확인 및 Google Play 출시 전 검증.
 
-Android 2×2 위젯은 0.1.7-test에 구현했다. **설정·백업 → 위젯 운동 목표**에서 주 1~7회 또는 목표 없음을 선택할 수 있다. 실제 런처 검증은 남아 있다. [위젯 사용 방법 및 검증](docs/android-habit-widget-guide.md). 목표 미설정은 월간 운동일, 주 3회 목표의 경우 2/3회(진행), 3/3회(달성), 4/3회(초과 달성)로 실제 횟수를 그대로 표시한다. [최신 개발노트 및 명세](docs/v13-1-unified-records-spec.md) · [개발일기](docs/development-journal.md) · [최신 통합 화면 설계서 (41장)](docs/oneul-hankan-screen-spec.pptx).
+Android 2×2 위젯은 0.1.7-test부터 제공한다. **설정·백업 → 위젯 운동 목표**에서 주 1~7회 또는 목표 없음을 선택할 수 있다. 실제 런처 검증은 남아 있다. [위젯 사용 방법 및 검증](docs/android-habit-widget-guide.md). 목표 미설정은 월간 운동일, 주 3회 목표의 경우 2/3회(진행), 3/3회(달성), 4/3회(초과 달성)로 실제 횟수를 그대로 표시한다. [최신 개발노트 및 명세](docs/v13-1-unified-records-spec.md) · [개발일기](docs/development-journal.md) · [최신 통합 화면 설계서 (42장)](docs/oneul-hankan-screen-spec.pptx).
 
 **화면 설계서 관리:** 위의 최신 통합 PPT 한 파일만 유지한다. 이전 버전과 검토 시안은 [정리 전 Git 이력](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/tree/7518e65125b9e9e8ca2e89f229fdd2fc434b9c49/docs)에서 확인할 수 있다. 앞으로도 새 파일을 버전별로 만들지 않고 통합본을 갱신한다.
 
-## Android 0.1.7-test 설치 및 개발
+## Android 0.1.8-test 설치 및 개발
 
-**[최신 테스트 APK 바로 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.7-test/oneul-hankan-0.1.7-test.apk)** · [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) · [SHA-256](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.7-test/oneul-hankan-0.1.7-test.apk.sha256)
+**[최신 테스트 APK 바로 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.8-test/oneul-hankan-0.1.8-test.apk)** · [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) · [SHA-256](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.8-test/oneul-hankan-0.1.8-test.apk.sha256)
 
-API 36 대응 빌드. Android 8 이상 설치 가능. 2×2 운동 습관 위젯과 선택형 주간 목표 추가. 달력 전용 홈, 1일 1일지, 예정 운동 완료 전환 및 날짜 입력창의 종목 카드·하단 이름 검색/그림 선택 및 새 달력 바벨 아이콘을 포함한다. 0.1.1~0.1.6-test와 동일한 테스트 ID·서명으로 업데이트 가능하며 설치 전 JSON 백업을 권장한다. Android 8 이상, 표시 이름 **오늘한칸 테스트**. 기존 APK와 Studio 개발 앱은 삭제하지 않고 별도 설치할 수 있다. Android 16 시스템 뒤로 가기 콜백 및 미저장 변경 확인을 적용했다. 실제 Android 기기에서 설치·실행 검증은 남아 있다.
+API 36 대응 빌드. Android 8 이상 설치 가능. 2×2 운동 습관 위젯, 선택형 주간 목표, 제목 부위 복수 선택을 제공. 달력 전용 홈, 1일 1일지, 예정 운동 완료 전환 및 날짜 입력창의 종목 카드·하단 이름 검색/그림 선택 및 새 달력 바벨 아이콘을 포함한다. 0.1.1~0.1.7-test와 동일한 테스트 ID·서명으로 업데이트 가능하며 설치 전 JSON 백업을 권장한다. Android 8 이상, 표시 이름 **오늘한칸 테스트**. 기존 APK와 Studio 개발 앱은 삭제하지 않고 별도 설치할 수 있다. Android 16 시스템 뒤로 가기 콜백 및 미저장 변경 확인을 적용했다. 실제 Android 기기에서 설치·실행 검증은 남아 있다.
 
 웹 v13.1 UI/기능을 그대로 포함한 설치형 Android 테스트 앱을 제작했다. 웹 앱을 여는 링크만 설치하는 형태가 아니라, HTML/CSS/JS 운동 사전·이미지 전체를 앱에 포함하며 인터넷/로그인 없이 로컬 저장을 사용하는 설계다. 초기 운동 자동 생성은 Android에서 끄고 신규 설치는 빈 기록에서 시작한다.
 
@@ -32,12 +33,12 @@ API 36 대응 빌드. Android 8 이상 설치 가능. 2×2 운동 습관 위젯�
 
 | 방법 | 누구에게 필요한가 | 설명서 |
 | --- | --- | --- |
-| APK 직접 설치 | 휴대폰에서 바로 테스트하는 사용자 | [APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.7-test/oneul-hankan-0.1.7-test.apk) · [APK 설치 가이드](docs/android-apk-install-guide.md) |
+| APK 직접 설치 | 휴대폰에서 바로 테스트하는 사용자 | [APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.8-test/oneul-hankan-0.1.8-test.apk) · [APK 설치 가이드](docs/android-apk-install-guide.md) |
 | GitHub ZIP → Android Studio | 소스를 내려받아 PC에서 직접 빌드·실행하는 개발자 | [GitHub ZIP·Android Studio 실행 가이드 (Windows)](docs/android-studio-github-guide.md) |
 
 GitHub의 **Code → Download ZIP**은 소스 코드이며 APK가 아니다. 압축 해제 후 `android` 폴더를 열고 같은 상위 폴더의 `dist/`를 유지한다. 별도의 APK 다운로드나 Git 설치는 필요하지 않다.
 
-- 설치형 0.1.7-test APK는 `com.ksw7564.oneulhankan.test.pilot`(versionCode 8), Studio 개발 앱은 `com.ksw7564.oneulhankan.test.dev`, 최초 0.1.0-test APK는 `com.ksw7564.oneulhankan.test`로 구분된다. 기존 데이터를 삭제하지 않는다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
+- 설치형 0.1.8-test APK는 `com.ksw7564.oneulhankan.test.pilot`(versionCode 9), Studio 개발 앱은 `com.ksw7564.oneulhankan.test.dev`, 최초 0.1.0-test APK는 `com.ksw7564.oneulhankan.test`로 구분된다. 기존 데이터를 삭제하지 않는다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
 - 웹 기록은 JSON 백업으로 옮길 수 있으며 웹·Android 자동 동기화는 아직 미구현. 운동 습관 위젯은 Android 앱에서만 제공한다.
 - [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
 
@@ -45,7 +46,7 @@ GitHub의 **Code → Download ZIP**은 소스 코드이며 APK가 아니다. 압
 
 [상세 출시 가이드(Windows·API 36·AAB·계정·심사)](docs/google-play-release-guide.md) · [출시 체크리스트](docs/release-checklist.md)
 
-SDK 36·AGP 8.10.1·Gradle 8.11.1·JDK 17. 0.1.7 위젯 탑재 Gradle 개발 APK와 미서명 AAB 후보 빌드 및 bundletool 검증 완료. 정식 앱 ID 후보는 `com.ksw7564.oneulhankan`이며 최초 Play 업로드 전에 확정한다. 계정 등록·정식 업로드 키·Play 비공개 테스트·심사·정식 게시는 아직 진행하지 않았다. 테스트 APK와 정식 앱의 저장 공간은 별도이며 JSON 백업으로 이관한다.
+SDK 36·AGP 8.10.1·Gradle 8.11.1·JDK 17. 0.1.8 Gradle 개발 APK와 미서명 AAB 후보 빌드 및 bundletool 검증 완료. 정식 앱 ID 후보는 `com.ksw7564.oneulhankan`이며 최초 Play 업로드 전에 확정한다. 계정 등록·정식 업로드 키·Play 비공개 테스트·심사·정식 게시는 아직 진행하지 않았다. 테스트 APK와 정식 앱의 저장 공간은 별도이며 JSON 백업으로 이관한다.
 
 ## 테스트 앱 접속 및 개발용 실행
 

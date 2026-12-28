@@ -18,6 +18,8 @@ window.oneulBack=()=>{
   const dialogs=[...document.querySelectorAll('dialog[open]')];
   if(!dialogs.length)return false;
   const top=dialogs.at(-1);
+  // Collapse the optional title picker first, without changing the title or draft.
+  if(top===$('editor')&&closeTitleParts()){refreshRoutineSuggestions();return true;}
   // Back is consumed even if the user cancels; never exit over an unsaved editor.
   if(top===$('editor')&&!canSwitchEditor())return true;
   top.close();return true;

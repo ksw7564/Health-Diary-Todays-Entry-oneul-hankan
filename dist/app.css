@@ -291,3 +291,19 @@
 .exercise-add-button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 5px;color:var(--green);border-color:#536740;font-weight:800;white-space:nowrap}
 .exercise-add-button svg{width:21px;height:21px;flex:none}
 @media(max-width:350px){.log-exercise-head .progress-exercise-link{font-size:.8rem;padding-inline:2px}.log-exercise-head .cardio-badge{font-size:.65rem}.exercise-add-button{gap:5px;font-size:.9rem}}
+
+/* Optional title shortcuts: preserve the text field and existing date/editor layout. */
+.title-input{min-width:0}.title-label-row{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px}
+.title-label-row label{white-space:nowrap;font-size:.84rem}
+.title-part-toggle{min-height:44px;font-size:.78rem;padding:4px 8px;white-space:nowrap;color:var(--green);background:#293825;border-color:#52663c;border-radius:8px}
+.title-date-label{display:flex;flex-direction:column;justify-content:flex-end}
+.title-part-panel{border:1px solid #42523e;background:#202a21;border-radius:12px;margin:-4px 0 10px;padding:10px}
+.title-part-heading,.title-part-footer{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.title-part-heading{font-size:.9rem;margin-bottom:10px}
+.title-part-heading span,.title-part-footer span{font-size:.75rem;color:var(--muted)}
+.title-part-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.title-part-choice{background:#151b17;border:1px solid #435046;font-size:.88rem;min-height:44px;padding:3px}
+.title-part-choice[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--green-dark)}
+.title-part-footer{margin-top:9px}.title-part-footer button{font-size:.85rem;min-height:44px}
+#workName{font-size:.9rem}
+@media(max-width:345px){.title-label-row{flex-wrap:wrap;gap:2px}.title-part-toggle{padding-inline:6px}}

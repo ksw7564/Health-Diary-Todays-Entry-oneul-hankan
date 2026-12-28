@@ -53,3 +53,14 @@ run('openEditor("edit",entries[0],entries[0].date)');els.get('workNote').value='
 window.oneulOpenCalendar();assert(els.get('editor').open);assert.equal(els.get('workNote').value,'미저장');
 els.get('editor').close();run('setDate("2026-12-01")');window.oneulOpenCalendar();assert.equal(run('selected'),run('todayKey()'));
 console.log('PASS widget bridge: startup, restore, save/edit/delete, plan exclusion/completion, unique dates, write failure, goal entry, preserve draft on widget tap.');
+// Picker is a transient title shortcut, not a saved category or record.
+run('openEditor("new",null,todayKey())');
+els.get('workName').value='전거근·코어';
+run('openTitleParts()');
+els.get('titlePartChoices').onclick({target:{closest:()=>({dataset:{titlePart:'가슴'}})}});
+const beforeTitleBack=data.get('calendar-lift-v1');
+assert(window.oneulBack());
+assert(els.get('editor').open);assert(els.get('titlePartPanel').hidden);
+assert.equal(els.get('workName').value,'전거근·코어');
+assert.equal(data.get('calendar-lift-v1'),beforeTitleBack);
+console.log('PASS widget and Android Back: title picker collapses without applying or discarding draft.');
