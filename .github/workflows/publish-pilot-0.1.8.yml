@@ -1,0 +1,29 @@
+name: Publish verified 0.1.8 title picker test APK
+on:
+  push:
+    branches: [apk-pilot-v0.1.8-test]
+    paths: ['.github/workflows/publish-pilot-0.1.8.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 'a8248a9cbf8b5712338ab66a8fc9560df1bf0e5f'
+      APK_BLOB: 'd76f65fcd5976500e9e8c4719764101815cff326'
+    steps:
+      - name: Verify signed binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$APK_BLOB" --jq .content | base64 --decode > oneul-hankan-0.1.8-test.apk
+          printf '%s\n' 'cad66941ee85c8441bb0724ac2376d18fb03736fda6f29ce635773d9b9cec9b8  oneul-hankan-0.1.8-test.apk' > oneul-hankan-0.1.8-test.apk.sha256
+          sha256sum -c oneul-hankan-0.1.8-test.apk.sha256
+      - name: Publish pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v0.1.8-test oneul-hankan-0.1.8-test.apk oneul-hankan-0.1.8-test.apk.sha256 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --prerelease --title "오늘한칸 0.1.8 테스트 (제목 부위 복수 선택)" --notes "오늘의 한칸 직접 입력 및 9개 부위 복수 선택, 다른 선택 순서의 과거 제목 검색, 기존 자유 문구 보존. 실제 종목 기반 통계·유산소·위젯 유지. Android 8 이상, API 36, 기존 pilot 패키지·동일 서명 versionCode 9. JSON 백업 후 삭제 없이 업데이트. 브라우저 360/393/720px, APK 추출 자산 자동 테스트, Gradle 및 미서명 AAB 검증. 실제 휴대폰은 별도 확인. Google Play 미출시."
+          gh release view v0.1.8-test --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets
