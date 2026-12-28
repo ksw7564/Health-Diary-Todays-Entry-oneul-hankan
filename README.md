@@ -2,7 +2,7 @@
 오늘한칸 앱 만들기
 
 # 오늘한칸 (Today’s Entry)
-달력을 중심으로 한 개인 웨이트·유산소 운동 기록 웹앱의 테스트 버전입니다. 현재 구현 기준은 v13.1입니다. 웹은 브라우저에서 실행됩니다. Android 0.1.3-test 실기기용 APK를 별도로 제작했으며 Google Play에는 출시하지 않았습니다.
+달력을 중심으로 한 개인 웨이트·유산소 운동 기록 웹앱의 테스트 버전입니다. 현재 구현 기준은 v13.1입니다. 웹은 브라우저에서 실행됩니다. Android 0.1.4-test 실기기용 APK를 별도로 제작했으며 Google Play에는 출시하지 않았습니다.
 
 ## 최종 목표 및 진행 상태
 
@@ -23,13 +23,15 @@
 
 **2026-12-25 UI 수정:** 중복 날짜 제목·오늘 배지와 홈의 반복 제목·두 바로가기 버튼을 제거했다. 헤더 바로 아래 월간 달력을 배치하고 모바일 날짜 칸 비율·여백을 조절하여 6주 달에서도 완료/예정 범례까지 보이게 한다. 이전 운동 복제 기능은 유지한다. 2026-12-27부터 하단 선택일 상세 창을 완전히 제거하고 날짜를 클릭한 입력창에서 조회·수정·삭제·성장 기록·당일 예정 완료 전환을 한다. 저장하면 달력으로 돌아온다. 2026-12-27 추가 개선에서 과거 완료 일지의 “이 운동으로 시작”과 오늘 복제 전용 경로를 제거했다. 당시 신규 입력창의 이전 운동 불러오기 및 예정 운동 시작은 유지했다. 최신 GitHub 소스에서 확인할 수 있으며 최초 전달용 Android 0.1.0-test APK에는 이 수정이 포함되지 않는다.
 
-**2026-12-28 입력창 간소화 (최신 소스·웹):** 종목별 그림 선택 버튼과 별도 지난 운동 불러오기 버튼·팝업을 제거했다. 공통 종목 검색·그림 선택 및 종목명 자동 추천, 오늘의 한칸 제목 입력을 통한 최대 5개 이전 운동 추천·복제는 유지한다. 입력 안내는 한 줄로 줄이고 종목 삭제는 × 아이콘, 세트 복사 버튼은 제거하며 세트 나누기는 유지한다. 같은 복제 원본·직전 수치는 날짜와 값 한 번으로 표시하고 다른 값은 각각 보여준다. 저장된 운동과 비교 원본은 보존한다. 이번 변경은 0.1.3-test에 포함한다.
+**2026-12-28 입력창 간소화 (최신 소스·웹):** 종목별 그림 선택 버튼과 별도 지난 운동 불러오기 버튼·팝업을 제거했다. 공통 종목 검색·그림 선택 및 종목명 자동 추천, 오늘의 한칸 제목 입력을 통한 최대 5개 이전 운동 추천·복제는 유지한다. 입력 안내는 한 줄로 줄이고 종목 삭제는 × 아이콘, 세트 복사 버튼은 제거하며 세트 나누기는 유지한다. 같은 복제 원본·직전 수치는 날짜와 값 한 번으로 표시하고 다른 값은 각각 보여준다. 저장된 운동과 비교 원본은 보존한다. 이 변경은 0.1.3-test부터 적용하고 이후 버전에도 유지한다.
 
-## Android 0.1.3-test 설치 및 개발
+**2026-12-28 종목명 가독성:** 모바일 종목명은 띄어쓰기 단위로 줄바꿈하고 긴 이름은 입력칸 높이를 자동 조절한다. 원래 이름·검색·저장값은 변경하지 않는다. 360px·393px·720px에서 242종목(총 726사례) 검사, 잘림 0건·폭에 들어가는 단어의 중간 끊김 0건. 모바일 숫자 입력 칸 최소 44px(검사 화면 기준). 괄호가 붙은 긴 이름은 괄호 앞에서 줄바꿈될 수 있다.
 
-**[최신 테스트 APK 바로 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.3-test/oneul-hankan-0.1.3-test.apk)** · [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) · [SHA-256](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.3-test/oneul-hankan-0.1.3-test.apk.sha256)
+## Android 0.1.4-test 설치 및 개발
 
-2026-12-28 빌드. 달력 전용 홈, 1일 1일지, 예정 운동 완료 전환 및 날짜 입력창 간소화·동일 비교 수치 통합을 포함한다. 0.1.1/0.1.2-test와 동일한 테스트 ID·서명으로 업데이트 가능하며 설치 전 JSON 백업을 권장한다. Android 8 이상, 표시 이름 **오늘한칸 테스트**. 기존 APK와 Studio 개발 앱은 삭제하지 않고 별도 설치할 수 있다. Android 실기기 설치·실행 검증은 진행 중이다.
+**[최신 테스트 APK 바로 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.4-test/oneul-hankan-0.1.4-test.apk)** · [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) · [SHA-256](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.4-test/oneul-hankan-0.1.4-test.apk.sha256)
+
+2026-12-28 빌드. 달력 전용 홈, 1일 1일지, 예정 운동 완료 전환 및 날짜 입력창 간소화·동일 비교 수치 통합·종목명 단어 단위 줄바꿈을 포함한다. 0.1.1/0.1.2/0.1.3-test와 동일한 테스트 ID·서명으로 업데이트 가능하며 설치 전 JSON 백업을 권장한다. Android 8 이상, 표시 이름 **오늘한칸 테스트**. 기존 APK와 Studio 개발 앱은 삭제하지 않고 별도 설치할 수 있다. Android 실기기 설치·실행 검증은 진행 중이다.
 
 웹 v13.1 UI/기능을 그대로 포함한 설치형 Android 테스트 앱을 제작했다. 웹 앱을 여는 링크만 설치하는 형태가 아니라, HTML/CSS/JS 운동 사전·이미지 전체를 앱에 포함하며 인터넷/로그인 없이 로컬 저장을 사용하는 설계다. 초기 운동 자동 생성은 Android에서 끄고 신규 설치는 빈 기록에서 시작한다.
 
@@ -37,12 +39,12 @@
 
 | 방법 | 누구에게 필요한가 | 설명서 |
 | --- | --- | --- |
-| APK 직접 설치 | 휴대폰에서 바로 테스트하는 사용자 | [APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.3-test/oneul-hankan-0.1.3-test.apk) · [APK 설치 가이드](docs/android-apk-install-guide.md) |
+| APK 직접 설치 | 휴대폰에서 바로 테스트하는 사용자 | [APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.4-test/oneul-hankan-0.1.4-test.apk) · [APK 설치 가이드](docs/android-apk-install-guide.md) |
 | GitHub ZIP → Android Studio | 소스를 내려받아 PC에서 직접 빌드·실행하는 개발자 | [GitHub ZIP·Android Studio 실행 가이드 (Windows)](docs/android-studio-github-guide.md) |
 
 GitHub의 **Code → Download ZIP**은 소스 코드이며 APK가 아니다. 압축 해제 후 `android` 폴더를 열고 같은 상위 폴더의 `dist/`를 유지한다. 별도의 APK 다운로드나 Git 설치는 필요하지 않다.
 
-- 설치형 0.1.3-test APK는 `com.ksw7564.oneulhankan.test.pilot`(versionCode 4), Studio 개발 앱은 `com.ksw7564.oneulhankan.test.dev`, 최초 0.1.0-test APK는 `com.ksw7564.oneulhankan.test`로 구분된다. 기존 데이터를 삭제하지 않는다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
+- 설치형 0.1.4-test APK는 `com.ksw7564.oneulhankan.test.pilot`(versionCode 5), Studio 개발 앱은 `com.ksw7564.oneulhankan.test.dev`, 최초 0.1.0-test APK는 `com.ksw7564.oneulhankan.test`로 구분된다. 기존 데이터를 삭제하지 않는다. [공통 테스트 체크리스트 및 검증 범위](docs/android-test-guide.md) 참고.
 - 웹 기록은 JSON 백업으로 옮길 수 있으며 웹·Android 자동 동기화, 운동 독려/동일 종목 비교 알림은 아직 미구현.
 - [운동 이미지 라이선스 검사 보고서](docs/image-license-audit.md): CC0 원본 및 242종목 출처 확인, APK 포함 자산 확인. 정식 출시 전 개별 이미지 시각 검수 및 지식재산권 점검은 남아 있다.
 

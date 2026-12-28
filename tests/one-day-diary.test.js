@@ -99,3 +99,11 @@ clickEdit('split');assert.equal(run('draft.exercises[0].groups.length'),3);asser
 clickEdit('addSet');assert.equal(run('draft.exercises[0].groups.length'),4);assert.equal(run('draft.exercises[0].groups[3].kg'),'');
 clickEdit('removeEx',1);assert.equal(run('draft.exercises.length'),1);clickEdit('removeEx',0);assert.equal(run('draft.exercises.length'),1);
 console.log('PASS compact editor: exact weight/cardio comparison, multiple matching blocks, missing vs zero, no duplicate metrics, no copy handler, split/add/delete and preserved storage.');
+
+// Soft wrapping changes visual presentation only; resize grows and shrinks without changing the name.
+assert(css.includes('word-break:keep-all'));assert(/\.log-name\{[^}]*word-break:keep-all/.test(css));
+assert(els.get('exerciseList').innerHTML.includes('wrap="soft"'));
+const simulated={style:{},offsetWidth:96,offsetHeight:48,clientHeight:46,scrollHeight:72,value:'케이블 푸쉬다운'};
+ctx.simulated=simulated;run('fitExerciseName(simulated)');assert.equal(simulated.style.height,'74px');assert.equal(simulated.value,'케이블 푸쉬다운');
+simulated.scrollHeight=32;run('fitExerciseName(simulated)');assert.equal(simulated.style.height,'48px');
+console.log('PASS exercise name wrapping: soft wrap, fit height and unchanged original name.');

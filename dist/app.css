@@ -10,7 +10,7 @@
 .log-exercise:last-child{border-bottom:0}
 .log-left,.log-right{min-width:0}
 .log-name,.log-number{margin:0;font-size:1rem;border:1px solid #435046;background:#141a16;min-width:0;width:100%;min-height:42px}
-.log-name{padding:6px;line-height:1.25;resize:none;height:48px;overflow:auto}
+.log-name{padding:6px;line-height:1.25;resize:none;min-height:48px;height:48px;overflow:hidden;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word}
 .log-number{padding:5px 3px;text-align:center;line-height:1.1;height:42px;appearance:textfield;-moz-appearance:textfield}
 .log-number::-webkit-inner-spin-button,.log-number::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .log-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.85fr) 27px;gap:4px;align-items:center}
@@ -134,7 +134,7 @@
 .routine-choice:hover,.routine-choice:focus-visible{background:#263724;border-color:#607944}
 .routine-choice-info{min-width:0;display:flex;flex-direction:column;gap:2px}
 .routine-date{font-size:.78rem;color:var(--muted);font-weight:600}
-.routine-choice-info strong{font-size:.96rem;overflow-wrap:anywhere;color:var(--text)}
+.routine-choice-info strong{font-size:.96rem;overflow-wrap:break-word;word-break:keep-all;color:var(--text)}
 .routine-summary{font-size:.79rem;color:var(--muted);font-weight:500;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .routine-load{font-size:.83rem;color:var(--green);white-space:nowrap}
 .routine-empty,.routine-demo-title{margin:5px 4px;font-size:.82rem;color:var(--muted)}
@@ -200,7 +200,7 @@
 .progress-count{color:var(--muted);margin:10px 0 8px;font-size:.86rem}
 .progress-list{max-height:46dvh;overflow:auto;overscroll-behavior:contain}
 .progress-choice{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;border-color:var(--line);background:var(--panel);min-height:64px;margin:0 0 7px;padding:8px 12px;gap:8px}
-.progress-choice strong,.progress-choice small{display:block;overflow-wrap:anywhere}
+.progress-choice strong,.progress-choice small{display:block;overflow-wrap:break-word;word-break:keep-all}
 .progress-choice small{font-size:.8rem;color:var(--muted);font-weight:500;margin-top:3px}
 .progress-choice-arrow{font-size:1.4rem;color:var(--green)}
 .progress-demo-note{background:#2c3826;border:1px solid #526747;color:#dbedc7;padding:7px 9px;border-radius:8px;margin:0 0 10px;font-size:.82rem}
@@ -233,6 +233,7 @@
 .progress-day-value{font-size:1.03rem;margin:8px 0;color:var(--green);font-weight:800}
 .progress-day-head button{font-size:.78rem;min-height:38px;padding:3px 8px;flex:none}
 .progress-set-row{display:flex;flex-direction:column;gap:3px;padding:7px 0;border-top:1px solid var(--line);font-size:.85rem}
+.progress-set-row strong{min-width:0;word-break:keep-all;overflow-wrap:break-word}
 .progress-set-row span{color:var(--muted);overflow-wrap:anywhere}
 .progress-footnote{font-size:.81rem;color:var(--muted);line-height:1.45;margin:3px 0}
 @media(max-width:370px){.progress-stat{padding:8px}.progress-name h3{font-size:1.15rem}.progress-chart-head h3{font-size:.84rem}.progress-chart-card{padding:7px}}
@@ -278,3 +279,13 @@
 
 /* Record management is inside the date editor; duplicate lists only open for old backups. */
 .editor-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.editor-actions button{min-height:38px;font-size:.875rem}.legacy-merge{min-height:42px;margin-bottom:10px}#legacyDialog{width:min(96vw,660px)}#editor .progress-exercise-link{padding:3px 4px}
+
+/* Exercise names: prefer word boundaries; only wrap an individual token if it cannot fit. */
+.catalog-item strong,.inline-result-info strong,.progress-exercise-link,.detail-row strong,.progress-name h3,#progressTitle,#exerciseZoomTitle{min-width:0;max-width:100%;word-break:keep-all;overflow-wrap:break-word}
+.progress-choice>span:first-child{min-width:0}
+/* Keep the name column wide enough for common Korean compound words on phones.
+   Rebalance the weight column, preserving 44px minimum repetition/set input widths. */
+@media(min-width:360px) and (max-width:430px){
+  #exerciseList{--name-col:minmax(104px,.8fr)}
+  .log-cols{grid-template-columns:minmax(0,1.25fr) minmax(44px,.9fr) minmax(44px,.85fr) 23px}
+}

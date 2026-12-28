@@ -1,6 +1,6 @@
 # 오늘한칸 Android 설치 및 테스트 가이드
 
-**Android 0.1.3-test** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
+**Android 0.1.4-test** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
 
 ## 실행 방법 선택
 
@@ -9,11 +9,11 @@
 | 전달받은 APK로 Android 휴대폰에서 바로 테스트 | [A. APK 설치 가이드](android-apk-install-guide.md) |
 | GitHub에서 Code → Download ZIP으로 소스를 받아 Windows Android Studio로 직접 실행 | [B. GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md) |
 
-두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP은 개발용 소스입니다. 포함된 보관용 구버전 APK가 아닌 최신 Releases 링크를 사용하세요. **2026-12-25~28 UI 수정(1일 1일지, 달력 중심 첫 화면, 하단 상세 창 제거 및 입력창 간소화)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.3-test APK에는 반영되었습니다.**
+두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP은 개발용 소스입니다. 포함된 보관용 구버전 APK가 아닌 최신 Releases 링크를 사용하세요. **2026-12-25~28 UI 수정(1일 1일지, 달력 중심 첫 화면, 하단 상세 창 제거 및 입력창 간소화)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.4-test APK에는 반영되었습니다.**
 
 ## A. Android 휴대폰에서 APK 설치
 
-[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.3-test/oneul-hankan-0.1.3-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
+[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.4-test/oneul-hankan-0.1.4-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
 
 ## B. Windows Android Studio 실행
 
@@ -41,7 +41,9 @@
 
 최초 0.1.0-test APK SHA-256: `8203afb830d8fcf048031390e7e4cc8568bbe5f88e9e45df3175191a89e94459` (최초 전달 파일, 추후 버전의 해시와 다를 수 있음).
 
-최신 0.1.3-test APK SHA-256: `5c7ac8d9c5d90f1a924c82af195c125e1f663e3e2f67710b3caf41199ce1a19c`. 기존 0.1.1/0.1.2-test와 동일한 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 4. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증. 기존 0.1.1/0.1.2-test를 삭제하지 않고 업데이트하도록 동일 서명을 확인했다.
+최신 0.1.4-test APK SHA-256: `6bdf5d921c097b8cbdf6849cbe133cda4272988d5aba04f44d19b27b18a39ab8`. 기존 0.1.1/0.1.2/0.1.3-test와 동일한 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 5. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증. 기존 0.1.1/0.1.2/0.1.3-test를 삭제하지 않고 업데이트하도록 동일 서명을 확인했다.
 
 
-12월 28일 중복 버튼 제거, 친절한 제목 검색 안내 한 줄, 종목 삭제 ×, 세트 나누기와 + 다른 세트 유지, 동일한 비교 수치 통합을 0.1.3-test APK에서 확인하세요.
+12월 28일 중복 버튼 제거, 친절한 제목 검색 안내 한 줄, 종목 삭제 ×, 세트 나누기와 + 다른 세트 유지, 동일한 비교 수치 통합을 0.1.4-test APK에서 확인하세요.
+
+- 종목명이 긴 경우: 케이블 푸쉬다운이 케이블 / 푸쉬다운, 컨센트레이션 컬이 컨센트레이션 / 컬로 줄바꿈되는지 확인. 숫자 입력을 가리지 않고 길이에 맞춰 이름 칸 높이가 늘어나는지 확인.

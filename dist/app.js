@@ -351,7 +351,7 @@ function openEditor(action,item,date=selected){
   $('workName').value=draft.name;$('workDate').value=draft.date;$('workDate').readOnly=false;$('workDate').min='1900-01-01';$('workDate').max=draft.status==='done'?todayKey():'2199-12-31';
   $('workNote').value=draft.note;$('formError').hidden=true;
   draft.exercises=draft.exercises.map(toDraftExercise);
-  renderEditor();renderEditorActions();editorBaseline=editorState();if(!$('editor').open)$('editor').showModal();
+  renderEditor();renderEditorActions();editorBaseline=editorState();if(!$('editor').open)$('editor').showModal();fitExerciseNames();
 }
 // Saved record actions live in the existing date editor, not in a second home panel.
 function editorState(){
@@ -474,6 +474,16 @@ function renderCardioFields(e,i){
   }
   return rows+'</div>';
 }
+// Textarea wrapping is visual only. Keep every original character for saving and search.
+function fitExerciseName(field){
+  if(!field?.style||!field.offsetWidth)return;
+  field.style.height='0px';
+  field.style.height=Math.max(48,field.scrollHeight+field.offsetHeight-field.clientHeight)+'px';
+}
+function fitExerciseNames(){
+  for(const field of $('exerciseList').querySelectorAll('.log-name'))fitExerciseName(field);
+}
+if(typeof window!=='undefined')window.addEventListener?.('resize',()=>{if($('editor').open)fitExerciseNames()});
 function renderEditor(){
   const mixed=draft.exercises.some(isCardio);
   const labels='<div class="log-cols"><span>중량(kg)</span><span>횟수</span><span>세트</span><span></span></div>';
@@ -482,7 +492,7 @@ function renderEditor(){
     const previous=previousMarkup(e);
     const saved=mode==='edit'&&!mergeIds.length&&getById(draft.id)?.status==='done';
     const growth=saved&&getById(draft.id).exercises.some(x=>progressExerciseKey(x)===progressExerciseKey(e))?'<button class="log-action progress-exercise-link" type="button" data-editor-progress="'+esc(progressExerciseKey(e))+'" aria-label="'+esc(e.name)+' 성장 기록">성장 기록</button>':'';
-    const left='<div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명 검색" aria-controls="inline-suggestions-'+i+'">'+esc(e.name)+'</textarea>'+(isCardio(e)?'<span class="cardio-badge">유산소</span>':'')+'<button class="log-delete exercise-remove danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>×</button>'+growth+'</div>';
+    const left='<div class="log-left"><textarea class="log-name" data-field="name" data-i="'+i+'" maxlength="60" rows="2" wrap="soft" required aria-label="종목 '+(i+1)+' 이름" placeholder="종목명 검색" aria-controls="inline-suggestions-'+i+'">'+esc(e.name)+'</textarea>'+(isCardio(e)?'<span class="cardio-badge">유산소</span>':'')+'<button class="log-delete exercise-remove danger" type="button" data-edit="removeEx" data-i="'+i+'" aria-label="종목 '+(i+1)+' 삭제"'+(draft.exercises.length===1?' disabled':'')+'>×</button>'+growth+'</div>';
     const comparison='<div class="log-previous" data-compare="'+i+'"'+(previous?'':' hidden')+'>'+previous+'</div>';
     const inline='<div class="inline-suggestions" id="inline-suggestions-'+i+'" data-inline-list="'+i+'" role="region" aria-label="종목 '+(i+1)+' 추천 목록" hidden></div>';
     if(isCardio(e))return '<div class="log-exercise">'+left+'<div class="log-right">'+renderCardioFields(e,i)+comparison+'</div>'+inline+'</div>';
@@ -494,12 +504,13 @@ function renderEditor(){
     const controls='<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>세트 나누기</button></div>';
     return '<div class="log-exercise">'+left+'<div class="log-right">'+(mixed?'<div class="cardio-lifting-labels">'+labels+'</div>':'')+rows+controls+comparison+'</div>'+inline+'</div>';
   }).join('');
+  fitExerciseNames();
   $('addExercise').disabled=draft.exercises.length>=30;
   $('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
-  if(field==='name'){draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison();renderInlineSuggestions(Number(i));}
+  if(field==='name'){fitExerciseName(t);draft.exercises[i].name=t.value;$('catalogAdd').disabled=draft.exercises.length>=30&&!draft.exercises.some(e=>!e.name.trim());refreshComparison();renderInlineSuggestions(Number(i));}
   else if(field.startsWith('cardio-')){
     const ex=draft.exercises[i],k=field.slice(7);
     if(!isCardio(ex)||!Object.prototype.hasOwnProperty.call(ex.cardio,k)||k==='id')return;
