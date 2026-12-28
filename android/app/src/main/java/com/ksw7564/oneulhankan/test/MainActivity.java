@@ -1,7 +1,9 @@
 package com.ksw7564.oneulhankan.test;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.DialogInterface;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -119,6 +121,28 @@ public final class MainActivity extends Activity {
         }
     }
 
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (HabitWidgetProvider.OPEN_CALENDAR.equals(intent.getAction())) {
+            js("if(window.oneulOpenCalendar)window.oneulOpenCalendar();");
+        }
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        HabitWidgetProvider.refresh(this);
+    }
+
+    private void showHabitGoal() {
+        final String[] choices = {"목표 없음 (이번 달 운동일)", "주 1회", "주 2회", "주 3회", "주 4회", "주 5회", "주 6회", "주 7회"};
+        final int[] chosen = {HabitWidgetProvider.goal(this)};
+        new AlertDialog.Builder(this).setTitle("위젯 운동 목표")
+            .setSingleChoiceItems(choices, chosen[0], new DialogInterface.OnClickListener(){ public void onClick(DialogInterface dialog,int which){ chosen[0]=which; }})
+            .setNegativeButton("취소", null)
+            .setPositiveButton("저장", new DialogInterface.OnClickListener(){ public void onClick(DialogInterface dialog,int which){ HabitWidgetProvider.setGoal(MainActivity.this,chosen[0]); }})
+            .show();
+    }
+
     private static boolean allowed(Uri u) {
         String p=u.getPath();
         return "https".equals(u.getScheme()) && HOST.equals(u.getHost()) && u.getPort()==-1 &&
@@ -145,6 +169,12 @@ public final class MainActivity extends Activity {
     }
     private void js(String body) { runOnUiThread(new Runnable(){ public void run(){ if(web!=null&&!isFinishing()&&!isDestroyed())web.evaluateJavascript(body,null); }}); }
     public final class LocalFiles {
+        @JavascriptInterface public void syncCompletedDates(String json) {
+            HabitWidgetProvider.replaceDates(getApplicationContext(), json);
+        }
+        @JavascriptInterface public void chooseHabitGoal() {
+            runOnUiThread(new Runnable(){ public void run(){ if (!isFinishing() && !isDestroyed()) showHabitGoal(); }});
+        }
         @JavascriptInterface public void exportJson(String json, String filename) {
             if(json==null||json.getBytes(StandardCharsets.UTF_8).length>MAX_BACKUP) {showStatus("백업 파일은 5MB 이하여야 합니다.");return;}
             runOnUiThread(new Runnable(){ public void run(){

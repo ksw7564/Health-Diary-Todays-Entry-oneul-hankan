@@ -22,3 +22,27 @@ window.oneulBack=()=>{
   if(top===$('editor')&&!canSwitchEditor())return true;
   top.close();return true;
 };
+
+// Native widget receives only unique dates of successfully saved completed diaries.
+// Invalid or unreadable storage must not erase the last known widget snapshot.
+function oneulSyncHabit(){
+  if(!storageReadable||!window.OneulFiles||typeof window.OneulFiles.syncCompletedDates!=='function')return;
+  try{
+    window.OneulFiles.syncCompletedDates(JSON.stringify([...new Set(entries.filter(e=>e.status==='done').map(e=>e.date))].sort()));
+  }catch{/* A widget failure cannot undo a saved workout. */}
+}
+const oneulSaveWorkouts=save;
+save=function(list,custom=customExercises){
+  oneulSaveWorkouts(list,custom);
+  // A successful restore repairs unreadable storage, and should refresh the widget.
+  storageReadable=true;
+  oneulSyncHabit();
+};
+oneulSyncHabit();
+$('habitGoal').onclick=()=>{if(window.OneulFiles&&window.OneulFiles.chooseHabitGoal)window.OneulFiles.chooseHabitGoal();};
+window.oneulOpenCalendar=()=>{
+  // Widget taps never discard an editor or an in-progress set entry.
+  if($('editor').open)return;
+  for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
+  setDate(todayKey());
+};

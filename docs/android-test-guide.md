@@ -1,6 +1,6 @@
 # 오늘한칸 Android 설치 및 테스트 가이드
 
-**Android 0.1.6-test (targetSdk 36)** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
+**Android 0.1.7-test (targetSdk 36)** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
 
 ## 실행 방법 선택
 
@@ -9,11 +9,11 @@
 | 전달받은 APK로 Android 휴대폰에서 바로 테스트 | [A. APK 설치 가이드](android-apk-install-guide.md) |
 | GitHub에서 Code → Download ZIP으로 소스를 받아 Windows Android Studio로 직접 실행 | [B. GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md) |
 
-두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP은 개발용 소스입니다. 포함된 보관용 구버전 APK가 아닌 최신 Releases 링크를 사용하세요. **2026-12-25~28 UI 수정(1일 1일지, 달력 중심 첫 화면, 하단 상세 창 제거 및 입력창 간소화)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.6-test APK에는 반영되었습니다.**
+두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP은 개발용 소스입니다. 포함된 보관용 구버전 APK가 아닌 최신 Releases 링크를 사용하세요. **2026-12-25~28 UI 수정(1일 1일지, 달력 중심 첫 화면, 하단 상세 창 제거 및 입력창 간소화)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.7-test APK에는 반영되었습니다.**
 
 ## A. Android 휴대폰에서 APK 설치
 
-[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.6-test/oneul-hankan-0.1.6-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
+[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.7-test/oneul-hankan-0.1.7-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
 
 ## B. Windows Android Studio 실행
 
@@ -37,22 +37,25 @@
 - Java 컴파일, DEX 패키징, ZIP 무결성, APK v2/v3 서명 검증 및 정렬 확인. 추출한 실제 APK 자산으로 초기 빈 달력, 한국어 기록·백업 검증, 잘못된 백업 보호, 통계 및 부위 필터 자동 테스트 통과.
 - 2026-12-24 기준 Gradle `:app:assembleDebug` 실제 빌드 성공, 서명 확인. 당시 생성한 Studio APK(`.dev`)의 웹 자산이 전달용 APK와 바이트 단위 동일하고 자동 테스트도 통과했다.
 - API 36 신규 빌드는 Gradle assembleDebug 및 bundleRelease 모두 성공했고 미서명 AAB는 bundletool validate를 통과했다. 테스트/개발 APK 및 AAB의 웹 자산 25개를 검증했다. 정식 AAB의 테스트 배지 제거 외에는 동일하다.
-- 실제 휴대폰 설치, 키보드, 권한/SAF 파일 선택 및 네이티브 앱 화면의 동작은 본인/테스터 기기에서 확인 필요. 현재 자동 백업, 동기화 및 2×2 운동 습관 위젯은 미구현.
+- 실제 휴대폰 설치, 키보드, 권한/SAF 파일 선택 및 네이티브 앱 화면의 동작은 본인/테스터 기기에서 확인 필요. 자동 백업, 동기화는 미구현. 2×2 운동 습관 위젯 구현 완료, 실제 런처 검증 필요.
 - Android 8 이상 + 최신 Android System WebView 권장. 앱의 웹 기록은 서버에 전송하지 않도록 설계했다. 출처 확인 없는 APK는 설치하지 말고 본 테스트 파일만 사용한다.
 
 최초 0.1.0-test APK SHA-256: `8203afb830d8fcf048031390e7e4cc8568bbe5f88e9e45df3175191a89e94459` (최초 전달 파일, 추후 버전의 해시와 다를 수 있음).
 
-최신 0.1.6-test APK SHA-256: `14e4dbe96a9b6f693d35eb7179b00de912832d01b51472459a2b63d8349185f9`. 기존 0.1.1~0.1.5-test와 동일한 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 7. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증. 기존 0.1.1~0.1.5-test를 삭제하지 않고 업데이트하도록 동일 서명을 확인했다.
+최신 0.1.7-test APK SHA-256: `e0d95ccd688fe0022d91c67a6e53397289e3840d75d73426cb22f6870690401c`. 기존 0.1.1~0.1.6-test와 동일한 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 8. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증. 기존 0.1.1~0.1.6-test를 삭제하지 않고 업데이트하도록 동일 서명을 확인했다.
 
 
-12월 28일 중복 버튼 제거, 친절한 제목 검색 안내 한 줄, 종목 삭제 ×, 세트 나누기와 + 다른 세트 유지, 동일한 비교 수치 통합을 0.1.6-test APK에서 확인하세요.
+12월 28일 중복 버튼 제거, 친절한 제목 검색 안내 한 줄, 종목 삭제 ×, 세트 나누기와 + 다른 세트 유지, 동일한 비교 수치 통합을 0.1.7-test APK에서 확인하세요.
 
 - 종목명이 긴 경우: 케이블 푸쉬다운이 케이블 / 푸쉬다운, 컨센트레이션 컬이 컨센트레이션 / 컬로 줄바꿈되는지 확인. 숫자 입력을 가리지 않고 길이에 맞춰 이름 칸 높이가 늘어나는지 확인.
 
-- 0.1.6-test에서 종목명 상단·숫자 아래, 연두색 이름 검색·그림 선택 버튼 하단 배치 및 달력 바벨 런처 아이콘 확인. 이름 검색 반복 클릭 시 빈 칸을 중복 생성하지 않는지와 기존 세트가 유지되는지 확인.
+- 0.1.7-test에서 종목명 상단·숫자 아래, 연두색 이름 검색·그림 선택 버튼 하단 배치 및 달력 바벨 런처 아이콘 확인. 이름 검색 반복 클릭 시 빈 칸을 중복 생성하지 않는지와 기존 세트가 유지되는지 확인.
 
 ## E. API 36 실기기 추가 검증
 
 - Android 16의 상단 상태바·하단 탐색/제스처·화면 잘림·한글 및 숫자 키보드 확인. 미저장 일지에서 시스템 뒤로 가기 → 취소 시 편집값 그대로, 확인 시 기존 저장값 유지.
-- 캐시 삭제·앱 삭제 금지. 먼저 JSON 백업 후 기존 pilot 앱에 0.1.6-test 설치.
+- 캐시 삭제·앱 삭제 금지. 먼저 JSON 백업 후 기존 pilot 앱에 0.1.7-test 설치.
 - Play Console의 신규 개인 계정 비공개 테스트와 GitHub 테스트는 서로 다릅니다. [Play 출시 가이드](google-play-release-guide.md).
+
+## 0.1.7-test 위젯 검사
+[위젯 사용법·실기기 체크리스트](android-habit-widget-guide.md). 계산 단위 테스트와 실제 APK 추출 자산의 브리지 테스트 통과. 실제 런처·자정 갱신은 기기에서 확인한다.

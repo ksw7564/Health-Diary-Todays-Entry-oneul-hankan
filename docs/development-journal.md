@@ -642,3 +642,15 @@ const diariesOn = date => entries.filter(x => x.date === date);
 **출시 방향.** Google Play 개발자 계정 25달러 1회 등록비 및 신규 개인 계정 12명/연속 14일 비공개 테스트, AAB·정식 업로드 키, 개인정보 정책·데이터 안전성·건강 앱 신고를 확인했다. 지인 GitHub 테스트와 Play 테스트는 별개. 아이콘/소개 그래픽, 앱 소개 문구·정책 초안 및 상세 Windows/Play 단계 문서를 준비하되, 사용자 연락처 공개 및 결제·계정등록·정식 서명/업로드·심사는 진행하지 않았다. 242개 이미지 권리/동작 최종 육안 검수와 실제 기기 스크린샷은 출시 전 남겨둔다.
 
 **문서.** [출시 상세 가이드](google-play-release-guide.md), [개인정보처리방침 초안](google-play-privacy-draft.md), [출시 체크리스트](release-checklist.md), [통합 화면설계서 41장](oneul-hankan-screen-spec.pptx). 과거 UI 변경 이력은 그대로 보존한다.
+
+## 2026-12-28 | Android 2×2 운동 습관 위젯 구현 (0.1.7-test)
+
+**요구·채택.** 확정 시안의 달/주 운동 횟수, 연두색 큰 숫자, 한 줄 안내 유지. 목표를 선택하는 곳은 기존 우측 설정·백업 메뉴의 위젯 운동 목표로 이동하여 새 홈 버튼이나 운동 기록 터치를 늘리지 않았다. 주 1~7회 또는 목표 없음, 저장/취소. 시간 기반 알림이나 휴식 실패 표시는 제외.
+
+**구현·필사.** WebView localStorage가 유일한 운동 기록 원본이다. Android 전용 브리지에서 최초 읽기, 정상 저장, 수정, 삭제, 복원 후 완료 날짜만 Set으로 중복 제거하여 네이티브로 전달. 저장 실패 또는 읽기 실패는 마지막 정상 위젯 요약을 보존한다. SharedPreferences에는 완료 날짜 집합과 목표만 저장한다. WorkoutHabit은 java.time.LocalDate로 월요일~일요일·월간·최근 운동일 계산, 미래 날짜 제외. AppWidgetProvider와 RemoteViews 및 XML 위젯 정보를 등록해 홈 화면에서 독립적으로 렌더링. 위젯 탭은 앱 달력으로 연결하되 편집 화면 데이터는 보존한다. 설정 변경·기록 저장·앱 진입 시 갱신, 날짜/시간 방송 및 30분 시스템 주기는 지연 가능.
+
+**검증.** Java 순수 계산 2/3·3/3·4/3·월/주 경계·연말·중복/미래·빈 기록/목표 없음 검사, Android 추출 JS 저장·복원·삭제·예정 완료·저장 실패·위젯 클릭 편집 보호, 기존 일지·비교·검색·통계·백업 자동 회귀 테스트 통과. APK 버전 0.1.7-test(code 8), 동일 pilot 서명·API36·위젯 등록·무인터넷 권한 검증. SHA-256 e0d95ccd688fe0022d91c67a6e53397289e3840d75d73426cb22f6870690401c. 실제 런처 2×2 크기·큰 글자 및 자정/월요일 갱신·실기기 설치는 사용자 검증 대상.
+
+**문서.** [위젯 사용 및 개발 가이드](android-habit-widget-guide.md), README, 최신 통합 명세, APK/Studio/출시 가이드, 개인정보처리방침 초안과 통합 PPT 갱신. 웹은 변경하지 않았으며 별도 데이터 동기화나 푸시 없음.
+
+**Gradle 동시 검증.** :app:assembleDebug, :app:bundleRelease 성공(78개 작업). bundletool validate 성공, 프로덕션 후보 ID/versionCode 8/target 36 및 위젯 receiver 등록 확인. APK·debug·AAB의 웹 자산 25개 동일(정식 AAB의 테스트 배지만 제거); AAB 미서명, Play 미제출.

@@ -38,16 +38,17 @@ shutil.copytree(resources, out, dirs_exist_ok=True)
 p = out / "values/strings.xml"
 p.write_text(p.read_text().replace(">오늘한칸<", ">오늘한칸 테스트<"))
 PYBUILD
-rm -rf "$work/classes" "$work/dex";mkdir -p "$work/classes" "$work/dex"
+rm -rf "$work/classes" "$work/dex" "$work/generated";mkdir -p "$work/classes" "$work/dex" "$work/generated"
 python3 "$android/scripts/prepare_assets.py" "$root/dist" "$work/assets/web"
 node --check "$work/assets/web/app.js"
 "$tools/aapt2" compile --dir "$work/pilot-res" -o "$work/resources.zip"
-"$tools/aapt2" link -o "$work/base.apk" -I "$platform" --manifest "$work/pilot-manifest.xml" -A "$work/assets" "$work/resources.zip"
+"$tools/aapt2" link -o "$work/base.apk" -I "$platform" --manifest "$work/pilot-manifest.xml" --java "$work/generated" --custom-package com.ksw7564.oneulhankan.test -A "$work/assets" "$work/resources.zip"
+mapfile -t java_sources < <(find "$android/app/src/main/java" "$work/generated" -type f -name "*.java" | sort)
 if command -v javac >/dev/null; then
- javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform" -d "$work/classes" "$android/app/src/main/java/com/ksw7564/oneulhankan/test/MainActivity.java"
+ javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform" -d "$work/classes" "${java_sources[@]}"
 else
  : "${ECJ_JAR:?javac unavailable; set ECJ_JAR to Eclipse compiler jar}"
- java -jar "$ECJ_JAR" -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$platform" -d "$work/classes" "$android/app/src/main/java/com/ksw7564/oneulhankan/test/MainActivity.java"
+ java -jar "$ECJ_JAR" -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$platform" -d "$work/classes" "${java_sources[@]}"
 fi
 rm -f "$work/classes.jar"
 (cd "$work/classes" && zip -qr "$work/classes.jar" .)

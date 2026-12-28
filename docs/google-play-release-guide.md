@@ -8,22 +8,22 @@
 |---|---|
 | API 36( Android 16 ) 컴파일 및 대상 SDK | 완료. minSdk 26 (Android 8 이상) 유지 |
 | Android Studio 프로젝트 | AGP 8.10.1, Gradle Wrapper 8.11.1, JDK 17, Build-Tools 36.0.0 |
-| 배포용 테스트 APK | 0.1.6-test, code 7, 기존 pilot ID/서명 유지. APK 파일 검증 완료 |
-| Studio 개발 APK | Gradle `assembleDebug` 성공. 기존 개발 ID 유지 |
-| 정식 출시용 AAB 후보 | Gradle `bundleRelease` 성공, bundletool 검증 완료. **미서명·미제출** |
+| 배포용 테스트 APK | 0.1.7-test, code 8, 기존 pilot ID/서명 유지. APK 파일 검증 완료 |
+| Studio 개발 APK | 0.1.7에서 Gradle `assembleDebug` 성공. 기존 개발 ID 유지 |
+| 정식 출시용 AAB 후보 | 0.1.7 위젯 탑재 Gradle `bundleRelease` 및 bundletool 검증 완료. **미서명·미제출** |
 | 기록 보호 및 기능 | 앱 내부 25개 웹 자산 검증. 정식 AAB의 테스트 배지 제거를 제외하고 동일. 신규 빈 달력, JSON 백업, 1일 1일지, 직전 비교/통계/필터 자동 테스트 통과 |
 | Android 16 화면·실제 휴대폰 설치 | 미검증. 특히 시스템 바/키보드/뒤로 가기 검증 필요 |
-| 위젯 | 확정 시안만 존재. 이번 API 대응에 신규 기능 구현 없음 |
+| 위젯 | 0.1.7-test에서 구현. 주간 목표 설정과 완료일 계산 자동 테스트 통과; 실제 런처 검증 필요. [위젯 가이드](android-habit-widget-guide.md) |
 | 정식 출시 자료 | 소개 문구·개인정보처리방침 초안·아이콘/그래픽 초안 준비. 최종 실제 스크린샷, 공개 문의 이메일/정책 URL 및 권리 검토 필요 |
 | Google 계정·비용·테스트 트랙·심사 | 사용자 본인 진행 필요. 계정 등록 및 업로드 없음 |
 
-**바로 다음 단계:** 본인 폰 또는 Android Studio의 API 36 가상 기기에서 아래 1~2단계를 먼저 완료. 기존 테스트 APK를 쓰는 친구는 업데이트하거나 기존 0.1.5로 계속 테스트할 수 있습니다. Google Play의 필수 비공개 테스트는 GitHub APK 테스트와 별개입니다.
+**바로 다음 단계:** 본인 폰 또는 Android Studio의 API 36 가상 기기에서 아래 1~2단계를 먼저 완료. 기존 테스트 APK를 쓰는 친구는 업데이트하거나 기존 테스트 버전으로 계속 테스트할 수 있습니다. Google Play의 필수 비공개 테스트는 GitHub APK 테스트와 별개입니다.
 
 ## 1. Windows Android Studio에서 API 36 맞추기
 
 기존 프로젝트의 `dist`만 복사해서는 Android의 SDK/Gradle/네이티브 변경이 적용되지 않습니다.
 
-1. 기존 개발 앱 및 테스트 앱의 **백업 관리 → JSON 내보내기**로 기록을 안전한 장소에 저장합니다. 기존 앱은 삭제하거나 데이터 초기화하지 않습니다.
+1. 기존 개발 앱 및 테스트 앱의 **설정·백업(이전 앱: 백업 관리) → JSON 내보내기**로 기록을 안전한 장소에 저장합니다. 기존 앱은 삭제하거나 데이터 초기화하지 않습니다.
 2. [GitHub main](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan)에서 **Code → Download ZIP**을 누르고 새 폴더에 압축을 풉니다. 기존 로컬 수정은 별도 보관합니다.
 3. Android Studio **File → Open**으로 새 폴더의 `android`(`settings.gradle`이 있는 폴더)를 엽니다. 같은 상위 폴더의 `dist/`도 유지합니다.
 4. Android Studio 버전은 Meerkat(2024.3.1) 이상을 권장하고 AGP 8.10을 지원하는 Narwhal(2025.1.1) 이상을 사용합니다. 실제 지원 버전은 [AGP/Studio 호환표](https://developer.android.com/build/releases/about-agp)를 확인합니다.
@@ -54,7 +54,7 @@
 
 | 상황 | 확인해야 할 동작 |
 |---|---|
-| 0.1.5-test → 0.1.6-test | JSON 백업 후 삭제 없이 설치. 기존 일지/사용자 등록 종목이 남는지 |
+| 0.1.6-test → 0.1.7-test | JSON 백업 후 삭제 없이 설치. 기존 일지/사용자 등록 종목이 남는지 |
 | 신규 설치 | 빈 달력 (가상 기록이나 별도 테스트 표시 없음) |
 | Android 16 화면 | 상태바·하단 제스처/3버튼 영역에 달력·저장 버튼이 가려지지 않는지, 가로/세로 및 큰 글자 |
 | 키보드 | 한글 자동 추천, 종목명/제목 입력, 숫자 키보드, IME로 인해 저장 버튼이 가려지거나 스크롤이 막히지 않는지 |
@@ -64,15 +64,15 @@
 | 통계 | 월/주 전환, 부위 필터, 성장 기록. 유산소 평균속도 계산 |
 | 지인 의견 | 기종·Android 버전·발생 위치·기대한 것/실제 동작·불편한 터치. 개인정보는 가리고 공유 |
 
-기본 앱 기능 자동 검증, APK 서명·정렬·ZIP, Gradle 빌드, bundletool 구조 확인을 완료했습니다. **실제 Android 화면/키보드/파일 선택기/기기 데이터 이전은 아직 확인하지 못했으므로 본인·테스터 실측 결과로 완료 처리해야 합니다.** 자동화 검증을 실제 휴대폰 테스트로 대신할 수 없습니다.
+위젯의 Java 집계/Android 브리지 자동 테스트, 기본 앱 기능 자동 검증, APK 서명·정렬·ZIP, Gradle 빌드, bundletool 구조 확인을 완료했습니다. **실제 Android 화면/키보드/파일 선택기/기기 데이터 이전은 아직 확인하지 못했으므로 본인·테스터 실측 결과로 완료 처리해야 합니다.** 자동화 검증을 실제 휴대폰 테스트로 대신할 수 없습니다.
 
 ## 3. 정식 출시용 AAB 제작 (APK와 다름)
 
 | 용도 | 앱 ID | 버전/키 |
 |---|---|---|
-| GitHub 테스트 APK | `com.ksw7564.oneulhankan.test.pilot` | 0.1.6-test, code 7, 기존 pilot 키 |
-| Android Studio 실행 | `com.ksw7564.oneulhankan.test.dev` | 0.1.6-test-dev, PC 개발 서명 |
-| Google Play 첫 출시 후보 | `com.ksw7564.oneulhankan` | 0.1.6, code 7, 정식 업로드 키 필요 |
+| GitHub 테스트 APK | `com.ksw7564.oneulhankan.test.pilot` | 0.1.7-test, code 8, 기존 pilot 키 |
+| Android Studio 실행 | `com.ksw7564.oneulhankan.test.dev` | 0.1.7-test-dev, PC 개발 서명 |
+| Google Play 첫 출시 후보 | `com.ksw7564.oneulhankan` | 0.1.7, code 8, 정식 업로드 키 필요 |
 
 최초 0.1.0-test 앱 ID는 `com.ksw7564.oneulhankan.test`로 별도입니다. 정식 앱 ID와 테스트 ID는 다르므로 Play 앱에 기존 기록을 자동으로 가져오지 않습니다. JSON 백업/복원으로 이전하세요. 정식 ID는 첫 업로드 전에 사용자 확인 필수이며, 등록 후에는 다른 패키지로 바꾸면 별도 앱이 됩니다.
 
@@ -87,7 +87,7 @@ Android Studio Terminal을 열고 `android` 폴더에서 다음 명령을 실행
 개발 APK: `android/app/build/outputs/apk/debug/app-debug.apk`  
 미서명 출시 후보 AAB: `android/app/build/outputs/bundle/release/app-release.aab`
 
-이번 빌드에서 두 명령과 AAB의 bundletool validate가 성공했습니다. 미서명 AAB는 설치 파일이 아니며 Play Console에 그대로 제출하지 마세요.
+0.1.7 위젯 탑재 빌드에서 두 명령과 AAB의 bundletool validate가 성공했습니다. 미서명 AAB는 설치 파일이 아니며 Play Console에 그대로 제출하지 마세요.
 
 ### B. 정식 업로드 키 및 서명된 AAB (본인 진행)
 1. **Build → Generate Signed Bundle / APK**를 선택 (메뉴가 안 보이면 Android Studio 전체 검색으로 찾기).
@@ -96,7 +96,7 @@ Android Studio Terminal을 열고 `android` 폴더에서 다음 명령을 실행
 4. 키스토어·alias·비밀번호·복구 정보를 안전하게 관리합니다. **GitHub, 채팅, APK와 함께 공개하지 않습니다.** 비밀번호를 README 또는 Gradle 파일에 평문으로 넣지 않습니다.
 5. release 빌드를 선택하고 Finish/Generate. 출력 경로의 서명된 `.aab`를 확인합니다.
 6. Play Console에서 첫 앱 업로드 전 [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)을 검토합니다. 업로드 키는 개발자가 번들을 전달할 때 쓰며, 앱 서명 키는 Google Play가 설치본을 서명할 때 쓰는 별도 키입니다.
-7. 최신 버전을 업로드할 때는 `versionCode`를 증가시킵니다. 예: 이미 code 7을 테스트 업로드했다면 다음에는 8. 패키지 ID와 정식 서명 연속성을 유지합니다.
+7. 최신 버전을 업로드할 때는 `versionCode`를 증가시킵니다. 예: 이미 code 8을 테스트 업로드했다면 다음에는 9. 패키지 ID와 정식 서명 연속성을 유지합니다.
 
 [Android 공식 앱 서명](https://developer.android.com/studio/publish/app-signing) · [릴리스 준비/업로드 방법](https://support.google.com/googleplay/android-developer/answer/9859348)
 
@@ -128,7 +128,7 @@ Android Studio Terminal을 열고 `android` 폴더에서 다음 명령을 실행
 ### 그래픽 준비
 - [512×512 앱 아이콘 초안](assets/google-play/icon-512.png): 기존 자체 제작 달력 바벨 로고.
 - [1024×500 소개 그래픽 초안](assets/google-play/feature-graphic-1024x500.png).
-- **실제 Android 화면 스크린샷 필요**: 홈 달력(일부 완료일), 종목명 검색/입력, 직전 비교, 성장 기록/운동량. 가상 기록으로 화면을 구성하고 개인정보·계정·실제 사용자 운동 기록을 노출하지 않습니다. 개발 시안이나 미구현 2×2 위젯을 실제 기능처럼 홍보하지 않습니다.
+- **실제 Android 화면 스크린샷 필요**: 홈 달력(일부 완료일), 종목명 검색/입력, 직전 비교, 성장 기록/운동량. 가상 기록으로 화면을 구성하고 개인정보·계정·실제 사용자 운동 기록을 노출하지 않습니다. 위젯 홍보 이미지는 실제 런처에서 검증한 후 준비하며, 개발 시안을 실기기 캡처처럼 홍보하지 않습니다.
 - 최종 등록 전 이미지 크기·수량·파일 타입은 [공식 그래픽 요구사항](https://support.google.com/googleplay/android-developer/answer/9866151)을 확인합니다. 위 그래픽은 승인 전 초안입니다.
 
 ## 6. 앱 콘텐츠 및 개인정보 관련 항목
@@ -138,7 +138,7 @@ Play Console **Monitor and improve → Policy and programs → App content** 등
 | 항목 | 현재 앱 기준 작성 방향 (제출 직전 재확인) |
 |---|---|
 | 개인정보처리방침 | [초안](google-play-privacy-draft.md) 확인. 최종 문의 이메일 및 공개 주소를 정하고 검토 후 누구나 열 수 있는 정책 페이지를 게시. 초안 그대로 제출 금지 |
-| 데이터 안전성(Data safety) | 현재 리소스·코드 모두 APK 내부 포함, 앱 인터넷 권한 없음, 외부 서버/계정/광고/분석 SDK 없음. 운동 기록/사용자 등록 종목은 기기 안에서 처리. 사용자가 직접 선택한 JSON 파일 내보내기는 별도 설명. 앱 버전에 맞게 실제 수집/공유 여부 재확인 |
+| 데이터 안전성(Data safety) | 현재 리소스·코드 모두 APK 내부 포함, 앱 인터넷 권한 없음, 외부 서버/계정/광고/분석 SDK 없음. 운동 기록/사용자 등록 종목은 기기 안에서 처리. 사용자가 직접 선택한 JSON 파일 내보내기는 별도 설명. 위젯 완료 날짜 요약/주간 목표는 앱 로컬 저장소에만 보관하며 홈 화면에 운동 횟수를 표시. 앱 버전에 맞게 실제 수집/공유 여부 재확인 |
 | 건강 앱 신고(Health apps) | 운동 기록 앱이므로 **Activity and Fitness** 기능 해당 여부 신고. 건강·의료 진단/처방/치료 기능은 제공하지 않음 |
 | 광고 | 앱에 광고 기능 없음(기능 변경 시 다시 확인) |
 | 앱 액세스 | 현재 모든 주요 기능은 로그인 없이 사용, 추가 접근 정보 없음. 실제 출시 빌드 기준 확인 |
@@ -172,8 +172,10 @@ Play Console **Monitor and improve → Policy and programs → App content** 등
 ## 9. 내 작업 체크표
 
 - [x] API 36·AGP·Gradle 버전 변경
-- [x] 0.1.6-test APK 빌드/서명 및 자동 테스트
-- [x] Android Studio debug APK 및 미서명 AAB 후보 빌드·bundletool 구조 검증
+- [x] 0.1.7-test APK 빌드/서명 및 자동 테스트
+- [x] Android 운동 습관 위젯 구현 및 자동 테스트
+- [ ] 실제 런처 2×2 크기와 갱신 검증
+- [x] 0.1.7 Android Studio debug APK 및 미서명 AAB 후보 빌드·bundletool 구조 검증
 - [x] 소개 문구, 그래픽, 개인정보처리방침 초안
 - [ ] API 36 가상 기기 및 실제 Android 8 이상 기종에서 설치/화면/저장/백업/뒤로 가기 확인
 - [ ] 최신 앱으로 지인 운동 테스트 및 피드백 검토, 최종 이미지 육안 검수

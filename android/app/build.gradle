@@ -51,6 +51,8 @@ def prepareWebAssets = tasks.register('prepareWebAssets') {
             .replace('운동 기록은 현재 브라우저에만 저장돼요. 다른 기기로 옮기려면 백업을 내보내세요.', '운동 기록은 현재 휴대폰 앱에만 저장돼요. 다른 기기로 옮기려면 백업을 내보내세요.')
             .replace('운동 기록과 직접 등록한 종목은 이 브라우저에만 보관돼요.', '운동 기록과 직접 등록한 종목은 이 앱에만 보관돼요.')
             .replace('테스트 버전', 'Android 테스트').replace(' target="_blank"', '')
+            .replace('>백업 관리</button>', '>설정·백업</button>').replace('<h2>기록 백업</h2>', '<h2>설정·백업</h2>')
+            .replace('<p class="error" id="backupError"', '<div class="backup-actions"><button class="quiet" id="habitGoal" type="button">위젯 운동 목표</button></div><p class="editor-hint">홈 화면에서 오늘한칸 위젯을 추가해요. 목표가 없으면 이번 달 운동일을 보여줘요.</p><p class="error" id="backupError"')
         html.setText(markup, 'UTF-8')
     }
 }
