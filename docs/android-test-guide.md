@@ -1,6 +1,6 @@
 # 오늘한칸 Android 설치 및 테스트 가이드
 
-**Android 0.1.8-test (targetSdk 36)** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
+**Android 0.1.9-test (targetSdk 36)** · 웹 v13.1 기반 · Google Play에 게시하지 않은 테스트용 APK.
 
 ## 실행 방법 선택
 
@@ -9,11 +9,11 @@
 | 전달받은 APK로 Android 휴대폰에서 바로 테스트 | [A. APK 설치 가이드](android-apk-install-guide.md) |
 | GitHub에서 Code → Download ZIP으로 소스를 받아 Windows Android Studio로 직접 실행 | [B. GitHub ZIP·Android Studio 가이드](android-studio-github-guide.md) |
 
-두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP은 개발용 소스입니다. 포함된 보관용 구버전 APK가 아닌 최신 Releases 링크를 사용하세요. **2026-12-25~28 UI 수정(1일 1일지, 달력 중심 첫 화면, 하단 상세 창 제거 및 입력창 간소화)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.8-test APK에는 반영되었습니다.**
+두 방식은 같은 기본 기능을 테스트하지만 설치된 앱 ID와 데이터 저장 공간은 다릅니다. GitHub ZIP은 개발용 소스입니다. 포함된 보관용 구버전 APK가 아닌 최신 Releases 링크를 사용하세요. **2026-12-25~28 UI 수정(1일 1일지, 달력 중심 첫 화면, 하단 상세 창 제거 및 입력창 간소화)은 최신 소스·웹에 적용되었으며 최초 전달용 APK에는 포함되지 않으며, 최신 0.1.9-test APK에는 반영되었습니다.**
 
 ## A. Android 휴대폰에서 APK 설치
 
-[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.8-test/oneul-hankan-0.1.8-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
+[최신 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.9-test/oneul-hankan-0.1.9-test.apk) · [APK 설치 가이드 열기](android-apk-install-guide.md) — 파일 설치, 최초 실행, 웹 기록 백업 복원.
 
 ## B. Windows Android Studio 실행
 
@@ -42,10 +42,10 @@
 
 최초 0.1.0-test APK SHA-256: `8203afb830d8fcf048031390e7e4cc8568bbe5f88e9e45df3175191a89e94459` (최초 전달 파일, 추후 버전의 해시와 다를 수 있음).
 
-최신 0.1.8-test APK SHA-256: `cad66941ee85c8441bb0724ac2376d18fb03736fda6f29ce635773d9b9cec9b8`. 기존 0.1.1~0.1.7-test와 동일한 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 9. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증. 기존 0.1.1~0.1.7-test를 삭제하지 않고 업데이트하도록 동일 서명을 확인했다.
+최신 0.1.9-test APK SHA-256: `efdf79db9f8c4753b68c302a62312acc3083fa155c09a97c638055acb1716e0c`. 기존 0.1.1~0.1.8-test와 동일한 테스트 ID `com.ksw7564.oneulhankan.test.pilot` / versionCode 10. APK 서명과 추출 자산(달력 전용 홈, 날짜 직접 저장·수정, 예정 완료, 통계·부위 필터, JSON 백업) 자동 검증 완료. 실제 최신 APK 휴대폰 실행은 미검증. 기존 0.1.1~0.1.8-test를 삭제하지 않고 업데이트하도록 동일 서명을 확인했다.
 
 
-12월 28일 중복 버튼 제거, 친절한 제목 검색 안내 한 줄, 종목 삭제 ×, 세트 나누기와 + 다른 세트 유지, 동일한 비교 수치 통합을 0.1.8-test APK에서 확인하세요.
+12월 28일 중복 버튼 제거, 친절한 제목 검색 안내 한 줄, 종목 삭제 ×, 세트 나누기와 + 다른 세트 유지, 동일한 비교 수치 통합을 0.1.9-test APK에서 확인하세요.
 
 - 종목명이 긴 경우: 케이블 푸쉬다운이 케이블 / 푸쉬다운, 컨센트레이션 컬이 컨센트레이션 / 컬로 줄바꿈되는지 확인. 숫자 입력을 가리지 않고 길이에 맞춰 이름 칸 높이가 늘어나는지 확인.
 
@@ -54,7 +54,7 @@
 ## E. API 36 실기기 추가 검증
 
 - Android 16의 상단 상태바·하단 탐색/제스처·화면 잘림·한글 및 숫자 키보드 확인. 미저장 일지에서 시스템 뒤로 가기 → 취소 시 편집값 그대로, 확인 시 기존 저장값 유지.
-- 캐시 삭제·앱 삭제 금지. 먼저 JSON 백업 후 기존 pilot 앱에 0.1.8-test 설치.
+- 캐시 삭제·앱 삭제 금지. 먼저 JSON 백업 후 기존 pilot 앱에 0.1.9-test 설치.
 - Play Console의 신규 개인 계정 비공개 테스트와 GitHub 테스트는 서로 다릅니다. [Play 출시 가이드](google-play-release-guide.md).
 
 ## 0.1.7-test 이후 위젯 검사
@@ -64,3 +64,8 @@
 - 오늘의 한칸 옆 부위 선택 → 가슴·삼두 선택 → 선택 완료. 순서가 다른 동일 제목도 과거 추천에 표시. 직접 입력 및 자유 텍스트 보존.
 - 부위 선택은 제목 보조일 뿐 통계와 종목 필터 분류는 기존 종목 데이터 기준. Android 뒤로 가기로 목록만 닫는지, 열린 목록에서 취소·다시 선택 가능한지 확인.
 - [자동/실기기 검증 기준](title-part-picker-spec.md).
+
+## 숫자 및 유산소 입력 (0.1.9-test)
+- 기존 숫자 터치 후 바로 수정, 빈 입력 및 소수, 중량·횟수·세트 유지.
+- 러닝머신 30분/속도 6 → 계산 거리 3km, 직접 거리 수정 가능. 스텝밀 레벨/계단·분 단위 및 종목명만 저장 확인.
+- 신규 v3 백업은 최신 앱에서 복원. v1/v2 복원 검증. [상세 명세](cardio-numeric-input-spec.md)

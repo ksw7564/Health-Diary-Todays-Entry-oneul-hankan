@@ -2,7 +2,7 @@
 
 **대상:** GitHub에서 소스를 다운로드해 Android Studio로 직접 빌드하고 실행하려는 사람. 이 방법은 APK 파일을 미리 받을 필요가 없으며, Git을 설치하지 않아도 됩니다.
 
-현재 프로젝트: Android 0.1.8-test / 웹 v13.1 / Android SDK 36 / AGP 8.10.1 / Gradle 8.11.1. 최초 빌드는 인터넷 연결이 필요합니다. Android Studio 버전에 따라 메뉴 이름과 위치가 조금 다를 수 있습니다.
+현재 프로젝트: Android 0.1.9-test / 웹 v13.1 / Android SDK 36 / AGP 8.10.1 / Gradle 8.11.1. 최초 빌드는 인터넷 연결이 필요합니다. Android Studio 버전에 따라 메뉴 이름과 위치가 조금 다를 수 있습니다.
 
 **휴대폰에 전달받은 APK만 설치하려면** [APK 설치 가이드](android-apk-install-guide.md)를 참고하세요.
 
@@ -90,7 +90,7 @@ UI 실행만 할 때는 필요하지 않습니다. Android Studio Terminal을 �
 2. **빌드(Gradle)**: Java/Kotlin을 컴파일하여 DEX 형태로 변환하고, Android 리소스·Manifest·웹 자산을 묶는다. `assembleDebug`는 개발용 APK를 만든다.
 3. **서명**: Android Studio 개발 빌드는 자동 개발용 서명을 사용하고, 테스트 배포·정식 배포는 별도 키로 서명한다. Android는 설치·업데이트 시 서명을 검증한다.
 4. **검증·설치**: APK 서명과 버전, 파일 무결성 검사 후 Android 휴대폰에서 실제 실행한다. Google Play 출시용으로는 일반적으로 서명된 AAB를 제출한다.
-5. **배포**: 소스는 main 브랜치, 설치 파일은 [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) 및 [테스트 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.8-test/oneul-hankan-0.1.8-test.apk)로 안내한다.
+5. **배포**: 소스는 main 브랜치, 설치 파일은 [GitHub Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases) 및 [테스트 APK 다운로드](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.9-test/oneul-hankan-0.1.9-test.apk)로 안내한다.
 
 이번 배포용 APK는 `android/scripts/build-test-apk.sh`가 Android SDK 도구(aapt2, D8, zipalign, apksigner)를 사용하여 직접 빌드하고 테스트 전용 키로 서명했다. 서명 키/비밀번호는 공개 Git에 올리지 않는다. Studio의 개발 APK와 별도 패키지 ID를 사용한다. APK를 갱신할 때는 같은 테스트 ID·서명, 더 높은 versionCode를 유지해야 실제 데이터에 안전한 업데이트가 가능하다.
 
@@ -130,7 +130,7 @@ API 36 대응 버전은 Gradle/SDK/Java/Manifest도 변경되었으므로 아래
 4. 기존 Android Studio에서 Run ▶ 을 누릅니다. Gradle이 공통 웹 자산을 다시 패키징합니다.
 5. 오늘 또는 과거 날짜를 직접 선택하면 기존 일지가 수정 화면으로 열리는지 확인합니다. 기록이 없는 날짜는 신규/예정 화면으로 열립니다. 같은 날짜 일지를 저장한 뒤 다시 선택하여 종목을 추가해도 한 건으로 유지되는지 확인합니다. 입력을 닫거나 저장하면 달력으로 돌아옵니다. 달력 아래 별도 상세 창은 없습니다. 기존 완료 운동의 삭제·수정은 입력창 안에 있습니다. 이전 운동 복제는 신규 입력창의 오늘의 한칸 제목 검색으로 합니다. 당일 예정 운동도 입력창의 운동 시작으로 완료 전환합니다. 첫 화면에는 두 바로가기 및 반복 대제목 없이 달력이 바로 표시되고 완료·예정 범례가 잘리지 않는지 확인합니다. 12월 28일 최신 소스에서 별도 지난 운동 불러오기·종목별 그림 선택 버튼은 없으며 제목 추천과 하단 종목 추가의 이름 검색·그림 선택을 사용합니다. 각 종목명은 중량/횟수/세트 위, 성장 기록과 삭제는 이름 오른쪽에 있습니다. 새 달력 바벨 아이콘은 웹 로고와 Android 런처에서 동일한 도형을 사용합니다. 종목 삭제는 ×, 세트 복사 버튼 없이 + 다른 세트와 세트 나누기를 사용합니다. 세트 개수는 숫자 칸에서 직접 변경하고, 복제 원본과 직전 값이 동일하면 날짜와 수치를 한 번만 표시합니다. 종목명은 띄어쓰기 단위로 표시하고 길이에 따라 칸 높이가 자동 조절됩니다. 이름을 추가·검색·수정해도 실제 저장 문자열에는 줄바꿈을 강제 삽입하지 않습니다.
 
-최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. 최신 0.1.8-test 배포 APK와 Studio 개발 앱은 모두 별도 앱입니다. [설치 설명서](android-apk-install-guide.md)를 참고하세요.
+최초 전달받은 APK(0.1.0-test)는 자동 갱신되지 않습니다. 최신 0.1.9-test 배포 APK와 Studio 개발 앱은 모두 별도 앱입니다. [설치 설명서](android-apk-install-guide.md)를 참고하세요.
 
 ## 공식 참고 자료
 

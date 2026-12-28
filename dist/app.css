@@ -307,3 +307,7 @@
 .title-part-footer{margin-top:9px}.title-part-footer button{font-size:.85rem;min-height:44px}
 #workName{font-size:.9rem}
 @media(max-width:345px){.title-label-row{flex-wrap:wrap;gap:2px}.title-part-toggle{padding-inline:6px}}
+
+/* Only the calculated placeholder is highlighted; manual input is always retained. */
+.log-number.computed-metric::placeholder{color:var(--green);opacity:1;font-size:.86rem}
+.cardio-speed-unit{margin:0;width:100%;min-height:42px;height:42px;background:#141a16;border:1px solid #435046;font-size:1rem;color:var(--text);padding:5px 8px}

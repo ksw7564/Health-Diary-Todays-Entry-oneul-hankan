@@ -8,9 +8,9 @@
 |---|---|
 | API 36( Android 16 ) 컴파일 및 대상 SDK | 완료. minSdk 26 (Android 8 이상) 유지 |
 | Android Studio 프로젝트 | AGP 8.10.1, Gradle Wrapper 8.11.1, JDK 17, Build-Tools 36.0.0 |
-| 배포용 테스트 APK | 0.1.8-test, code 9, 기존 pilot ID/서명 유지. APK 파일 검증 완료 |
-| Studio 개발 APK | 0.1.8에서 Gradle `assembleDebug` 성공. 기존 개발 ID 유지 |
-| 정식 출시용 AAB 후보 | 0.1.8 위젯·제목 선택 탑재 Gradle `bundleRelease` 및 bundletool 검증 완료. **미서명·미제출** |
+| 배포용 테스트 APK | 0.1.9-test, code 10, 기존 pilot ID/서명 유지. APK 파일 검증 완료 |
+| Studio 개발 APK | 0.1.9에서 Gradle `assembleDebug` 성공. 기존 개발 ID 유지 |
+| 정식 출시용 AAB 후보 | 0.1.9 위젯·제목 선택·숫자/유산소 개선 탑재 Gradle `bundleRelease` 및 bundletool 검증 완료. **미서명·미제출** |
 | 기록 보호 및 기능 | 앱 내부 25개 웹 자산 검증. 정식 AAB의 테스트 배지 제거를 제외하고 동일. 신규 빈 달력, JSON 백업, 1일 1일지, 직전 비교/통계/필터 자동 테스트 통과 |
 | Android 16 화면·실제 휴대폰 설치 | 미검증. 특히 시스템 바/키보드/뒤로 가기 검증 필요 |
 | 위젯 | 0.1.7-test부터 제공. 주간 목표 설정과 완료일 계산 자동 테스트 통과; 실제 런처 검증 필요. [위젯 가이드](android-habit-widget-guide.md) |
@@ -54,7 +54,7 @@
 
 | 상황 | 확인해야 할 동작 |
 |---|---|
-| 0.1.7-test → 0.1.8-test | JSON 백업 후 삭제 없이 설치. 기존 일지/사용자 등록 종목이 남는지 |
+| 0.1.8-test → 0.1.9-test | JSON 백업 후 삭제 없이 설치. 기존 일지/사용자 등록 종목이 남는지 |
 | 신규 설치 | 빈 달력 (가상 기록이나 별도 테스트 표시 없음) |
 | Android 16 화면 | 상태바·하단 제스처/3버튼 영역에 달력·저장 버튼이 가려지지 않는지, 가로/세로 및 큰 글자 |
 | 제목 선택 | 가슴·삼두 복수 선택, 이전 삼두·가슴 추천, 직접 작성 제목/종목/메모 유지 |
@@ -71,9 +71,9 @@
 
 | 용도 | 앱 ID | 버전/키 |
 |---|---|---|
-| GitHub 테스트 APK | `com.ksw7564.oneulhankan.test.pilot` | 0.1.8-test, code 9, 기존 pilot 키 |
-| Android Studio 실행 | `com.ksw7564.oneulhankan.test.dev` | 0.1.8-test-dev, PC 개발 서명 |
-| Google Play 첫 출시 후보 | `com.ksw7564.oneulhankan` | 0.1.8, code 9, 정식 업로드 키 필요 |
+| GitHub 테스트 APK | `com.ksw7564.oneulhankan.test.pilot` | 0.1.9-test, code 10, 기존 pilot 키 |
+| Android Studio 실행 | `com.ksw7564.oneulhankan.test.dev` | 0.1.9-test-dev, PC 개발 서명 |
+| Google Play 첫 출시 후보 | `com.ksw7564.oneulhankan` | 0.1.9, code 10, 정식 업로드 키 필요 |
 
 최초 0.1.0-test 앱 ID는 `com.ksw7564.oneulhankan.test`로 별도입니다. 정식 앱 ID와 테스트 ID는 다르므로 Play 앱에 기존 기록을 자동으로 가져오지 않습니다. JSON 백업/복원으로 이전하세요. 정식 ID는 첫 업로드 전에 사용자 확인 필수이며, 등록 후에는 다른 패키지로 바꾸면 별도 앱이 됩니다.
 
@@ -88,7 +88,7 @@ Android Studio Terminal을 열고 `android` 폴더에서 다음 명령을 실행
 개발 APK: `android/app/build/outputs/apk/debug/app-debug.apk`  
 미서명 출시 후보 AAB: `android/app/build/outputs/bundle/release/app-release.aab`
 
-0.1.8 위젯·제목 선택 탑재 빌드에서 두 명령과 AAB의 bundletool validate가 성공했습니다. 미서명 AAB는 설치 파일이 아니며 Play Console에 그대로 제출하지 마세요.
+0.1.9 위젯·제목 선택·숫자/유산소 개선 탑재 빌드에서 두 명령과 AAB의 bundletool validate가 성공했습니다. 미서명 AAB는 설치 파일이 아니며 Play Console에 그대로 제출하지 마세요.
 
 ### B. 정식 업로드 키 및 서명된 AAB (본인 진행)
 1. **Build → Generate Signed Bundle / APK**를 선택 (메뉴가 안 보이면 Android Studio 전체 검색으로 찾기).
@@ -97,7 +97,7 @@ Android Studio Terminal을 열고 `android` 폴더에서 다음 명령을 실행
 4. 키스토어·alias·비밀번호·복구 정보를 안전하게 관리합니다. **GitHub, 채팅, APK와 함께 공개하지 않습니다.** 비밀번호를 README 또는 Gradle 파일에 평문으로 넣지 않습니다.
 5. release 빌드를 선택하고 Finish/Generate. 출력 경로의 서명된 `.aab`를 확인합니다.
 6. Play Console에서 첫 앱 업로드 전 [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)을 검토합니다. 업로드 키는 개발자가 번들을 전달할 때 쓰며, 앱 서명 키는 Google Play가 설치본을 서명할 때 쓰는 별도 키입니다.
-7. 최신 버전을 업로드할 때는 `versionCode`를 증가시킵니다. 예: 이미 code 9를 테스트 업로드했다면 다음에는 10. 패키지 ID와 정식 서명 연속성을 유지합니다.
+7. 최신 버전을 업로드할 때는 `versionCode`를 증가시킵니다. 예: 이미 code 10를 테스트 업로드했다면 다음에는 10. 패키지 ID와 정식 서명 연속성을 유지합니다.
 
 [Android 공식 앱 서명](https://developer.android.com/studio/publish/app-signing) · [릴리스 준비/업로드 방법](https://support.google.com/googleplay/android-developer/answer/9859348)
 
@@ -173,10 +173,10 @@ Play Console **Monitor and improve → Policy and programs → App content** 등
 ## 9. 내 작업 체크표
 
 - [x] API 36·AGP·Gradle 버전 변경
-- [x] 0.1.8-test APK 빌드/서명 및 자동 테스트
+- [x] 0.1.9-test APK 빌드/서명 및 자동 테스트
 - [x] Android 운동 습관 위젯 구현 및 자동 테스트
 - [ ] 실제 런처 2×2 크기와 갱신 검증
-- [x] 0.1.8 Android Studio debug APK 및 미서명 AAB 후보 빌드·bundletool 구조 검증
+- [x] 0.1.9 Android Studio debug APK 및 미서명 AAB 후보 빌드·bundletool 구조 검증
 - [x] 소개 문구, 그래픽, 개인정보처리방침 초안
 - [ ] API 36 가상 기기 및 실제 Android 8 이상 기종에서 설치/화면/저장/백업/뒤로 가기 확인
 - [ ] 최신 앱으로 지인 운동 테스트 및 피드백 검토, 최종 이미지 육안 검수

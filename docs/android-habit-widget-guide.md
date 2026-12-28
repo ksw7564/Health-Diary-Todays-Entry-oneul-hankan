@@ -3,7 +3,7 @@
 [확정 시안](assets/widget-2x2-design.png) · [통합 화면설계서](oneul-hankan-screen-spec.pptx)
 
 ## 1. 내 휴대폰에서 위젯 추가
-1. 기존 테스트 앱의 **설정·백업**(구버전은 **백업 관리**)에서 JSON 백업을 내보냅니다. 앱을 삭제하지 않고 [최신 APK](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.8-test/oneul-hankan-0.1.8-test.apk)를 설치합니다.
+1. 기존 테스트 앱의 **설정·백업**(구버전은 **백업 관리**)에서 JSON 백업을 내보냅니다. 앱을 삭제하지 않고 [최신 APK](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases/download/v0.1.9-test/oneul-hankan-0.1.9-test.apk)를 설치합니다.
 2. 오늘한칸을 한 번 실행해 기존 기록을 확인합니다. 새 버전은 저장된 완료 날짜를 읽어 위젯과 연동합니다.
 3. Android 홈 화면으로 돌아가 빈 곳을 길게 누릅니다. **위젯** 메뉴 → **오늘한칸 테스트**(개발 앱은 오늘한칸 개발) → **오늘한칸 운동 습관**을 선택합니다.
 4. 추가 또는 드래그로 2×2 칸에 놓습니다. 런처에 따라 크기 조절 및 이름이 다를 수 있습니다. 위젯을 누르면 오늘의 달력을 엽니다. 저장하지 않은 일지가 열려 있다면 그 편집 화면을 보존합니다.

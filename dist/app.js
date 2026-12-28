@@ -15,14 +15,14 @@ function canonicalExerciseName(name){
 }
 // Each cardio exercise has its own enabled fields; lifting records keep their original sets.
 const CARDIO_PROFILES=Object.freeze({
-  'treadmill-run':{distance:'km',distanceRequired:true,calories:true,derived:'speed'},
+  'treadmill-run':{distance:'km',speed:true,incline:true,calories:true,derived:'speed'},
   'stationary-bike':{distance:'km',calories:true,derived:'speed'},
-  'stair-climber':{floors:true,calories:true},
+  'stair-climber':{floors:true,stepSpeed:true,calories:true},
   'elliptical':{distance:'km',calories:true},
-  'rowing-machine':{distance:'m',distanceRequired:true,calories:true,derived:'pace'},
-  'ski-machine':{distance:'m',distanceRequired:true,calories:true,derived:'pace'},
+  'rowing-machine':{distance:'m',calories:true,derived:'pace'},
+  'ski-machine':{distance:'m',calories:true,derived:'pace'},
   'air-bike':{distance:'km',calories:true},
-  'jump-rope':{reps:true,timeOptional:true}
+  'jump-rope':{reps:true}
 });
 const cardioProfile=id=>Object.prototype.hasOwnProperty.call(CARDIO_PROFILES,id)?CARDIO_PROFILES[id]:null;
 const selectableExercise=item=>!!item&&(item.mode==='reps'||!!cardioProfile(item.id));
@@ -36,12 +36,23 @@ function cleanCardio(c){
   const profile=cardioProfile(c?.id);
   if(!profile||typeof c!=='object')throw new Error('invalid cardio');
   const out={id:c.id};
-  const seconds=boundedInteger(c.seconds,1,86400,!!profile.timeOptional);
+  const seconds=boundedInteger(c.seconds,1,86400,true);
   if(seconds!==null)out.seconds=seconds;
-  if(profile.distance){const meters=boundedInteger(c.meters,profile.distanceRequired?1:0,1000000,!profile.distanceRequired);if(meters!==null)out.meters=meters;}
+  if(profile.distance){const meters=boundedInteger(c.meters,0,1000000,true);if(meters!==null)out.meters=meters;}
   if(profile.calories){const calories=boundedInteger(c.calories,0,99999,true);if(calories!==null)out.calories=calories;}
   if(profile.floors){const floors=boundedInteger(c.floors,0,99999,true);if(floors!==null)out.floors=floors;}
-  if(profile.reps){const reps=boundedInteger(c.reps,1,99999,true);if(reps!==null)out.reps=reps;if(seconds===null&&reps===null)throw new Error('time or reps needed');}
+  if(profile.reps){const reps=boundedInteger(c.reps,1,99999,true);if(reps!==null)out.reps=reps;}
+  const decimal=(k,min,max)=>{
+    const v=c[k];if(v==null||v==='')return;
+    if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max||Math.abs(v*100-Math.round(v*100))>1e-6)throw new Error('invalid metric');
+    out[k]=v;
+  };
+  if(profile.speed)decimal('speed',0,100);
+  if(profile.incline)decimal('incline',-100,100);
+  if(profile.stepSpeed){
+    decimal('stepSpeed',0,999);
+    if(out.stepSpeed!=null){if(!['level','stepsPerMinute'].includes(c.stepUnit))throw new Error('invalid speed unit');out.stepUnit=c.stepUnit;}
+  }
   // Reject unknown or unrelated metrics rather than silently dropping imported data.
   if(Object.keys(c).some(k=>!Object.prototype.hasOwnProperty.call(out,k)&&c[k]!=null))throw new Error('invalid cardio field');
   return out;
@@ -50,11 +61,11 @@ function cloneExercise(e){return isCardio(e)?{name:e.name,cardio:{...e.cardio}}:
 function toDraftExercise(e){
   if(!isCardio(e))return {name:e.name,groups:groupSets(e.sets)};
   const c=e.cardio,p=cardioProfile(c.id);
-  return {name:e.name,cardio:{id:c.id,min:c.seconds!=null?Math.floor(c.seconds/60):'',sec:c.seconds!=null?c.seconds%60:'',distance:c.meters!=null?(p.distance==='km'?c.meters/1000:c.meters):'',calories:c.calories??'',floors:c.floors??'',reps:c.reps??''}};
+  return {name:e.name,cardio:{id:c.id,min:c.seconds!=null?Math.floor(c.seconds/60):'',sec:c.seconds!=null?c.seconds%60:'',distance:c.meters!=null?(p.distance==='km'?c.meters/1000:c.meters):'',calories:c.calories??'',floors:c.floors??'',reps:c.reps??'',speed:c.speed??'',incline:c.incline??'',stepSpeed:c.stepSpeed??'',stepUnit:c.stepUnit??'level'}};
 }
 function draftCardioMetrics(c,strict=true){
   const p=cardioProfile(c.id),out={id:c.id};
-  const v=k=>c[k]===''||c[k]==null?null:Number(c[k]);
+  const v=k=>c[k]===''||c[k]==null?null:parseLogNumber(c[k]);
   const m=v('min'),s=v('sec');
   if(m!==null||s!==null){
     if((m!==null&&(!Number.isInteger(m)||m<0||m>1440))||(s!==null&&(!Number.isInteger(s)||s<0||s>59)))throw new Error('invalid time');
@@ -63,6 +74,8 @@ function draftCardioMetrics(c,strict=true){
   const distance=v('distance');
   if(p.distance&&distance!==null){const meters=p.distance==='km'?distance*1000:distance;if(!Number.isFinite(meters)||Math.abs(meters-Math.round(meters))>1e-6)throw new Error('invalid distance precision');out.meters=Math.round(meters);}
   for(const k of ['calories','floors','reps'])if(p[k]&&v(k)!==null)out[k]=v(k);
+  for(const k of ['speed','incline','stepSpeed'])if(p[k]&&v(k)!==null)out[k]=v(k);
+  if(out.stepSpeed!=null)out.stepUnit=c.stepUnit;
   return strict?cleanCardio(out):out;
 }
 function serializeDraftExercise(e){
@@ -75,26 +88,52 @@ function serializeDraftExercise(e){
 }
 function backupPayload(list,custom){
   const mixed=list.some(x=>x.exercises.some(isCardio)||x.reference?.exercises.some(isCardio));
-  return {version:mixed?2:1,entries:list,customExercises:custom};
+  // Old readers reject new metric fields or previously-required metrics being absent.
+  const requiresV3=e=>isCardio(e)&&((e.cardio.id!=='jump-rope'&&e.cardio.seconds==null)||
+    (['treadmill-run','rowing-machine','ski-machine'].includes(e.cardio.id)&&!(e.cardio.meters>0))||
+    (e.cardio.id==='jump-rope'&&e.cardio.seconds==null&&e.cardio.reps==null)||
+    ['speed','incline','stepSpeed'].some(k=>e.cardio[k]!=null));
+  const v3=list.some(x=>x.exercises.some(requiresV3)||x.reference?.exercises.some(requiresV3));
+  return {version:v3?3:mixed?2:1,entries:list,customExercises:custom};
 }
 function durationText(seconds){
   const s=Math.round(seconds),m=Math.floor(s/60);return m+'분 '+String(s%60).padStart(2,'0')+'초';
 }
+function parseLogNumber(v){
+  const text=String(v).trim().replace(',','.');
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))throw new Error('invalid number');
+  const n=Number(text);if(!Number.isFinite(n))throw new Error('invalid number');return n;
+}
+function cardioDistance(c){
+  if(c.meters!=null)return c.meters;
+  if(c.id==='treadmill-run'&&c.seconds>0&&c.speed!=null)return Math.round(c.speed*c.seconds/3.6);
+  return null;
+}
+function cardioSpeed(c){
+  if(c.speed!=null)return c.speed;
+  if(c.seconds>0&&c.meters!=null)return c.meters*3.6/c.seconds;
+  return null;
+}
 function cardioDerived(c){
   const p=cardioProfile(c.id);
   if(!p?.derived||!(c.seconds>0)||!(c.meters>0)||!Number.isFinite(c.seconds)||!Number.isFinite(c.meters))return '';
-  if(p.derived==='speed')return '평균 속도 '+num.format(c.meters*3.6/c.seconds)+'km/h';
+  if(p.derived==='speed')return c.speed!=null?'':'평균 속도 '+num.format(c.meters*3.6/c.seconds)+'km/h';
   const sec=Math.round(c.seconds*500/c.meters);return '평균 페이스 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'/500m';
 }
 function cardioSummary(c){
   const p=cardioProfile(c.id),pieces=[];
   if(c.seconds!=null)pieces.push(durationText(c.seconds));
-  if(c.meters!=null)pieces.push(num.format(p.distance==='km'?c.meters/1000:c.meters)+(p.distance==='km'?'km':'m'));
+  const meters=cardioDistance(c);
+  if(meters!=null)pieces.push(num.format(p.distance==='km'?meters/1000:meters)+(p.distance==='km'?'km':'m')+(c.meters==null?' (계산)':''));
+  if(c.speed!=null)pieces.push(num.format(c.speed)+'km/h');
+  if(c.incline!=null)pieces.push('경사 '+num.format(c.incline)+'%');
+  if(c.stepSpeed!=null)pieces.push((c.stepUnit==='level'?'레벨 ':'')+num.format(c.stepSpeed)+(c.stepUnit==='stepsPerMinute'?'계단/분':''));
+
   if(c.calories!=null)pieces.push(num.format(c.calories)+'kcal');
   if(c.floors!=null)pieces.push(num.format(c.floors)+'층');
   if(c.reps!=null)pieces.push(num.format(c.reps)+'회');
   const derived=cardioDerived(c);if(derived)pieces.push(derived);
-  return pieces.join(' · ');
+  return pieces.join(' · ')||'수치 기록 없음';
 }
 function exerciseRecordText(e){
   return isCardio(e)?cardioSummary(e.cardio):groupSets(e.sets).map(g=>num.format(g.kg)+'kg · '+g.reps+'회 · '+g.count+'세트').join(' / ');
@@ -105,7 +144,7 @@ function workoutSummary(x){
   return x.exercises.length+'종목'+(lifting.length?' · '+sets+'세트':'')+(cardio.length?' · 유산소 '+cardio.length+'종목':'');
 }
 function draftHasInput(e){
-  return isCardio(e)?Object.keys(e.cardio).some(k=>k!=='id'&&e.cardio[k]!==''&&e.cardio[k]!=null):
+  return isCardio(e)?Object.keys(e.cardio).some(k=>k!=='id'&&k!=='stepUnit'&&e.cardio[k]!==''&&e.cardio[k]!=null):
     e.groups.some(g=>g.kg!==''||g.reps!==''||Number(g.count)>1);
 }
 function selectExerciseForRow(item,i){
@@ -113,7 +152,7 @@ function selectExerciseForRow(item,i){
   const profile=cardioProfile(item.id),same=profile&&isCardio(e)&&e.cardio.id===item.id;
   const changingType=!!profile!==isCardio(e)||(profile&&isCardio(e)&&!same);
   if(changingType&&draftHasInput(e)&&!confirm('현재 종목의 입력값을 지우고 ‘'+item.name+'’ 기록 방식으로 바꿀까요?'))return false;
-  if(profile){draft.exercises[i]=same?{...e,name:item.name}:{name:item.name,cardio:{id:item.id,min:'',sec:'',distance:'',calories:'',floors:'',reps:''}};}
+  if(profile){draft.exercises[i]=same?{...e,name:item.name}:{name:item.name,cardio:{id:item.id,min:'',sec:'',distance:'',calories:'',floors:'',reps:'',speed:'',incline:'',stepSpeed:'',stepUnit:'level'}};}
   else if(isCardio(e)){draft.exercises[i]={name:item.name,groups:[{kg:'',reps:'',count:1}]};}
   else e.name=item.name;
   return true;
@@ -149,7 +188,7 @@ function referenceSnapshot(x){
 }
 function parseBackup(raw){
   const p=JSON.parse(raw);
-  if(!p||![1,2].includes(p.version)||!Array.isArray(p.entries)||p.entries.length>10000)throw new Error('invalid backup');
+  if(!p||![1,2,3].includes(p.version)||!Array.isArray(p.entries)||p.entries.length>10000)throw new Error('invalid backup');
   const normalized=p.entries.map(clean);
   if(new Set(normalized.map(x=>x.id)).size!==normalized.length)throw new Error('duplicate entry');
   return normalized;
@@ -310,9 +349,10 @@ function groupSets(sets){
   return groups;
 }
 function expandGroups(groups){
-  const counts=groups.map(g=>Number(g.count));
+  const counts=groups.map(g=>parseLogNumber(g.count));
+  if(groups.some(g=>g.kg!==''&&Math.abs(parseLogNumber(g.kg)*100-Math.round(parseLogNumber(g.kg)*100))>1e-6))throw new Error('invalid weight precision');
   if(counts.some(n=>!Number.isInteger(n)||n<1||n>30)||counts.reduce((a,b)=>a+b,0)>30)throw new Error('set count');
-  return groups.flatMap((g,i)=>Array.from({length:counts[i]},()=>({kg:g.kg===''?NaN:Number(g.kg),reps:g.reps===''?NaN:Number(g.reps)})));
+  return groups.flatMap((g,i)=>Array.from({length:counts[i]},()=>({kg:g.kg===''?NaN:parseLogNumber(g.kg),reps:g.reps===''?NaN:parseLogNumber(g.reps)})));
 }
 function card(x){
   const type=x.status==='plan'?(x.date<todayKey()?'놓친 예정':'예정'):'완료';
@@ -459,20 +499,41 @@ function refreshComparison(){
 }
 $('workDate').addEventListener('change',()=>{if(draft){refreshComparison();renderEditorActions()}});
 function totalGroups(ex){return ex.groups.reduce((n,g)=>n+(Number(g.count)||0),0)}
+// Text inputs with numeric inputmode support selecting all digits, unlike type=number.
+function numericAttrs(mode,allowNegative=false){
+  const pattern=mode==='numeric'?'[0-9]+':(allowNegative?'-?':'')+'[0-9]+([.,][0-9]+)?';
+  return 'type="text" inputmode="'+mode+'" pattern="'+pattern+'" autocomplete="off"';
+}
 function renderCardioFields(e,i){
   const c=e.cardio,p=cardioProfile(c.id);
-  const input=(field,label,min,max,step,mode)=>'<input class="log-number" type="number" data-field="cardio-'+field+'" data-i="'+i+'" aria-label="종목 '+(i+1)+' '+label+'" min="'+min+'" max="'+max+'" step="'+step+'" inputmode="'+mode+'" value="'+esc(c[field])+'">';
-  const field=(key,label,min,max,step,mode)=>'<label class="cardio-field">'+label+input(key,label,min,max,step,mode)+'</label>';
-  let rows='<div class="cardio-fields"><div class="cardio-time"><span>운동 시간'+(p.timeOptional?' (선택)':'')+'</span><div class="cardio-time-inputs"><label>'+input('min','분',0,1440,1,'numeric')+'<span>분</span></label><label>'+input('sec','초',0,59,1,'numeric')+'<span>초</span></label></div></div>';
-  if(p.distance)rows+=field('distance','거리('+p.distance+')'+(p.distanceRequired?'':' (선택)'),p.distanceRequired?(p.distance==='km'?0.001:1):0,p.distance==='km'?1000:1000000,p.distance==='km'?0.001:1,p.distance==='km'?'decimal':'numeric');
-  if(p.calories)rows+=field('calories','칼로리(kcal) (선택)',0,99999,1,'numeric');
-  if(p.floors)rows+=field('floors','층수 (선택)',0,99999,1,'numeric');
-  if(p.reps)rows+=field('reps','횟수 (선택)',1,99999,1,'numeric')+'<p class="cardio-note">시간 또는 횟수 중 하나를 입력하세요.</p>';
-  if(p.derived){
-    let derived='';try{derived=cardioDerived(draftCardioMetrics(c,false));}catch{}
-    rows+='<p class="cardio-derived" data-cardio-derived="'+i+'">'+esc(derived||(p.derived==='pace'?'평균 페이스: 시간과 거리 입력 시 자동 계산':'평균 속도: 시간과 거리 입력 시 자동 계산'))+'</p>';
-  }
+  const input=(field,label,mode,negative=false)=>'<input class="log-number" '+numericAttrs(mode,negative)+' data-field="cardio-'+field+'" data-i="'+i+'" aria-label="종목 '+(i+1)+' '+label+'" value="'+esc(c[field]??'')+'">';
+  const field=(key,label,mode,negative=false)=>'<label class="cardio-field">'+label+input(key,label,mode,negative)+'</label>';
+  let rows='<div class="cardio-fields"><div class="cardio-time"><span>운동 시간</span><div class="cardio-time-inputs"><label>'+input('min','분','numeric')+'<span>분</span></label><label>'+input('sec','초','numeric')+'<span>초</span></label></div></div>';
+  if(p.speed)rows+=field('speed','속도(km/h)','decimal');
+  if(p.distance)rows+=field('distance','거리('+p.distance+')',p.distance==='km'?'decimal':'numeric');
+  if(p.incline)rows+=field('incline','경사(%)','decimal',true);
+  if(p.stepSpeed)rows+='<label class="cardio-field">속도 단위<select class="cardio-speed-unit" data-field="cardio-stepUnit" data-i="'+i+'" aria-label="종목 '+(i+1)+' 속도 단위"><option value="level"'+(c.stepUnit==='level'?' selected':'')+'>레벨</option><option value="stepsPerMinute"'+(c.stepUnit==='stepsPerMinute'?' selected':'')+'>계단/분</option></select></label>'+field('stepSpeed','속도','decimal');
+  if(p.floors)rows+=field('floors','층수','numeric');
+  if(p.calories)rows+=field('calories','칼로리(kcal)','numeric');
+  if(p.reps)rows+=field('reps','횟수','numeric');
+  if(p.derived)rows+='<p class="cardio-derived" data-cardio-derived="'+i+'" hidden></p>';
   return rows+'</div>';
+}
+function refreshCardioDerived(i){
+  const c=draft.exercises[i].cardio,p=cardioProfile(c.id),root=$('exerciseList');
+  const distance=root.querySelector('[data-i="'+i+'"][data-field="cardio-distance"]');
+  const speed=root.querySelector('[data-i="'+i+'"][data-field="cardio-speed"]');
+  const el=root.querySelector('[data-cardio-derived="'+i+'"]');
+  let derived='',computedDistance='',computedSpeed='';
+  try{
+    const vals=draftCardioMetrics(c);
+    if(p.speed){
+      if(vals.meters==null&&cardioDistance(vals)!=null)computedDistance=num.format(cardioDistance(vals)/1000)+' (계산)';
+      if(vals.speed==null&&cardioSpeed(vals)!=null)computedSpeed=num.format(cardioSpeed(vals))+' (계산)';
+    }else derived=cardioDerived(vals);
+  }catch{}
+  for(const [field,value] of [[distance,computedDistance],[speed,computedSpeed]])if(field){field.placeholder=value;field.classList.toggle('computed-metric',!!value);}
+  if(el){el.textContent=derived;el.hidden=!derived;}
 }
 // Textarea wrapping is visual only. Keep every original character for saving and search.
 function fitExerciseName(field){
@@ -496,24 +557,25 @@ function renderEditor(){
     if(isCardio(e))return '<div class="log-exercise">'+header+inline+'<div class="log-body">'+renderCardioFields(e,i)+comparison+'</div></div>';
     const total=totalGroups(e);
     const rows=e.groups.map((g,j)=>{
-      const input=(field,label,mode,max,step,min)=>'<input class="log-number" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' '+label+'" data-field="'+field+'" data-i="'+i+'" data-j="'+j+'" type="number" inputmode="'+mode+'" min="'+min+'" max="'+max+'" step="'+step+'" required value="'+esc(g[field])+'">';
+      const input=(field,label,mode,max,step,min)=>'<input class="log-number" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' '+label+'" data-field="'+field+'" data-i="'+i+'" data-j="'+j+'" '+numericAttrs(mode)+' required value="'+esc(g[field])+'">';
       return '<div class="log-cols log-row">'+input('kg','중량','decimal',9999,'0.01',0)+input('reps','횟수','numeric',999,1,1)+input('count','세트','numeric',30,1,1)+'<button class="log-delete danger" data-edit="removeGroup" data-i="'+i+'" data-j="'+j+'" type="button" aria-label="종목 '+(i+1)+' 묶음 '+(j+1)+' 삭제"'+(e.groups.length===1?' disabled':'')+'>×</button></div>';
     }).join('');
     const controls='<div class="log-controls"><button class="log-action" type="button" data-edit="addSet" data-i="'+i+'"'+(total>=30?' disabled':'')+'>+ 다른 세트</button><button class="log-action" type="button" data-edit="split" data-i="'+i+'"'+(!e.groups.some(g=>Number(g.count)>1)?' disabled':'')+'>세트 나누기</button></div>';
     return '<div class="log-exercise">'+header+inline+'<div class="log-body">'+labels+rows+controls+comparison+'</div></div>';
   }).join('');
   fitExerciseNames();
+  draft.exercises.forEach((e,i)=>{if(isCardio(e))refreshCardioDerived(i);});
   updateExerciseAddButtons();
 }
 $('exerciseList').addEventListener('input',e=>{
   const t=e.target,{field,i,j}=t.dataset;if(!field)return;
+  if(t===autoSelectField)autoSelectField=null;
   if(field==='name'){fitExerciseName(t);draft.exercises[i].name=t.value;updateExerciseAddButtons();refreshComparison();renderInlineSuggestions(Number(i));}
   else if(field.startsWith('cardio-')){
     const ex=draft.exercises[i],k=field.slice(7);
     if(!isCardio(ex)||!Object.prototype.hasOwnProperty.call(ex.cardio,k)||k==='id')return;
     ex.cardio[k]=t.value;
-    const el=$('exerciseList').querySelector('[data-cardio-derived="'+i+'"]');
-    if(el){const p=cardioProfile(ex.cardio.id);let derived='';try{derived=cardioDerived(draftCardioMetrics(ex.cardio,false));}catch{}el.textContent=derived||(p.derived==='pace'?'평균 페이스: 시간과 거리 입력 시 자동 계산':'평균 속도: 시간과 거리 입력 시 자동 계산');}
+    refreshCardioDerived(Number(i));
   }
   else {
     const ex=draft.exercises[i];
@@ -528,6 +590,7 @@ $('exerciseList').addEventListener('input',e=>{
   }
 });
 $('exerciseList').addEventListener('click',e=>{
+  if(e.target===autoSelectField){autoSelectField=null;e.target.select();}
   const growth=e.target.closest('[data-editor-progress]');if(growth){openProgress(growth.dataset.editorProgress,null,getById(draft.id)?.date);return;}
   const zoom=e.target.closest('[data-inline-zoom]');
   if(zoom){openExerciseZoom(zoom.dataset.inlineZoom,Number(zoom.dataset.i));return;}
@@ -634,11 +697,15 @@ function renderInlineSuggestions(i){
 $('exerciseList').addEventListener('compositionend',e=>{
   const t=e.target;if(t.dataset.field==='name'&&draft?.exercises[Number(t.dataset.i)]){draft.exercises[Number(t.dataset.i)].name=t.value;fitExerciseName(t);updateExerciseAddButtons();refreshComparison();renderInlineSuggestions(Number(t.dataset.i));}
 });
+let autoSelectField=null;
+$('exerciseList').addEventListener('focusout',e=>{if(e.target===autoSelectField)autoSelectField=null;});
 $('exerciseList').addEventListener('focusin',e=>{
-  const t=e.target;if(t.dataset.field==='name')renderInlineSuggestions(Number(t.dataset.i));
+  const t=e.target;if(t.classList?.contains?.('log-number')&&t.value){autoSelectField=t;t.select();}
+  if(t.dataset.field==='name')renderInlineSuggestions(Number(t.dataset.i));
   else if(!t.closest('[data-inline-list]'))hideInlineSuggestions();
 });
 $('exerciseList').addEventListener('keydown',e=>{
+  if(e.target===autoSelectField)autoSelectField=null;
   if(e.isComposing||e.keyCode===229)return;
   const t=e.target;if(t.dataset.field!=='name')return;
   const list=$('inline-suggestions-'+t.dataset.i);
@@ -758,7 +825,7 @@ $('workoutForm').onsubmit=e=>{
       if(cell){cell.classList.add('newly-filled');cell.scrollIntoView({block:'nearest'});}
 
     }
-  }catch{err.textContent='오늘의 한칸, 날짜와 운동 기록을 확인해 주세요. 웨이트 중량·횟수·세트 또는 유산소 시간·필수 거리를 입력하고, 종목을 변경했다면 검색 결과에서 선택하세요.';err.hidden=false}
+  }catch{err.textContent='오늘의 한칸, 날짜와 운동 기록을 확인해 주세요. 웨이트 중량·횟수·세트와 입력한 유산소 숫자의 범위를 확인하고, 종목을 변경했다면 검색 결과에서 선택하세요.';err.hidden=false}
 };
 $('dates').onclick=e=>{const t=e.target.closest('[data-date]');if(t&&!t.disabled)openDateWorkout(t.dataset.date);};
 $('prev').onclick=()=>jumpMonth(-1);$('next').onclick=()=>jumpMonth(1);
@@ -958,7 +1025,7 @@ function progressMetrics(g){
     ...(profile.reps?[{key:'reps',name:'횟수',unit:'회'}]:[]),
     {key:'seconds',name:'시간',unit:'분'}
   ];
-  return supported.filter(m=>g.days.some(d=>d.rows.some(r=>r.exercise.cardio[m.key]!=null)));
+  return supported.filter(m=>g.days.some(d=>d.rows.some(r=>(m.key==='meters'?cardioDistance(r.exercise.cardio):r.exercise.cardio[m.key])!=null)));
 }
 function progressBestSet(sets,metric){
   const cmp=(a,b)=>metric.key==='kg'?(a.kg-b.kg||a.reps-b.reps):(a.reps-b.reps);
@@ -973,7 +1040,7 @@ function progressPoints(g,metric){
       const best=progressBestSet(sets,metric);
       return best?[{...d,value:best[metric.key],best}]:[];
     }
-    const values=d.rows.map(r=>r.exercise.cardio[metric.key]).filter(v=>v!=null);
+    const values=d.rows.map(r=>metric.key==='meters'?cardioDistance(r.exercise.cardio):r.exercise.cardio[metric.key]).filter(v=>v!=null);
     if(!values.length)return [];
     const sum=values.reduce((a,b)=>a+b,0);
     return [{...d,value:metric.key==='meters'&&metric.unit==='km'?sum/1000:metric.key==='seconds'?sum/60:sum,raw:sum,partial:values.length<d.rows.length}];
@@ -1053,7 +1120,7 @@ function selectProgressExercise(key,date=null){
   const g=currentProgressGroups().find(x=>x.id===key);
   if(!g){showProgressPicker();return;}
   progressKey=key;progressMetric=progressMetrics(g)[0]?.key;progressRange='30';progressDate=date;
-  const points=progressPoints(g,progressMetrics(g)[0]);
+  const metrics=progressMetrics(g),points=metrics.length?progressPoints(g,metrics[0]):[];
   if(!progressPeriod(points,'30').length||(date&&date<shift(todayKey(),-29)))progressRange='all';
   $('progressPicker').hidden=true;$('progressDetail').hidden=false;
   renderProgressDetail();
@@ -1068,7 +1135,7 @@ function renderProgressDetail(){
   const g=currentProgressGroups().find(x=>x.id===progressKey);
   if(!g){showProgressPicker();return;}
   const metrics=progressMetrics(g);
-  const metric=metrics.find(m=>m.key===progressMetric)||metrics[0];if(!metric){showProgressPicker();return;}
+  const metric=metrics.find(m=>m.key===progressMetric)||metrics[0];if(!metric){$('progressDetail').innerHTML='<div class="progress-name"><h3>'+esc(g.name)+'</h3><button class="quiet" type="button" data-progress-back>종목 변경</button></div><p class="empty">그래프로 표시할 수치 기록이 아직 없어요.</p>';return;}
   progressMetric=metric.key;
   const all=progressPoints(g,metric),visible=progressPeriod(all,progressRange);
   const latest=all.at(-1),peak=progressPeak(all,metric);
