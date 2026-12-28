@@ -85,17 +85,34 @@ Windows에서 `python` 대신 `py` 명령을 사용하는 환경이면 마지막
 
 `dist/`에 정적 HTML·CSS·JS가 있습니다. 기존 저장 키 `calendar-lift-v1` 및 v1/v2 JSON 백업 호환을 유지합니다.
 
-## 파일 구성
+## 폴더 및 파일 구성
+
+폴더는 앱 개발, 문서, 테스트, 배포 역할을 기준으로 나눕니다.
+
+| 폴더 | 역할 |
+| --- | --- |
+| [`dist/`](dist/) | 실제 앱 화면과 핵심 기능: HTML·CSS·JavaScript, 운동 사전, 이미지 |
+| [`android/`](android/) | Android Studio 프로젝트: APK 제작 코드와 빌드 설정 |
+| [`docs/`](docs/) | 개발일기, 기능 명세, 화면설계 PPT, 설치 가이드, 라이선스 검사 |
+| [`tests/`](tests/) | 운동 저장·수정·검색·통계 등이 정상 작동하는지 검증하는 자동 테스트 |
+| [`samples/`](samples/) | 테스트에 사용할 가상 운동 기록 JSON |
+| [`downloads/`](downloads/) | 이전 테스트 APK와 다운로드 안내. 최신 APK는 [Releases](https://github.com/ksw7564/Health-Diary-Todays-Entry-oneul-hankan/releases)에서 다운로드 |
+| [`.github/workflows/`](.github/workflows/) | GitHub APK 배포 작업 등 자동화 설정 |
+| [`.openai/`](.openai/) | 웹 테스트 사이트 배포 설정 |
+
+**필사 추천 순서:** `docs/`(기획·개발 과정) → `dist/`(실제 구현) → `tests/`(검증 방법) → `android/`(앱 제작).
+
+### 주요 파일
 
 | 파일 | 역할 |
 | --- | --- |
 | `dist/index.html` | 달력, 운동 상세, 운동 입력·복제 및 백업 창의 HTML 화면 구조 |
-| `dist/app.css` | 색상, 글꼴, 가로형 기록 입력 및 모바일 반응형 디자인 |
+| `dist/app.css` | 색상, 글꼴, 종목 카드·숫자 입력 및 모바일 반응형 디자인 |
 | `dist/catalog.js` | 242개 종목 및 한글·영문·별칭·부위·기구·CC0 이미지 연결 정보 |
 | `dist/app.js` | 달력 계산, 운동 저장·수정·복제, 성장·운동량 통계, 부위 필터, JSON 백업/복원 |
 | `.openai/hosting.json` | 테스트 사이트 배포 설정 (`dist/`를 정적 웹앱으로 제공) |
 | `android/` | Android Studio 프로젝트(Java/WebView, 로컬 자산 패키징 및 파일 선택기) |
-| `README.md` | 실행 방법, 기능, 개발 변경 이력 및 파일 설명 |
+| `README.md` | 프로젝트 전체 안내: 기능, 진행 상태, 폴더 구성 및 실행 방법 |
 | `samples/workout-backup.json` | 2026-12-17·19·22 기준 샘플 운동 3건(6종목, 18세트), 버전 1 백업 형식 |
 
 ## 샘플 데이터 사용
